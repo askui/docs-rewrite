@@ -239,14 +239,15 @@ calculated, and a formula cell reads as the value Excel last saved.
 
 - **Use it when:** checking the workbook the application exported, or
   preparing the workbook it imports.
-- **Parameters:** **Allowed folders** (on this machine; a relative folder
-  such as `data` is inside the test project), Device folders (on the
-  controlled machine), one switch per tool area: Read, Write, Sheets, Data,
-  Formatting, Rules, Objects. With only Read on, the agent cannot change a
-  workbook.
-- **Files on the controlled machine:** the agent reads a workbook in a device
-  folder directly, and saves changes to an allowed folder on this machine. It
-  cannot save onto the controlled machine.
+- **Parameters:** **Allowed folders** (a relative folder such as `data` is
+  inside the test project; an absolute folder such as `C:\exports` holds on
+  this machine and on the controlled machine), one switch per tool area: Read,
+  Write, Sheets, Data, Formatting, Rules, Objects. With only Read on, the
+  agent cannot change a workbook.
+- **Files on the controlled machine:** when the application runs on another
+  computer, the agent reads a workbook from that computer if it is not on this
+  machine, and saves changes on this machine. It cannot save onto the
+  controlled machine.
 - **What it will not do:** replace an existing file without being told to,
   or save over a workbook with charts or macros, which the tool cannot keep.
   It saves a copy instead.
