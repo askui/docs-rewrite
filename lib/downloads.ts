@@ -9,16 +9,17 @@ import { trackGoogleDownload } from '@/lib/tracking';
 export interface Download {
   /** "docs_desktop_download" or "docs_agentos_download". */
   source: string;
-  /** Platform, e.g. "windows-amd64" or "mac-arm64". */
+  /** Platform, e.g. "windows-amd64", "mac-arm64" or "mac-x64". */
   label: string;
   /** "Windows" or "macOS". */
   os: string;
 }
 
 // https://files.askui.com/releases/AskUIDesktop/<version|latest>/AskUI-Desktop-…-Installer-Win-AMD64.exe
+// https://files.askui.com/releases/AskUIDesktop/<version|latest>/AskUI-Desktop-…-Installer-Mac-X64.dmg (Intel Macs)
 // https://files.askui.com/releases/Installer/Latest/AskUI-Agent-OS-Latest-Service-Installer-Win-ARM64.exe
 const installerUrl =
-  /^https:\/\/files\.askui\.com\/releases\/(AskUIDesktop|Installer)\/[^/]+\/[^/?#]*-(Win|Mac)-(AMD64|ARM64)\.(exe|dmg)(?:[?#].*)?$/;
+  /^https:\/\/files\.askui\.com\/releases\/(AskUIDesktop|Installer)\/[^/]+\/[^/?#]*-(Win|Mac)-(AMD64|ARM64|X64)\.(exe|dmg)(?:[?#].*)?$/;
 
 /** The installer a link downloads, or undefined for any other link. */
 export function downloadOf(href: string): Download | undefined {
