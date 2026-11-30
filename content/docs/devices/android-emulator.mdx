@@ -13,15 +13,15 @@ machine. The app creates it, boots it, and connects it, you never touch
 1. **Add device** → **An Android emulator**. (A phone plugged into this
    computer is the other entry, **An Android device**, see
    [Android phone](/docs/devices/android-phone).)
-2. Fill in the fields:
+2. Open the **Provisioning** tab and fill in the fields:
    - **Device type**: hardware profile: screen size, resolution *(select, default `Pixel 9`)*
    - **System image**: the Android version the device runs *(select, default `Android 34 · Google APIs`)*
    - **Lifecycle**: what Start and Stop do, see below *(select, default `Persistent`)*
    - **Headless**: boot without an emulator window *(toggle, default off)*
-3. **Add device**.
+3. Click **Add device**.
 
 No Android SDK on this machine yet? Add the device anyway. Until the SDK is
-there, the system-image list offers a built-in selection, and the new card reads
+there, the system-image list offers a built-in selection, and the new row reads
 **Set up** in place of **Start**, see below.
 
 <img
@@ -44,37 +44,37 @@ fastest turnaround, state carries over.
 
 ## Run it
 
-1. **Start** on the profile card boots the emulator and connects it.
+1. **Start** on the profile's row boots the emulator and connects it.
 2. Pick the profile in the test's **Run on** dropdown and press **Run**.
 
-The card shows each state while Start works:
+The row shows each state while Start works:
 
-| State on the card | What's happening | Notes |
+| State on the row | What's happening | Notes |
 | --- | --- | --- |
 | **Set up phases**: *Downloading command-line tools… / Unpacking JDK… / Accepting licenses… / Installing emulator… / Downloading system image…* | One-time tooling bootstrap, only when no Android SDK exists, runs after your consent click | Minutes, once per machine |
 | **Creating…** | Building the virtual device | First Start only, and every Start with an **Ephemeral** lifecycle |
 | **Booting…** *(· 42s)* | The emulator is cold-booting; the counter shows elapsed time | First boot takes several minutes, later boots are faster. If the emulator crashes on the machine's GPU, Start retries once with software graphics |
-| **Ready** | Boot completed, device connected, green dot | An emulator that was already running skips straight here, never rebooted |
+| **Ready** | Boot completed, device connected | An emulator that was already running skips straight here, never rebooted |
 
 A Start that hangs in **Booting…** past ~8 minutes times out with an error,
 the emulator may still come up; Start again reconnects to it.
 
 **An Android emulator is greyed out** — this computer cannot run the emulator,
 because it offers no hardware virtualization. That is usually a virtual machine
-without nested virtualization. Onboarding, **Add device** and **Settings → This
-machine → Android** say so before anything is downloaded. Turn on nested
+without nested virtualization. Onboarding, **Add device** and **Settings → AgentOS
+→ Android** say so before anything is downloaded. Turn on nested
 virtualization for the virtual machine, or test on a
 [physical Android phone](/docs/devices/android-phone), which works in any virtual
 machine.
 
-**The card reads Set up instead of Start** — the Android platform-tools or the
-Android SDK is not installed (or no longer complete), and the card says
-**Tooling not ready — click Set up**. The setup dialog lists both, platform-tools
-first, and installs whatever is missing in that order with one click, or the
+**The row reads Set up instead of Start** — the Android platform-tools or the
+Android SDK is not installed (or no longer complete), and the row says
+**Tooling not ready — click Set up**. The device's setup lists both,
+platform-tools first, and installs whatever is missing in that order with one click, or the
 manual steps tell you what to run yourself. Nothing downloads before you confirm.
 
-**Set up fails with "Install did not complete"** — open **Settings → This
-machine → Android**. Its **Emulator** section lists every piece the emulator needs,
+**Set up fails with "Install did not complete"** — open **Settings → AgentOS
+→ Android**. Its **Emulator** section lists every piece the emulator needs,
 which version was found and where it lives, so you can see which one is the
 problem. A piece that is there but cannot be used says why: a Java older than 17,
 a JRE rather than a full JDK, or on Windows a Java under a folder with parentheses
@@ -83,18 +83,18 @@ A piece that was never installed says where **Set up** will put it.
 
 The JDK row lets you choose **Installed** or **Downloaded**. Pick **Downloaded** and
 the app fetches its own JDK into the SDK folder and uses only that one, leaving the
-Java installed on your machine untouched. Then press **Set up** on the card, which
-installs whatever is missing.
+Java installed on your machine untouched. Then press **Set up** on the device's
+row, which installs whatever is missing.
 
 **Rebuilding the Android SDK from scratch** — the Emulator section has **Delete…**. It
 removes the whole SDK folder, including the JDK inside it and the emulators created
 from it, whether or not AskUI installed them; the confirmation shows the exact
 folder. Afterwards every row reads *not installed* and **Set up** rebuilds it.
-A running setup can be stopped from the setup dialog; what was already downloaded
-is kept and the next Set up carries on from there.
+A running setup can be stopped from the device's setup; what was already
+downloaded is kept and the next Set up carries on from there.
 
 **Start says the emulator already exists but cannot be used** — the emulator's
-system image is usually missing, and the card offers **Set up** to download it,
+system image is usually missing, and the row offers **Set up** to download it,
 after which the emulator works again unchanged. If the image is there and Start
 still refuses, the error offers **Replace emulator…**: it deletes that emulator,
 including everything installed on it, creates a new one and starts it.
