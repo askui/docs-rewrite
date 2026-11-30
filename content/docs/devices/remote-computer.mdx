@@ -15,13 +15,13 @@ profile starts its own AgentOS.
 
 ## Create it
 
-1. **Add device** → **Remote computer**.
-2. Fill in the fields:
+1. **Add device** → **Another computer**.
+2. Open the **Connection** tab and fill in the fields:
    - **Host**: machine name or IP; `localhost` for this PC *(text, required)*
    - **Port**: the AgentOS port; 26000 = installed service *(number, default `26000`)*
    - **Display**: which screen to drive on a multi-monitor machine *(number, default `1`)*
-   - **Use system proxy**: route the connection through your system proxy *(toggle, default off)*
-3. **Add device**.
+   - **Route through the system proxy**: route the connection through your system proxy *(checkbox, default off)*
+3. Click **Add device**.
 
 <img
   src="/docs-rewrite/screenshots/desktop-profile-remote-computer.png"
@@ -31,7 +31,7 @@ profile starts its own AgentOS.
 
 ## Run it
 
-1. **Connect** on the profile card, the status dot turns green.
+1. **Connect** on the profile's row; its status reads **connected**.
 2. Pick the profile in the test's **Run on** dropdown and press **Run**.
 
 The agent sees and acts on exactly one display per session. The session is a
@@ -50,7 +50,7 @@ answering, or an earlier AskUI Desktop never let go of it and the error reads
    that ignores the stop request;
 3. starts a fresh controller and connects the profile to it.
 
-The card reads **restarting controller…** while this runs; the profile ends
+The row reads **restarting controller…** while this runs; the profile ends
 up connected. If a process survives even the kill, a message names its PID:
 end it in Activity Monitor (macOS) or Task Manager (Windows), then press
 **Connect**.
