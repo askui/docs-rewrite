@@ -13,6 +13,9 @@ export interface Download {
   label: string;
   /** "Windows" or "macOS". */
   os: string;
+  /** The CPU the installer is for: "arm64" (Apple Silicon or Windows on ARM) or "x64"
+   *  (Intel or AMD), the same property www.askui.com's /start sends. */
+  arch: string;
 }
 
 // https://files.askui.com/releases/AskUIDesktop/<version|latest>/AskUI-Desktop-…-Installer-Win-AMD64.exe
@@ -31,6 +34,7 @@ export function downloadOf(href: string): Download | undefined {
     source: product === 'AskUIDesktop' ? 'docs_desktop_download' : 'docs_agentos_download',
     label: `${platform === 'Win' ? 'windows' : 'mac'}-${arch.toLowerCase()}`,
     os,
+    arch: arch === 'ARM64' ? 'arm64' : 'x64',
   };
 }
 
@@ -39,7 +43,7 @@ export function downloadOf(href: string): Download | undefined {
  * consent, the same event www.askui.com's /start sends) and, with consent, a
  * Google Analytics download event.
  */
-export function trackDownload({ source, label, os }: Download): void {
-  captureEvent('download_click', { label: `${source}_${label}`, kind: 'installer', os, channel: 'release' });
+export function trackDownload({ source, label, os, arch }: Download): void {
+  captureEvent('download_click', { label: `${source}_${label}`, kind: 'installer', os, arch, channel: 'release' });
   trackGoogleDownload(source === 'docs_agentos_download' ? 'agentos_download' : 'desktop_download', label);
 }
