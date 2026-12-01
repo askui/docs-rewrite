@@ -14,6 +14,7 @@ Desktop launches and controls itself. No AgentOS, no separate install.
    - **Browser**: Chromium, Firefox, or WebKit *(select, default `Chromium`)*
    - **Start URL**: full URL every session opens with, e.g. `https://staging.example.com` *(text, optional)*
    - **Headless**: no visible window; the agent still sees the page through screenshots *(toggle, default off)*
+   - **Fixed viewport size**: the page's width and height in pixels, e.g. `390` × `844` *(toggle with two numbers, default off: the page fills the browser window)*. See [Page size](#page-size).
 3. **Add device**.
 
 <img
@@ -34,6 +35,28 @@ Desktop launches and controls itself. No AgentOS, no separate install.
 Headless keeps your screen free; use a visible window when you want to
 watch. One profile per environment works well: `Staging web app`,
 `Prod smoke`, same tests, different start URL.
+
+## Page size
+
+By default, the page fills the browser window. Tick **Fixed viewport size**
+to give the page an exact width and height instead, e.g. to check how a
+responsive layout looks at the width of a phone or a tablet. The page keeps
+this size whatever size the window has, also when headless. The agent learns
+the size from the device's description.
+
+<Callout type="warn" title="A small viewport is not a phone">
+  This setting changes only the size of the page. The browser stays a
+  desktop browser: it says so to the website, and it uses a mouse, not
+  touch. Many websites choose their
+  mobile version by these signals, not by the width. Such a site can show
+  its desktop version at a phone's width, so you may not see the page that
+  a user sees on an iPhone or an Android phone.
+
+  To test the page that mobile users get, open it in the browser of a mobile
+  device: an [Android emulator](/docs/devices/android-emulator), an
+  [iOS simulator](/docs/devices/ios-simulator) or a real
+  [Android phone](/docs/devices/android-phone).
+</Callout>
 
 ## Upload files
 
