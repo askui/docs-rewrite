@@ -52,6 +52,7 @@ The card shows each state while Start works:
 | State on the card | What's happening | Notes |
 | --- | --- | --- |
 | **Set up phases**: *Downloading command-line tools… / Unpacking JDK… / Accepting licenses… / Installing emulator… / Downloading system image…* | One-time tooling bootstrap, only when no Android SDK exists, runs after your consent click | Minutes, once per machine |
+| **Downloading system image…** *(a bar with the percent and the time left)* | The emulator's Android version, the first time a device on this machine needs it | Several hundred MB, once per image |
 | **Creating…** | Building the virtual device | First Start only, and every Start with an **Ephemeral** lifecycle |
 | **Booting…** *(· 42s)* | The emulator is cold-booting; the counter shows elapsed time | First boot takes several minutes, later boots are faster. If the emulator crashes on the machine's GPU, Start retries once with software graphics |
 | **Ready** | Boot completed, device connected, green dot | An emulator that was already running skips straight here, never rebooted |
@@ -69,7 +70,8 @@ machine.
 
 **The card reads Set up instead of Start** — the Android platform-tools or the
 Android SDK is not installed (or no longer complete), and the card says
-**Tooling not ready — click Set up**. The setup dialog lists both, platform-tools
+**Tooling not ready — click Set up**. The hint closes with its **×**. The **Set up**
+button stays. The setup dialog lists both, platform-tools
 first, and installs whatever is missing in that order with one click, or the
 manual steps tell you what to run yourself. Nothing downloads before you confirm.
 
