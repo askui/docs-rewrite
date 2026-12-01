@@ -152,6 +152,12 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
     shown, then call `save_screenshot[desktop-utils-dreaming]`. Do NOT turn
     Dreaming on, click "Analyze now", or change any field.
 
+15e2. Switch to the **Usage limit** tab. Wait until the "Monthly limit for
+    this project" section (the amount field with "No limit" and the **Save**
+    button) and the "What is counted" section are shown, then call
+    `save_screenshot[desktop-utils-usage]`. Do NOT enter an amount, click
+    **Save**, or click **Remove limit**.
+
 15f. Open the **Runs** page with no test selected. In the report pane on the
     right, under "No test selected", click **Generate Management Report** so
     the Management report dialog opens. Click

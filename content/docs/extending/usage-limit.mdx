@@ -1,0 +1,109 @@
+---
+icon: Gauge
+title: Usage limit
+description: Cap what the work on your own model may cost a project in a calendar month. AskUI Desktop warns at 80 % and starts no new AI work at the limit, and so does askui run.
+---
+
+A **usage limit** is the most the work on your own model may cost a project in a
+calendar month, in USD. From 80 % of the limit AskUI Desktop warns. At the limit no
+new AI work starts until you raise the limit or the next month begins.
+
+The limit applies only to your own model: [AskUI AirGap, ModelBridge or another
+provider](/docs/extending/model-providers). The calls are counted at the prices you set
+for the model in its provider settings. Calls on AskUI Inference are not counted and
+not limited here. Usage limits for AskUI Inference are coming soon.
+
+## Set the project's limit
+
+1. Open **Extending → Usage limit** (under **Agent behaviour**).
+2. Under **Monthly limit for this project**, enter an amount in USD, such as `200`
+   or `49.50`.
+3. Click **Save**.
+
+The limit is saved in the project's `askui.json`, so everyone who opens the project
+shares it. **Remove limit** clears it. An empty field means no limit.
+
+Below the field the tab shows what the project spent this month on this computer,
+for example `This month on this computer: $12.40 of $200.00.`
+
+## Set a personal limit
+
+1. Open **Settings → AI Settings**.
+2. Under **Usage Limit**, enter an amount in USD.
+3. Click **Save**.
+
+Your personal limit applies to every project you open on this computer. When a
+project has a limit too, the lower of the two applies. A project cannot lift your
+personal limit.
+
+## What counts
+
+Every call to your own model is counted for the project it belongs to:
+
+- **Test runs**, including triggered runs
+- **In-Flight Guidance**
+- **Execution reports**
+- **Test Forge, Prompt Forge and Tool Forge**
+- **Commit messages**
+- **Dreaming**
+- **CSV import**
+
+The voiceover transcription of Test Forge does not count: it always runs on AskUI
+Inference. Work without an open project is neither counted nor limited.
+
+**A model without a price counts as $0.** The limit can only count a call whose model
+has a price. When a model has none, the **Usage limit** tab names it, and the CLI prints
+a warning. Set the price in the model's provider settings under
+**Settings → AI Settings** (**Model rates**).
+
+## When the limit is near or reached
+
+- **From 80 %**: a banner above every page says, for example,
+  `This project has used $162.00 of its $200.00 usage limit this month.` It links to
+  the **Usage limit** tab.
+- **At 100 %**: the banner turns red and says that new AI work will not start. A run,
+  a Forge, a Dreaming pass, a commit message or a CSV import is refused with:
+
+  ```text
+  This project reached its monthly usage limit: $200.00 of $200.00 spent on your own model this month. Raise the limit under Extending → Usage limit, or wait for the next month.
+  ```
+
+  A run ends with this message before any device connects.
+- **Work that already started finishes.** The limit is checked when work starts, not
+  on every call, so a long run can go over the limit by what it costs. The execution
+  reports and the In-Flight Guidance reviewer of a run that started are counted but
+  never refused.
+
+Raising the limit, or the first day of the next month, lets work start again.
+
+## Each computer counts its own spend
+
+- **The month is the calendar month** in this computer's local time.
+- **The count lives on this computer**, in the project's
+  `.askui/spend/<yyyy-MM>.jsonl`, one line per model call with its feature, model,
+  tokens and cost. It is never committed. Deleting the file resets the month's count.
+- **Two computers count separately.** The limit is shared through the project, the
+  spend is not: two testers on the same project can each spend up to the limit.
+- **A CI runner that starts fresh starts at $0.** Its spend from the last pipeline
+  is gone, and the prices you set in AskUI Desktop are not on it. On such a runner
+  the limit bounds only the spend of one pipeline run.
+
+## In the CLI
+
+`askui run` honours the same limit, read from the project's `askui.json` and your
+user's settings on that machine:
+
+- **From 80 %** it prints a `Warning:` line before the run.
+- **At the limit** it does not start the run and exits with
+  [code 6](/docs/running-tests/cli#exit-codes).
+- **A model without a price** under a limit gets a `Warning:` line too.
+
+Set the project's limit from the terminal:
+
+```bash
+askui config set usageLimit.monthlyUsd 200 --scope project
+askui config unset usageLimit.monthlyUsd --scope project
+```
+
+`--scope user` sets your personal limit. See
+[Configure the CLI](/docs/running-tests/cli-configuration#usage-limit).

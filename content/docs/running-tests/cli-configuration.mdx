@@ -453,6 +453,14 @@ global model's.
 Set only `reporting.model.modelId`, and the report writer uses that model at
 the global model's provider.
 
+### Usage limit
+
+**`usageLimit.monthlyUsd`** (`project`, `user`): the most the work on your own
+model may cost the Project in a calendar month, in USD, 0 or more. Unset is no
+limit. When `project` and `user` both hold a value, the lower one applies, whatever
+the order above. A value from an environment variable counts as the Project's.
+See [Usage limit](/docs/extending/usage-limit).
+
 ### Network
 
 The proxy is stored in `user` only.
