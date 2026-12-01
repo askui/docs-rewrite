@@ -32,7 +32,7 @@ app shows.
 
 | Setting | From this machine | What overrides it |
 | --- | --- | --- |
-| Model | The model you chose in the app or with `askui config`: AskUI Inference with its hosted model, or, with a license, your own model (AskUI AirGap, AskUI ModelBridge), with its truncation settings | `--model-provider`, `--model-id`, the `ASKUI_GLOBALMODEL__*`, `ASKUI_RUNS__MODEL__*` and `ASKUI_PROVIDERS__*` variables |
+| Model | The model you chose in the app or with `askui config`: AskUI Inference with its hosted model, or, with a license, your own model (AskUI AirGap, AskUI ModelBridge), each with its image and truncation settings | `--model-provider`, `--model-id`, the `ASKUI_GLOBALMODEL__*`, `ASKUI_RUNS__MODEL__*` and `ASKUI_PROVIDERS__*` variables |
 | In-Flight Guidance model | The Project's In-Flight Guidance model, else the global model | the `ASKUI_INFLIGHTGUIDANCE__MODEL__*` variables |
 | Secrets | The Project's [secrets](/docs/extending/secrets) in the app, including the ones the agent may type | An environment variable of the same name |
 | Network proxy | The proxy of this machine | `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY`, `NO_PROXY`, the `ASKUI_NETWORK__PROXY__*` variables |

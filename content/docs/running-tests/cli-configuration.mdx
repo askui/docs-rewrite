@@ -424,6 +424,10 @@ context window, from 0 to 1, at which the conversation is summarized.
 
 The tuning belongs to the provider, so every model on it is fed the same way.
 
+`providers.askui` is AskUI Inference. It holds only its tuning:
+`tuning.image.maxEdge`, `tuning.image.nativeScreenshot` and the two
+`tuning.context` values. The coordinate system does not apply to it.
+
 When you set up a model other than the global one in AskUI Desktop, the app
 saves its provider under that model's name and the kind, such as `runs-azure`
 or `forge-azure`. Changing it never touches the global model's provider or its
