@@ -37,7 +37,7 @@ app shows.
 | Secrets | The Project's [secrets](/docs/extending/secrets) in the app, including the ones the agent may type | An environment variable of the same name |
 | Network proxy | The proxy of this machine | `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY`, `NO_PROXY`, the `ASKUI_NETWORK__PROXY__*` variables |
 | Reporting model | The Project's reporting model on **Extending → Reporting**, else the global model | the `ASKUI_REPORTING__MODEL__*` variables |
-| AgentOS controller | The controller path under **Settings → This machine → Computer** | `ASKUI_SETUP__AGENTOS__CONTROLLERPATH`, `ASKUI_CONTROLLER_PATH` |
+| AgentOS controller | The controller path under **Settings → AgentOS → Controller path** | `ASKUI_SETUP__AGENTOS__CONTROLLERPATH`, `ASKUI_CONTROLLER_PATH` |
 
 A flag wins over the file `--config` names, which wins over an environment
 variable, which wins over the Project's `.env`, which wins over the Project's
