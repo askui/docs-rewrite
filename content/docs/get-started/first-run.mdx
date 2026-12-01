@@ -216,8 +216,10 @@ Then it **acts on the screen**, the smaller rows, its *tool calls*. It takes a
 **screenshot** to see the desktop, **clicks** at position `134, 174` (where it
 spotted the Notes icon, the agent works in screen coordinates, like a human
 aiming the mouse), clicks again for a new note, and **types** `Hello World`.
-Every tool call shows its result (`→ clicked`); a failed one turns red with the
-error.
+Every tool call shows its result (`→ clicked`). A call the tool refused, for
+example with an input it does not accept, shows as a grey line with an "i" mark.
+Its caret opens what the tool returned. The agent got that answer too and carries
+on, so there is nothing for you to do.
 
 Then it **checks its work**: a final screenshot, expanded so you see exactly
 what the agent saw, and its conclusion, *"The note shows Hello World, step
