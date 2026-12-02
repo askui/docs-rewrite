@@ -16,25 +16,39 @@ not limited here. Usage limits for AskUI Inference are coming soon.
 ## Set the project's limit
 
 1. Open **Extending → Usage limit** (under **Agent behaviour**).
-2. Under **Monthly limit for this project**, enter an amount in USD, such as `200`
-   or `49.50`.
-3. Click **Save**.
+2. Tick **Enforce a monthly usage limit for this project**.
+3. In the field below, enter an amount in USD, such as `200` or `49.50`.
 
-The limit is saved in the project's `askui.json`, so everyone who opens the project
-shares it. **Remove limit** clears it. An empty field means no limit.
+Each change is saved as you make it: the checkbox at once, the amount when you leave
+the field. The limit is saved in the project's `askui.json`, so everyone who opens
+the project shares it.
 
-Below the field the tab shows what the project spent this month on this computer,
-for example `This month on this computer: $12.40 of $200.00.`
+- **Unticked**: the amount stays, greyed out, and limits nothing. Tick the checkbox
+  again to enforce it.
+- **Your personal limit**: when you enforce one, the tab says so, for example
+  `Your personal usage limit of $100.00 is set in Settings and applies to every project on this computer. Where both limits are enforced, the lower one applies.`
+  **Your usage limit** opens it in Settings.
+- **This month's spend**: below the field the tab shows what the project spent this
+  month on this computer, and which limit is in effect:
+  - `This month on this computer: $12.40 of $200.00, this project's limit.`
+  - `This month on this computer: $12.40 of $100.00, your personal limit from Settings.`
+  - `This month on this computer: $12.40. No usage limit is enforced.`
 
 ## Set a personal limit
 
 1. Open **Settings → AI Settings**.
-2. Under **Usage Limit**, enter an amount in USD.
-3. Click **Save**.
+2. Under **Usage Limit**, tick **Enforce a personal monthly usage limit**.
+3. In the field below, enter an amount in USD.
 
-Your personal limit applies to every project you open on this computer. When a
-project has a limit too, the lower of the two applies. A project cannot lift your
-personal limit.
+As on the project's tab, each change is saved as you make it, and unticked the
+amount stays and limits nothing.
+
+Your personal limit applies to every project you open on this computer. **It bounds
+each project's spend on its own**, not the sum over all projects: with a personal
+limit of $100, two projects can each spend $100 in a month.
+
+When a project enforces a limit too, the lower of the two applies. A project cannot
+lift your personal limit.
 
 ## What counts
 
@@ -58,14 +72,26 @@ a warning. Set the price in the model's provider settings under
 
 ## When the limit is near or reached
 
+The banner and the refusal name the limit in effect: the project's or your personal
+one. When both are equal, they name your personal one.
+
 - **From 80 %**: a banner above every page says, for example,
-  `This project has used $162.00 of its $200.00 usage limit this month.` It links to
-  the **Usage limit** tab.
+  `This project has used $162.00 of its $200.00 usage limit this month.` or
+  `This project has used $81.00 of your personal $100.00 usage limit this month.`
+  It links to where that limit is changed: **Project usage limit** opens
+  **Extending → Usage limit**, **Your usage limit** opens **Settings → AI Settings**.
 - **At 100 %**: the banner turns red and says that new AI work will not start. A run,
-  a Forge, a Dreaming pass, a commit message or a CSV import is refused with:
+  a Forge, a Dreaming pass, a commit message or a CSV import is refused. At the
+  project's limit with:
 
   ```text
-  This project reached its monthly usage limit: $200.00 of $200.00 spent on your own model this month. Raise the limit under Extending → Usage limit, or wait for the next month.
+  This project reached its monthly usage limit: $200.00 of $200.00 spent on your own model this month. Raise the project's limit under Extending → Usage limit, or wait for the next month.
+  ```
+
+  At your personal limit with:
+
+  ```text
+  Your personal monthly usage limit is reached: $100.00 of $100.00 spent on your own model in this project this month. It applies to every project on this computer. Raise it under Settings → AI Settings → Usage Limit, or wait for the next month.
   ```
 
   A run ends with this message before any device connects.
@@ -74,7 +100,8 @@ a warning. Set the price in the model's provider settings under
   reports and the In-Flight Guidance reviewer of a run that started are counted but
   never refused.
 
-Raising the limit, or the first day of the next month, lets work start again.
+Raising the limit, unticking it, or the first day of the next month lets work start
+again. The banner follows a changed limit at once.
 
 ## Each computer counts its own spend
 
@@ -98,12 +125,18 @@ user's settings on that machine:
   [code 6](/docs/running-tests/cli#exit-codes).
 - **A model without a price** under a limit gets a `Warning:` line too.
 
-Set the project's limit from the terminal:
+Set and enforce the project's limit from the terminal:
 
 ```bash
-askui config set usageLimit.monthlyUsd 200 --scope project
-askui config unset usageLimit.monthlyUsd --scope project
+askui config set usageLimit.enabled true usageLimit.monthlyUsd 200 --scope project
 ```
 
-`--scope user` sets your personal limit. See
+Stop enforcing it, and keep the amount:
+
+```bash
+askui config set usageLimit.enabled false --scope project
+```
+
+`--scope user` does the same for your personal limit. A limit stored in either scope
+counts only while its `usageLimit.enabled` is `true`. See
 [Configure the CLI](/docs/running-tests/cli-configuration#usage-limit).

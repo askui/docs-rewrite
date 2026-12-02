@@ -455,10 +455,15 @@ the global model's provider.
 
 ### Usage limit
 
+**`usageLimit.enabled`** (`project`, `user`): `true` enforces the scope's limit.
+`false` (default) keeps the amount and limits nothing.
+
 **`usageLimit.monthlyUsd`** (`project`, `user`): the most the work on your own
-model may cost the Project in a calendar month, in USD, 0 or more. Unset is no
-limit. When `project` and `user` both hold a value, the lower one applies, whatever
-the order above. A value from an environment variable counts as the Project's.
+model may cost the Project in a calendar month, in USD, 0 or more. A stored amount
+counts only while `usageLimit.enabled` beside it is `true`. When `project` and
+`user` both enforce a limit, the lower one applies, whatever the order above. A
+value from an environment variable, such as `ASKUI_USAGELIMIT__MONTHLYUSD`, counts
+as the Project's, unless `ASKUI_USAGELIMIT__ENABLED` is `false`.
 See [Usage limit](/docs/extending/usage-limit).
 
 ### Network
