@@ -61,8 +61,8 @@ the emulator may still come up; Start again reconnects to it.
 
 **An Android emulator is greyed out** — this computer cannot run the emulator,
 because it offers no hardware virtualization. That is usually a virtual machine
-without nested virtualization. Onboarding, **Add device** and **Settings → This
-machine → Android** say so before anything is downloaded. Turn on nested
+without nested virtualization. Onboarding, **Add device** and **Settings →
+AgentOS → Android** say so before anything is downloaded. Turn on nested
 virtualization for the virtual machine, or test on a
 [physical Android phone](/docs/devices/android-phone), which works in any virtual
 machine.
@@ -73,8 +73,8 @@ Android SDK is not installed (or no longer complete), and the card says
 first, and installs whatever is missing in that order with one click, or the
 manual steps tell you what to run yourself. Nothing downloads before you confirm.
 
-**Set up fails with "Install did not complete"** — open **Settings → This
-machine → Android**. Its **Emulator** section lists every piece the emulator needs,
+**Set up fails with "Install did not complete"** — open **Settings →
+AgentOS → Android**. Its **Emulator** section lists every piece the emulator needs,
 which version was found and where it lives, so you can see which one is the
 problem. A piece that is there but cannot be used says why: a Java older than 17,
 a JRE rather than a full JDK, or on Windows a Java under a folder with parentheses
