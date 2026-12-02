@@ -26,7 +26,7 @@ the project shares it.
 - **Unticked**: the amount stays, greyed out, and limits nothing. Tick the checkbox
   again to enforce it.
 - **Your personal limit**: when you enforce one, the tab says so, for example
-  `Your personal usage limit of $100.00 is set in Settings and applies to every project on this computer. Where both limits are enforced, the lower one applies.`
+  `Your personal usage limit of $100.00 per project is set in Settings and applies to each project on this computer on its own. Where both limits are enforced, the lower one applies.`
   **Your usage limit** opens it in Settings.
 - **This month's spend**: below the field the tab shows what the project spent this
   month on this computer, and which limit is in effect:
@@ -37,15 +37,15 @@ the project shares it.
 ## Set a personal limit
 
 1. Open **Settings → AI Settings**.
-2. Under **Usage Limit**, tick **Enforce a personal monthly usage limit**.
+2. Under **Usage Limit**, tick **Enforce a personal monthly usage limit per project**.
 3. In the field below, enter an amount in USD.
 
 As on the project's tab, each change is saved as you make it, and unticked the
 amount stays and limits nothing.
 
-Your personal limit applies to every project you open on this computer. **It bounds
-each project's spend on its own**, not the sum over all projects: with a personal
-limit of $100, two projects can each spend $100 in a month.
+Your personal limit is the most the work on your own model may cost per project and
+month, on this computer. **It applies to each project on its own**, not to all
+projects together: with $100, every project may spend up to $100 in a month.
 
 When a project enforces a limit too, the lower of the two applies. A project cannot
 lift your personal limit.
@@ -91,7 +91,7 @@ one. When both are equal, they name your personal one.
   At your personal limit with:
 
   ```text
-  Your personal monthly usage limit is reached: $100.00 of $100.00 spent on your own model in this project this month. It applies to every project on this computer. Raise it under Settings → AI Settings → Usage Limit, or wait for the next month.
+  Your personal monthly usage limit is reached: $100.00 of $100.00 spent on your own model in this project this month. It applies to each project on this computer on its own. Raise it under Settings → AI Settings → Usage Limit, or wait for the next month.
   ```
 
   A run ends with this message before any device connects.
