@@ -26,13 +26,13 @@ the project shares it.
 - **Unticked**: the amount stays, greyed out, and limits nothing. Tick the checkbox
   again to enforce it.
 - **Your personal limit**: when you enforce one, the tab says so, for example
-  `Your personal usage limit of $100.00 per project is set in Settings and applies to each project on this computer on its own. Where both limits are enforced, the lower one applies.`
+  `Your personal usage limit of $100.000 per project is set in Settings and applies to each project on this computer on its own. Where both limits are enforced, the lower one applies.`
   **Your usage limit** opens it in Settings.
 - **This month's spend**: below the field the tab shows what the project spent this
   month on this computer, and which limit is in effect:
-  - `This month on this computer: $12.40 of $200.00, this project's limit.`
-  - `This month on this computer: $12.40 of $100.00, your personal limit from Settings.`
-  - `This month on this computer: $12.40. No usage limit is enforced.`
+  - `This month on this computer: $12.400 of $200.000, this project's limit.`
+  - `This month on this computer: $12.400 of $100.000, your personal limit from Settings.`
+  - `This month on this computer: $12.400. No usage limit is enforced.`
 
 ## Set a personal limit
 
@@ -76,8 +76,8 @@ The banner and the refusal name the limit in effect: the project's or your perso
 one. When both are equal, they name your personal one.
 
 - **From 80 %**: a banner above every page says, for example,
-  `This project has used $162.00 of its $200.00 usage limit this month.` or
-  `This project has used $81.00 of your personal $100.00 usage limit this month.`
+  `This project has used $162.000 of its $200.000 usage limit this month.` or
+  `This project has used $81.000 of your personal $100.000 usage limit this month.`
   It links to where that limit is changed: **Project usage limit** opens
   **Extending → Usage limit**, **Your usage limit** opens **Settings → AI Settings**.
 - **At 100 %**: the banner turns red and says that new AI work will not start. A run,
@@ -85,13 +85,13 @@ one. When both are equal, they name your personal one.
   project's limit with:
 
   ```text
-  This project reached its monthly usage limit: $200.00 of $200.00 spent on your own model this month. Raise the project's limit, or wait for the next month.
+  This project reached its monthly usage limit: $200.000 of $200.000 spent on your own model this month. Raise the project's limit, or wait for the next month.
   ```
 
   At your personal limit with:
 
   ```text
-  Your personal monthly usage limit is reached: $100.00 of $100.00 spent on your own model in this project this month. It applies to each project on this computer on its own. Raise it, or wait for the next month.
+  Your personal monthly usage limit is reached: $100.000 of $100.000 spent on your own model in this project this month. It applies to each project on this computer on its own. Raise it, or wait for the next month.
   ```
 
   A run ends with this message before any device connects. The banner's link opens
@@ -127,13 +127,13 @@ user's settings on that machine:
   raise. At the project's limit:
 
   ```text
-  This project reached its monthly usage limit: $200.00 of $200.00 spent on your own model this month. Raise it with 'askui config set usageLimit.monthlyUsd <amount> --scope project', or wait for the next month.
+  This project reached its monthly usage limit: $200.000 of $200.000 spent on your own model this month. Raise it with 'askui config set usageLimit.monthlyUsd <amount> --scope project', or wait for the next month.
   ```
 
   At your personal limit:
 
   ```text
-  Your personal monthly usage limit is reached: $100.00 of $100.00 spent on your own model in this project this month. It applies to each project on this computer on its own. Raise it with 'askui config set usageLimit.monthlyUsd <amount> --scope user', or wait for the next month.
+  Your personal monthly usage limit is reached: $100.000 of $100.000 spent on your own model in this project this month. It applies to each project on this computer on its own. Raise it with 'askui config set usageLimit.monthlyUsd <amount> --scope user', or wait for the next month.
   ```
 
 - **A model without a price** under a limit gets a `Warning:` line too.
