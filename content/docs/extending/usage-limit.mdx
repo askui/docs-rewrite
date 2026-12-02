@@ -122,7 +122,19 @@ user's settings on that machine:
 
 - **From 80 %** it prints a `Warning:` line before the run.
 - **At the limit** it does not start the run and exits with
-  [code 6](/docs/running-tests/cli#exit-codes).
+  [code 6](/docs/running-tests/cli#exit-codes). The message names the setting to
+  raise. At the project's limit:
+
+  ```text
+  This project reached its monthly usage limit: $200.00 of $200.00 spent on your own model this month. Raise it with 'askui config set usageLimit.monthlyUsd <amount> --scope project', or wait for the next month.
+  ```
+
+  At your personal limit:
+
+  ```text
+  Your personal monthly usage limit is reached: $100.00 of $100.00 spent on your own model in this project this month. It applies to each project on this computer on its own. Raise it with 'askui config set usageLimit.monthlyUsd <amount> --scope user', or wait for the next month.
+  ```
+
 - **A model without a price** under a limit gets a `Warning:` line too.
 
 Set and enforce the project's limit from the terminal:
@@ -138,5 +150,7 @@ askui config set usageLimit.enabled false --scope project
 ```
 
 `--scope user` does the same for your personal limit. A limit stored in either scope
-counts only while its `usageLimit.enabled` is `true`. See
+counts only while its `usageLimit.enabled` is `true`. So does a limit from
+environment variables: a pipeline sets both `ASKUI_USAGELIMIT__ENABLED=true` and
+`ASKUI_USAGELIMIT__MONTHLYUSD=<amount>`, and that limit counts as the project's. See
 [Configure the CLI](/docs/running-tests/cli-configuration#usage-limit).

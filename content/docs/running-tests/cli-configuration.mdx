@@ -462,8 +462,9 @@ the global model's provider.
 model may cost the Project in a calendar month, in USD, 0 or more. A stored amount
 counts only while `usageLimit.enabled` beside it is `true`. When `project` and
 `user` both enforce a limit, the lower one applies, whatever the order above. A
-value from an environment variable, such as `ASKUI_USAGELIMIT__MONTHLYUSD`, counts
-as the Project's, unless `ASKUI_USAGELIMIT__ENABLED` is `false`.
+limit from environment variables counts only when enabled, like the one of any
+other scope: a pipeline sets both `ASKUI_USAGELIMIT__ENABLED=true` and
+`ASKUI_USAGELIMIT__MONTHLYUSD=<amount>`, and that limit counts as the Project's.
 See [Usage limit](/docs/extending/usage-limit).
 
 ### Network
