@@ -1,0 +1,133 @@
+---
+icon: Bot
+title: AskUI MCP for AI agents
+description: Let AI agents such as Claude Code, Grok Build or Codex work with your AskUI projects through askui mcp.
+---
+
+AskUI MCP lets an AI agent work with your AskUI projects: read and write tests,
+start runs, read their results, and set a project up. The agent's client starts
+`askui mcp`, the [CLI](/docs/running-tests/cli) that ships with AskUI Desktop, so
+AskUI Desktop does not have to be open.
+
+<Callout title="Not the same as MCP servers">
+  [MCP servers](/docs/extending/mcp) give the AskUI agent more tools during a run.
+  AskUI MCP goes the other way: it gives another AI agent AskUI's tools.
+</Callout>
+
+## Turn it on
+
+AskUI MCP is off until you allow it.
+
+1. Open **Settings → CLI & MCP**.
+2. Under **AskUI MCP**, turn on **Allow AI agents**.
+
+From a terminal, `askui config set askuiMcp.enabled true` does the same.
+
+Turned off, `askui mcp` does not start, and a server that already runs refuses
+its next call. The clients keep their entries.
+
+## Activate a client
+
+1. Open **Settings → CLI & MCP**.
+2. Under **Clients**, click **Activate** next to your client.
+3. Do what the message says, so that the client loads the change.
+
+AskUI adds its entry the way each client installs a server. The entry starts the
+CLI of this AskUI Desktop. In the client, the server is named `AskUI`.
+
+| Client | After you activate it |
+| --- | --- |
+| Claude (desktop app) | Quit Claude completely and open it again. |
+| Claude Code | Start a new session. |
+| Grok Build (formerly Cursor) | Grok Build opens and asks you to install AskUI. Confirm it there. |
+| GitHub Copilot (VS Code) | Open a new Copilot chat. |
+| GitHub Copilot (Visual Studio), Windows | Turn on AskUI's tools in Copilot's tool list. |
+| Codex | Start a new session. |
+| Gemini CLI | Start a new session. |
+
+An activated client moves to **Activated clients**. AskUI reads the clients'
+configuration again while the page is open, so a client you confirmed in Grok
+Build moves there by itself.
+
+On macOS, start AskUI Desktop from Applications before you activate a client.
+Started from the disk image, the client's entry would point at a path that goes
+away, so the **Activate** buttons are off.
+
+## Deactivate a client
+
+1. Under **Activated clients**, click **Deactivate…** next to the client.
+2. Click **Remove**.
+
+The client no longer sees AskUI's tools. Its other servers stay.
+
+## Repair a client
+
+A client whose entry is from an earlier version, or starts a copy of AskUI
+Desktop that moved, shows as **Outdated**.
+
+- **Most clients**: AskUI Desktop repairs the entry by itself when it starts.
+  **Repair** does it by hand.
+- **Grok Build**: click **Repair**, then confirm the install in Grok Build.
+  AskUI never changes Grok Build's entry without your confirmation.
+
+## Add another client
+
+For a client that is not in the list:
+
+1. Under **Other clients**, click **Add other client**.
+2. Copy the **Command**, or the **JSON** entry for the client's configuration.
+
+## What agents can do
+
+The same as you do in AskUI Desktop, on the projects you name:
+
+- **Projects**: create a project from a template, or open a folder as one. Both
+  appear under the recent projects of AskUI Desktop.
+- **Tests, procedures and plans**: read, write, move and delete them, and read
+  how a test is written in this project.
+- **Runs**: start a test plan or a test on chosen devices, follow it step by
+  step, cancel it, and read its result. The Runs page shows such a run as
+  *Started by an AI agent through AskUI MCP*.
+- **Reports**: create a [management report](/docs/results/management-report), or
+  [save a run's report](/docs/results/export) as PDF, JSON or JUnit XML in the
+  project's `reports` folder.
+- **Triggers**: add, change, pause and remove [triggers](/docs/running-tests/scheduling).
+- **Devices**: add, change and remove a project's devices, among them Android
+  emulators and iOS simulators, and install what this computer needs for a kind
+  of device, such as AgentOS.
+- **Extending**: set up a project's MCP servers, Tool Store tools,
+  [reporting](/docs/extending/reporting), [caching](/docs/extending/caching),
+  [In-Flight Guidance](/docs/extending/in-flight-guidance) and
+  [Dreaming](/docs/extending/dreaming).
+- **Forge**: generate tests, prompts and custom tools with
+  [PromptForge, TestForge and ToolForge](/docs/extending/forge), and answer their
+  questions.
+- **Dreaming**: start a pass, and accept or reject its proposals.
+
+Runs go through the run service. When an agent starts a run and the run service
+does not run, AskUI starts it. A run service started this way ends after 30
+minutes without a run or a trigger to watch.
+
+## What protects your work
+
+- **Unsaved changes stay yours.** An agent cannot write, move or delete a file
+  that has unsaved changes in AskUI Desktop. It is told to ask you to save or
+  discard them first.
+- **No change goes over another.** An agent writes a file only as it read it.
+  When the file changed since, the write is refused and the agent reads it again.
+  An editor of AskUI Desktop that has the file open asks you to **Reload** or
+  **Overwrite** when an agent changed it.
+- **You decide what cannot be undone.** Deleting, removing a device or an MCP
+  server, opening a folder that is no project yet, turning caching or Dreaming
+  on, and installing or removing what this computer needs all ask you first. A
+  client that can ask you shows the question itself. Any other client's agent
+  has to ask you before it may go on.
+- **Licences only from you.** Installing the Android SDK accepts Google's
+  licences. Only a client that asks you itself can do it, otherwise you do it in
+  AskUI Desktop.
+- **Secrets stay in AskUI Desktop.** No secret passes through AskUI MCP: a
+  [secret](/docs/extending/secrets), an API key or a password is never shown
+  to an agent, and an agent cannot set one. Set them in AskUI Desktop.
+
+When AskUI refuses a call, the agent gets the reason and what to ask you. See
+[AskUI MCP troubleshooting](/docs/troubleshooting/askui-mcp).
