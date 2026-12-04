@@ -28,6 +28,9 @@ its next call. The clients keep their entries.
 
 ## Activate a client
 
+**Settings → CLI & MCP** lists every supported client under **Clients**, each
+with its state.
+
 1. Open **Settings → CLI & MCP**.
 2. Under **Clients**, click **Activate** next to your client.
 3. Do what the message says, so that the client loads the change.
@@ -45,18 +48,47 @@ CLI of this AskUI Desktop. In the client, the server is named `AskUI`.
 | Codex | Start a new session. |
 | Gemini CLI | Start a new session. |
 
-An activated client moves to **Activated clients**. AskUI reads the clients'
+The client's row then shows **Activated**. AskUI reads the clients'
 configuration again while the page is open, so a client you confirmed in Grok
-Build moves there by itself.
+Build shows **Activated** by itself.
 
-On macOS, start AskUI Desktop from Applications before you activate a client.
-Started from the disk image, the client's entry would point at a path that goes
-away, so the **Activate** buttons are off.
+What a row can show:
+
+- **Not installed on this computer**: install the client, then come back and
+  click **Activate**. Until then, **Activate** is off.
+- **Activated**: the client starts AskUI MCP of this AskUI Desktop.
+- **Outdated**: see [Repair a client](#repair-a-client).
+- **Its configuration file is no valid JSON**: AskUI cannot read the client's
+  configuration. Fix the file in the client first, then click **Activate**.
+
+The last row, **Microsoft Copilot**, shows **Coming soon**: the Copilot app for
+Windows does not take MCP servers yet.
+
+On macOS, move AskUI Desktop to Applications and open it from there before you
+activate a client. Started from the disk image or a temporary copy, the
+client's entry would point at a path that goes away, so AskUI does not offer
+**Activate**.
+
+## Use the AskUI MCP button
+
+At the bottom of the sidebar, beside your account, is the AskUI MCP button. Its
+icon shows the logos of the clients in turn: the connected ones, else the
+installed ones. The icon is dimmed while AskUI MCP is off. When the sidebar is
+expanded, the button also shows the client's name.
+
+Click the button to open a short list:
+
+- The **AskUI MCP** switch, the same as **Allow AI agents**.
+- Every client, with **Connect**, **Repair** or **Connected**. A client marked
+  **Not installed** cannot be connected.
+- **All settings for AskUI MCP** opens **Settings → CLI & MCP**.
+
+**Connect** activates the client, and also turns AskUI MCP on.
 
 ## Deactivate a client
 
-1. Under **Activated clients**, click **Deactivate…** next to the client.
-2. Click **Remove**.
+1. Under **Clients**, click **Deactivate…** next to the client.
+2. AskUI asks *Remove AskUI MCP from …?* Click **Remove**.
 
 The client no longer sees AskUI's tools. Its other servers stay.
 
