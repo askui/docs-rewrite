@@ -485,6 +485,7 @@ how many as `not executed`, and the run does not pass.
 | `2` | Usage error: an unknown option, a missing or bad value, or two options that exclude each other. | the pipeline author |
 | `3` | Environment or configuration error: missing or rejected credentials; a project, target, or plan that cannot be read; a custom tool that does not compile; a device that cannot be reached; a test that declares several platforms; a profile the CLI cannot run; an unset `${VAR}`; a start URL that does not load; a provisioned device that AskUI Desktop holds. | the pipeline author |
 | `4` | No tests ran: the selection was empty, or no test result was produced. | the pipeline author |
+| `6` | The project reached the monthly [usage limit](/docs/extending/usage-limit) in effect on your own model, the project's or your personal one, so the run did not start. Raise `usageLimit.monthlyUsd` in the scope the message names, or wait for the next month. | the budget owner |
 | `130` | Canceled (Ctrl+C). The results written so far are kept. | whoever pressed Ctrl+C |
 
 A usage error or a configuration error ends the CLI before the first model
