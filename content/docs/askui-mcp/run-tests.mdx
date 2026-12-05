@@ -1,0 +1,42 @@
+---
+icon: Play
+title: Run tests from an AI agent
+description: Ask an AI agent to run your AskUI tests, follow the run and read its result through AskUI MCP.
+---
+
+An AI agent with [AskUI MCP](/docs/askui-mcp) can run your tests for you. You ask
+in your own words, for example "Run the smoke plan of my shop project". The agent
+starts the run, follows it and tells you the result. To test a feature you are
+building, see [Test as a developer](/docs/running-tests/as-a-developer).
+
+## Before you start
+
+- AskUI MCP is on, and your client is activated. See [AskUI MCP for AI agents](/docs/askui-mcp).
+- The project has the tests, and a test plan or a device to run them on. See
+  [Running tests](/docs/running-tests).
+
+## What the agent does
+
+1. The agent starts a test plan, or a single test or folder. It names the devices
+   to run on, or lets a plan use its own devices. AskUI starts one run per device.
+2. The run goes to the run service. If the run service is not running, AskUI starts it.
+3. The agent follows the run step by step until it ends.
+4. The agent reads the result and the report, and tells you what passed and what failed.
+
+The run goes on when the agent's session ends. You can follow it in AskUI Desktop
+on the **Runs** page, where it shows **MCP** as its source and the client's name.
+
+## Stop a run
+
+Ask the agent to stop the run. It stops a queued or a running run, also one that
+someone else started. You can also stop the run on the **Runs** page.
+
+## Read the result later
+
+A finished run stays in the project. Ask the agent for the result of an earlier
+run, or open it on the **Runs** page. To keep a report as a file, ask the agent to
+[save the run's report](/docs/results/export) as PDF, JSON or JUnit XML.
+
+## If a run does not start
+
+See [AskUI MCP troubleshooting](/docs/troubleshooting/askui-mcp).

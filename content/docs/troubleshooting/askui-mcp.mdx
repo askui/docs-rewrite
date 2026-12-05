@@ -1,0 +1,60 @@
+---
+title: AskUI MCP
+description: What to do when an AI agent cannot reach AskUI, cannot write a file, or cannot start a run.
+---
+
+When AskUI refuses an agent's call, the agent gets the reason and what to ask
+you. The entries below are the reasons you are most likely to hear about. How
+to set up AskUI MCP is on [AskUI MCP for AI agents](/docs/askui-mcp).
+
+### The agent says AskUI MCP is off
+
+AskUI MCP is off until you allow it.
+
+1. Open **Settings → CLI & MCP**.
+2. Turn on **Allow AI agents**.
+
+Or run `askui config set askuiMcp.enabled true`. A server that already runs
+takes the agent's next call. A client that started while AskUI MCP was off
+shows the server as failed: restart that client.
+
+### The client does not show AskUI's tools
+
+The client loads its servers when it starts.
+
+1. In **Settings → CLI & MCP**, under **Clients**, check that the client shows
+   **Activated**. A client marked **Outdated** needs **Repair**.
+2. Restart the client the way the message after **Activate** said: quit Claude
+   completely and open it again, or start a new session in Claude Code, Codex
+   and Gemini CLI.
+
+### The agent cannot change a test
+
+The agent is told that the file has unsaved changes in AskUI Desktop. AskUI
+never writes over your unsaved work.
+
+1. Open the file in AskUI Desktop.
+2. Save or discard your changes.
+3. Let the agent try again.
+
+### The agent cannot open a project folder on macOS
+
+macOS keeps the folder closed to the app that runs `askui mcp`, such as your
+terminal or your AI client.
+
+1. Open **System Settings → Privacy & Security → Files and Folders**.
+2. Allow that app to open the folder.
+
+### A run does not start
+
+The agent names the reason. The usual ones:
+
+- **The run service does not run**: open **Settings → General** and turn the
+  run service on. Normally AskUI starts it by itself when an agent starts a run.
+- **A run service of another version is busy**: it belongs to AskUI Desktop
+  before an update. Let its runs end, then restart the run service in
+  **Settings → General**.
+- **Not signed in**: run `askui login`, or set up a license or your own model
+  in AskUI Desktop. The agent's runs use the CLI's sign-in.
+- **A device is busy**: a run that holds the device is named. Wait until it
+  ends, or stop it.
