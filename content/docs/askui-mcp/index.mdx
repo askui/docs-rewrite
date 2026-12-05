@@ -113,28 +113,16 @@ For a client that is not in the list:
 
 The same as you do in AskUI Desktop, on the projects you name:
 
-- **Projects**: create a project from a template, or open a folder as one. Both
-  appear under the recent projects of AskUI Desktop.
-- **Tests, procedures and plans**: read, write, move and delete them, and read
-  how a test is written in this project.
-- **Runs**: start a test plan or a test on chosen devices, follow it step by
-  step, cancel it, and read its result. The Runs page shows such a run as
-  *Started by an AI agent through AskUI MCP*.
-- **Reports**: create a [management report](/docs/results/management-report), or
-  [save a run's report](/docs/results/export) as PDF, JSON or JUnit XML in the
-  project's `reports` folder.
-- **Triggers**: add, change, pause and remove [triggers](/docs/running-tests/scheduling).
-- **Devices**: add, change and remove a project's devices, among them Android
-  emulators and iOS simulators, and install what this computer needs for a kind
-  of device, such as AgentOS.
-- **Extending**: set up a project's MCP servers, Tool Store tools,
-  [reporting](/docs/extending/reporting), [caching](/docs/extending/caching),
-  [In-Flight Guidance](/docs/extending/in-flight-guidance) and
-  [Dreaming](/docs/extending/dreaming).
-- **Forge**: generate tests, prompts and custom tools with
-  [PromptForge, TestForge and ToolForge](/docs/extending/forge), and answer their
-  questions.
-- **Dreaming**: start a pass, and accept or reject its proposals.
+| Feature | What the agent does | Page |
+| --- | --- | --- |
+| Run tests | Start a test plan, a test or a folder on chosen devices, follow it step by step, stop it. | [Run tests from an AI agent](/docs/askui-mcp/run-tests) |
+| Write tests | Read the authoring guide, write tests, procedures and plans, generate with TestForge, PromptForge and ToolForge. | [Write tests with an AI agent](/docs/askui-mcp/write-tests) |
+| Set up projects | Create and open projects, add devices, install what this computer needs, change settings, MCP servers, Tool Store tools and triggers. | [Set up projects with an AI agent](/docs/askui-mcp/set-up-projects) |
+| Read results | Read runs and their steps, create management reports and export a run's report, work through Dreaming's proposals. | [Read results with an AI agent](/docs/askui-mcp/results) |
+
+Building a feature with a coding agent? See [Test as a developer](/docs/running-tests/as-a-developer):
+the agent finds the blast radius of your change, runs the affected tests and adds
+test cases for the feature.
 
 Runs go through the run service. When an agent starts a run and the run service
 does not run, AskUI starts it. A run service started this way ends after 30

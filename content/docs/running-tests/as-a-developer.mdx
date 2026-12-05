@@ -1,0 +1,104 @@
+---
+icon: Code
+title: Test as a developer
+description: Let your coding agent find the blast radius of a feature, run the AskUI tests it touches, and add test cases for it to your QA project through AskUI MCP.
+---
+
+You build your product with a coding agent such as Claude Code, Codex, GitHub
+Copilot or Grok Build. With [AskUI MCP](/docs/askui-mcp), the same agent works
+with your AskUI project too. So when you finish a feature, the agent tests it
+through the UI before you open a pull request.
+
+## Before you start
+
+- AskUI MCP is on, and your coding agent is activated. See
+  [AskUI MCP for AI agents](/docs/askui-mcp).
+- Your QA project is an AskUI project, with a device the tests run on, such as a
+  [web browser](/docs/devices/web-browser) for a web app. The agent names it by
+  its folder, so tell the agent where it is, or open AskUI Desktop on it once.
+- The QA project can live in its own repository. The agent works on it beside
+  your product's code.
+
+## The loop
+
+1. **Build the feature** with your coding agent, as you do today.
+2. **Ask for the blast radius**: which tests of the QA project the change can
+   break.
+3. **Run those tests.** The agent starts them, follows them and reads their result.
+4. **Add test cases** for what the feature adds and no test covers yet.
+5. **Run the new tests**, fix the feature or the tests, and run again until they
+   pass.
+
+You can ask for each step on its own, or for all of them at once:
+
+```text
+I changed the checkout. Find the blast radius in our QA project at ~/qa/shop,
+run the affected tests on the Chrome device, and add tests for the new
+discount code field.
+```
+
+## Find the blast radius
+
+The blast radius of a change is the set of tests that can break because of it: the
+tests that walk through a screen you changed, use a label or a field you renamed,
+or call a procedure that does.
+
+AskUI has no blast radius command. Your coding agent works it out, because it
+sees both sides:
+
+- **Your change**: the diff tells it which screens, routes, labels and flows you
+  touched.
+- **Your QA project**: through AskUI MCP it reads the tests, the procedures, the
+  UI knowledge in `ui.md` and the test plans.
+
+It matches the two and answers with a list: each affected test with the reason,
+and the plans that contain it. It also names what the change adds that no test
+covers yet. That gap is where the new test cases go.
+
+```text
+What is the blast radius of my last commit in the QA project at ~/qa/shop?
+```
+
+A test the agent missed still runs in your regular plans and
+[schedules](/docs/running-tests/scheduling). The blast radius is a quick first
+check, not a replacement for them.
+
+## Run the affected tests
+
+The agent starts the affected tests as one run per device, follows each run step
+by step, and tells you what passed and what failed. For a failed test it reads
+the run's steps, so it can tell a broken feature from a test that needs an
+update. See [Run tests from an AI agent](/docs/askui-mcp/run-tests).
+
+On the **Runs** page, such a run shows that an AI agent started it through AskUI
+MCP.
+
+## Add test cases for the feature
+
+1. The agent reads the QA project's authoring guide: the test format, the
+   procedures, the rules and the UI knowledge.
+2. It writes a test for each case of the feature, the happy path and the cases
+   that must be refused, and calls the project's procedures instead of repeating
+   their steps. From a specification, a PDF or a screen recording, it can use
+   [TestForge](/docs/extending/forge) instead.
+3. It adds the new tests to the test plan that runs them, so your regular runs
+   pick them up.
+4. It runs them on the device, and changes them until they pass on the finished
+   feature.
+
+See [Write tests with an AI agent](/docs/askui-mcp/write-tests).
+
+```text
+Add test cases for the discount code field to ~/qa/shop: a valid code, an
+expired code and an empty field. Put them in the smoke plan and run them.
+```
+
+When your QA project lives in its own repository, commit the new tests there
+and link them from your pull request, so the review sees the feature and its
+tests together.
+
+## Run them in CI
+
+The tests the agent added are files of your QA project. Your pipeline runs them
+with the [AskUI CLI](/docs/running-tests/cli), without an agent and without
+AskUI Desktop.
