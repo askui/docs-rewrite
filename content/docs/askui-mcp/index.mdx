@@ -128,6 +128,19 @@ Runs go through the run service. When an agent starts a run and the run service
 does not run, AskUI starts it. A run service started this way ends after 30
 minutes without a run or a trigger to watch.
 
+## Give the agent these docs
+
+AskUI MCP tells an agent how to call AskUI. For how AskUI works, point the agent at
+this documentation in its LLM-readable form:
+
+- [`https://docs.askui.com/llms.txt`](https://docs.askui.com/llms.txt): the list
+  of all pages, with a link and a line on each.
+- [`https://docs.askui.com/llms-full.txt`](https://docs.askui.com/llms-full.txt):
+  every page in one file.
+
+For example, add a line to your project's `CLAUDE.md` or `AGENTS.md`: *For AskUI,
+read https://docs.askui.com/llms.txt.*
+
 ## What protects your work
 
 - **Unsaved changes stay yours.** An agent cannot write, move or delete a file
