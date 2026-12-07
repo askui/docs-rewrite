@@ -1,0 +1,60 @@
+---
+icon: Settings
+title: Set up projects with an AI agent
+description: Let an AI agent create projects, add devices, install what this computer needs, and set up a project's extensions and triggers through AskUI MCP.
+---
+
+An AI agent with [AskUI MCP](/docs/askui-mcp) can set up a project the way you do
+in AskUI Desktop. You ask in your own words, for example "Create a project for
+our web shop and add a Chrome browser to it".
+
+## Projects
+
+- **Create a project** in a folder, from the blank template or the First steps
+  example. The folder is made when it does not exist.
+- **Open a folder** as a project. A folder that is no AskUI project yet is set up
+  only after you agreed. AskUI then adds only the files it needs.
+
+Both appear under the recent projects of AskUI Desktop. See
+[Projects](/docs/projects).
+
+## Devices
+
+- **Add, change and remove** a project's devices, as on the **Devices** page. The
+  agent reads first what a field can be set to, such as an Android emulator's
+  system images or a web browser's engines.
+- **Android emulators and iOS simulators** are created when the device is first
+  connected or a run first uses it. Removing the device keeps the emulator or
+  simulator on this computer. Remove it on the **Devices** page.
+- **Install what this computer needs** for a kind of device: AgentOS for a
+  computer, the browser builds for a web browser, the Android SDK and
+  platform-tools for Android, Xcode and idb_companion for iOS on macOS. The
+  agent asks you first, and the run service installs it, so the install goes on
+  when the agent's session ends.
+
+Installing the Android SDK accepts Google's licences. Only a client that asks you
+itself can start it. Otherwise install it in AskUI Desktop. See
+[Devices](/docs/devices).
+
+## Project settings
+
+The agent reads and changes a project's settings in **Extending**:
+
+- [Caching](/docs/extending/caching), [In-Flight Guidance](/docs/extending/in-flight-guidance),
+  [Reporting](/docs/extending/reporting) and [Dreaming](/docs/extending/dreaming).
+  Turning caching or Dreaming on needs your yes, as in AskUI Desktop.
+- [MCP servers](/docs/extending/mcp) the AskUI agent uses during a run: add,
+  change and remove them. A header value that could be a credential reads
+  `********` to the agent.
+- [Tool Store](/docs/extending/tools) tools: switch them on or off and fill in
+  their fields. A secret field is set up by you in AskUI Desktop.
+
+A model is named by provider and model ID, never by a key. See
+[Model providers](/docs/extending/model-providers).
+
+## Triggers
+
+The agent adds, changes, pauses, resumes and removes a project's
+[triggers](/docs/running-tests/scheduling): a daily time or an interval, an
+e-mail, or a file change. A removed trigger never fires again. The test or plan
+it ran stays.

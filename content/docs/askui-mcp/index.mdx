@@ -1,0 +1,166 @@
+---
+icon: Bot
+title: AskUI MCP for AI agents
+description: Let AI agents such as Claude Code, Grok Build or Codex work with your AskUI projects through askui mcp.
+---
+
+AskUI MCP lets an AI agent work with your AskUI projects: read and write tests,
+start runs, read their results, and set a project up. The agent's client starts
+`askui mcp`, the [CLI](/docs/running-tests/cli) that ships with AskUI Desktop, so
+AskUI Desktop does not have to be open.
+
+<Callout title="Not the same as MCP servers">
+  [MCP servers](/docs/extending/mcp) give the AskUI agent more tools during a run.
+  AskUI MCP goes the other way: it gives another AI agent AskUI's tools.
+</Callout>
+
+## Turn it on
+
+AskUI MCP is off until you allow it.
+
+1. Open **Settings → CLI & MCP**.
+2. Under **AskUI MCP**, turn on **Allow AI agents**.
+
+From a terminal, `askui config set askuiMcp.enabled true` does the same.
+
+Turned off, `askui mcp` does not start, and a server that already runs refuses
+its next call. The clients keep their entries.
+
+## Activate a client
+
+**Settings → CLI & MCP** lists every supported client under **Clients**, each
+with its state.
+
+1. Open **Settings → CLI & MCP**.
+2. Under **Clients**, click **Activate** next to your client.
+3. Do what the message says, so that the client loads the change.
+
+AskUI adds its entry the way each client installs a server. The entry starts the
+CLI of this AskUI Desktop. In the client, the server is named `AskUI`.
+
+| Client | After you activate it |
+| --- | --- |
+| Claude (desktop app) | Quit Claude completely and open it again. |
+| Claude Code | Start a new session. |
+| Grok Build (formerly Cursor) | Grok Build opens and asks you to install AskUI. Confirm it there. |
+| GitHub Copilot (VS Code) | Open a new Copilot chat. |
+| GitHub Copilot (Visual Studio), Windows | Turn on AskUI's tools in Copilot's tool list. |
+| Codex | Start a new session. |
+| Gemini CLI | Start a new session. |
+
+The client's row then shows **Activated**. AskUI reads the clients'
+configuration again while the page is open, so a client you confirmed in Grok
+Build shows **Activated** by itself.
+
+What a row can show:
+
+- **Not installed on this computer**: install the client, then come back and
+  click **Activate**. Until then, **Activate** is off.
+- **Activated**: the client starts AskUI MCP of this AskUI Desktop.
+- **Outdated**: see [Repair a client](#repair-a-client).
+- **Its configuration file is no valid JSON**: AskUI cannot read the client's
+  configuration. Fix the file in the client first, then click **Activate**.
+
+The last row, **Microsoft Copilot**, shows **Coming soon**: the Copilot app for
+Windows does not take MCP servers yet.
+
+On macOS, move AskUI Desktop to Applications and open it from there before you
+activate a client. Started from the disk image or a temporary copy, the
+client's entry would point at a path that goes away, so AskUI does not offer
+**Activate**.
+
+## Use the AskUI MCP button
+
+At the bottom of the sidebar, beside your account, is the AskUI MCP button. Its
+icon shows the logos of the clients in turn: the connected ones, else the
+installed ones. The icon is dimmed while AskUI MCP is off. When the sidebar is
+expanded, the button also shows the client's name.
+
+Click the button to open a short list:
+
+- The **AskUI MCP** switch, the same as **Allow AI agents**.
+- Every client, with **Connect**, **Repair** or **Connected**. A client marked
+  **Not installed** cannot be connected.
+- **All settings for AskUI MCP** opens **Settings → CLI & MCP**.
+
+**Connect** activates the client, and also turns AskUI MCP on.
+
+## Deactivate a client
+
+1. Under **Clients**, click **Deactivate…** next to the client.
+2. AskUI asks *Remove AskUI MCP from …?* Click **Remove**.
+
+The client no longer sees AskUI's tools. Its other servers stay.
+
+## Repair a client
+
+A client whose entry is from an earlier version, or starts a copy of AskUI
+Desktop that moved, shows as **Outdated**.
+
+- **Most clients**: AskUI Desktop repairs the entry by itself when it starts.
+  **Repair** does it by hand.
+- **Grok Build**: click **Repair**, then confirm the install in Grok Build.
+  AskUI never changes Grok Build's entry without your confirmation.
+
+## Add another client
+
+For a client that is not in the list:
+
+1. Under **Other clients**, click **Add other client**.
+2. Copy the **Command**, or the **JSON** entry for the client's configuration.
+
+## What agents can do
+
+The same as you do in AskUI Desktop, on the projects you name:
+
+| Feature | What the agent does | Page |
+| --- | --- | --- |
+| Run tests | Start a test plan, a test or a folder on chosen devices, follow it step by step, stop it. | [Run tests from an AI agent](/docs/askui-mcp/run-tests) |
+| Write tests | Read the authoring guide, write tests, procedures and plans, generate with TestForge, PromptForge and ToolForge. | [Write tests with an AI agent](/docs/askui-mcp/write-tests) |
+| Set up projects | Create and open projects, add devices, install what this computer needs, change settings, MCP servers, Tool Store tools and triggers. | [Set up projects with an AI agent](/docs/askui-mcp/set-up-projects) |
+| Read results | Read runs and their steps, create management reports and export a run's report, work through Dreaming's proposals. | [Read results with an AI agent](/docs/askui-mcp/results) |
+
+Building a feature with a coding agent? See [Test as a developer](/docs/running-tests/as-a-developer):
+the agent finds the blast radius of your change, runs the affected tests and adds
+test cases for the feature.
+
+Runs go through the run service. When an agent starts a run and the run service
+does not run, AskUI starts it. A run service started this way ends after 30
+minutes without a run or a trigger to watch.
+
+## Give the agent these docs
+
+AskUI MCP tells an agent how to call AskUI. For how AskUI works, point the agent at
+this documentation in its LLM-readable form:
+
+- [`https://docs.askui.com/llms.txt`](https://docs.askui.com/llms.txt): the list
+  of all pages, with a link and a line on each.
+- [`https://docs.askui.com/llms-full.txt`](https://docs.askui.com/llms-full.txt):
+  every page in one file.
+
+For example, add a line to your project's `CLAUDE.md` or `AGENTS.md`: *For AskUI,
+read https://docs.askui.com/llms.txt.*
+
+## What protects your work
+
+- **Unsaved changes stay yours.** An agent cannot write, move or delete a file
+  that has unsaved changes in AskUI Desktop. It is told to ask you to save or
+  discard them first.
+- **No change goes over another.** An agent writes a file only as it read it.
+  When the file changed since, the write is refused and the agent reads it again.
+  An editor of AskUI Desktop that has the file open asks you to **Reload** or
+  **Overwrite** when an agent changed it.
+- **You decide what cannot be undone.** Deleting, removing a device or an MCP
+  server, opening a folder that is no project yet, turning caching or Dreaming
+  on, and installing or removing what this computer needs all ask you first. A
+  client that can ask you shows the question itself. Any other client's agent
+  has to ask you before it may go on.
+- **Licences only from you.** Installing the Android SDK accepts Google's
+  licences. Only a client that asks you itself can do it, otherwise you do it in
+  AskUI Desktop.
+- **Secrets stay in AskUI Desktop.** No secret passes through AskUI MCP: a
+  [secret](/docs/extending/secrets), an API key or a password is never shown
+  to an agent, and an agent cannot set one. Set them in AskUI Desktop.
+
+When AskUI refuses a call, the agent gets the reason and what to ask you. See
+[AskUI MCP troubleshooting](/docs/troubleshooting/askui-mcp).
