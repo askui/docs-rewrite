@@ -78,7 +78,7 @@ the test machine's:
   `NuGet.config`, so an internal mirror keeps them off the public internet.
   Pre-provision them and the machines stay closed.
 - **Allowlist inside the app as well.** Network rules stop a host being
-  reachable; the [HTTP client tool's](/docs/extending/tools#http-client)
+  reachable; the [HTTP request tool's](/docs/extending/tools#http-request)
   **Allowed hosts** stops a step from *asking*, and it lives in
   `utils/tools.json` where a reviewer sees it. Same for
   [MCP servers](/docs/extending/mcp): pin the endpoint, prefer internal
@@ -94,8 +94,8 @@ test needs it, and scope it when you do:
 | --- | --- |
 | [Shell script](/docs/extending/tools#shell-script) | One fixed script path per tool, so the agent runs *that* script, not arbitrary commands |
 | [SQL database](/docs/extending/tools#sql-database) | Named allowlisted statements; leave **Allow raw SQL** off, and connect with a read-only user where the test only verifies |
-| [HTTP client](/docs/extending/tools#http-client) | **Allowed hosts**, so a step can't call an arbitrary endpoint |
-| [File exists](/docs/extending/tools#file-exists), [List](/docs/extending/tools#list-remote-files) / [Read remote file](/docs/extending/tools#read-remote-file) | A **base directory**, plus allowed extensions for listings |
+| [HTTP request](/docs/extending/tools#http-request) | **Allowed hosts**, so a step can't call an arbitrary endpoint |
+| [File exists](/docs/extending/tools#file-exists), [Computer list files](/docs/extending/tools#computer-list-files) / [Computer read file](/docs/extending/tools#computer-read-file) | A **base directory**, plus allowed extensions for listings |
 
 Two grants deserve a real review, because they are code and third-party
 reach:

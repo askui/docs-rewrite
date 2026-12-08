@@ -45,7 +45,17 @@ Windows Desktop card" doesn't. Phrasing guidance:
 ## Expectations
 
 Pair every action with what must be true afterwards, that pair becomes the
-step's expected-vs-actual entry in the [execution report](/docs/results/run-report#execution-report):
+step's expected-vs-actual entry in the [execution report](/docs/results/run-report#execution-report).
+Write it on an **Expect** line, indented under its step:
+
+```md
+2. Click the Login button.
+   - Expect: The start screen is visible and the user is signed in.
+```
+
+The Expect line belongs to the step above it. The agent checks it after that
+step, before it goes on to the next one. A short expectation in the step's own
+sentence still works:
 
 ```md
 2. Click the Login button — the start screen is visible and the user is signed in.
@@ -207,17 +217,45 @@ repeating them per step.
 
 ## Comments
 
-HTML comments are notes for maintainers, why a step exists, a ticket
-reference, a review hint. They are not steps:
+Comments are notes for people: why a step exists, a ticket reference, a
+review hint. The agent never reads them. Two forms work:
+
+- **A line that starts with `//`**
+- **A `<!-- … -->` block**, on one line or over several lines
 
 ```md
 <!-- AC-123: card payments only — the invoice path is covered in PAY_002. -->
+// Flaky on the staging server, see QA-881.
 ```
 
-The agent reads comments as background, not instructions, but it does read
-them, so keep them truthful: a stale or misleading comment can steer
-execution the same way a misleading remark steers a colleague. The seeded
-templates use comments exactly this way.
+This holds in every file the agent reads: tests, setup, teardown, rules,
+procedures, the UI description and the device prompt. Inside a fenced code
+block, `//` and `<!--` are text, and the agent gets them as written. A
+`<!--` without its closing `-->` hides nothing, so a typo never hides the
+rest of a test.
+
+<Callout type="info" title="Older app versions">
+Older versions of AskUI Desktop and the CLI send comments and switched-off
+steps to the agent as text. If the project also runs on an older version, keep
+comments truthful.
+</Callout>
+
+## Switched-off steps
+
+To skip a step without deleting it, write `//` in front of it. The step stays
+in the file, and the agent does not get it:
+
+```md
+## Steps
+1. Open the shop and search for "USB cable".
+// 2. Accept the cookie banner.
+3. Add the first result to the cart.
+   - Expect: The cart shows 1 item.
+```
+
+The agent gets the steps that are switched on, numbered without a gap: "Add
+the first result to the cart" is its step 2. To switch the step on again,
+remove the `//`.
 
 ## Procedure calls
 
@@ -250,9 +288,10 @@ is usually enough; when two tools could match, name the tool explicitly:
 24. Use the `sql_database` tool to run the statement `test_data`.
 ```
 
-Tool names are listed under **Extending → Tool Store**, each card carries the name
-the agent knows it by. A [custom tool](/docs/extending/custom-tools)'s name
-is the `name:` in its C# file.
+A tool's name is its id, such as `sql_database` or `computer_zoom`. The
+[Tool Store](/docs/extending/tools) lists every built-in tool with its id. A
+[custom tool](/docs/extending/custom-tools)'s name is the `name:` in its C#
+file.
 
 ## Targeting machines and platforms
 

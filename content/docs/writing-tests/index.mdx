@@ -76,7 +76,10 @@ postconditions, whatever the file format:
 
 ## Steps
 1. Log in using the `login_to_ui` procedure with the QA secrets
-2. Wait until the start screen loads
+   - Expect: The start screen loads
+// 2. Close the "What's new" dialog
+3. Open the profile menu
+   - Expect: The menu shows the QA user's name
 
 ## Postconditions
 - Test passes if the signed-in indicator is visible
@@ -111,9 +114,12 @@ whose preconditions aren't met is reported `SKIPPED` instead of producing a
 misleading step failure, because it never ran. Shared preparation work
 belongs in [setup](/docs/writing-tests/setup-teardown-rules), not here.
 
-**Steps**: numbered actions, each paired with what to expect. The agent
+**Steps**: numbered actions, each paired with what to expect, best on an
+indented `- Expect:` line under the step. The agent
 executes them one at a time: perform the action, compare what it observes
-against the step's expected result, take a screenshot. Each step
+against the step's expected result, take a screenshot. A step behind `//` is
+[switched off](/docs/writing-tests/step-constructs#switched-off-steps): it stays
+in the file and the agent skips it. Each step
 becomes an expected-vs-actual entry in the
 [execution report](/docs/results/run-report#execution-report), so a step without an expected
 result is a step the report can't judge. Everything a step can express,
@@ -125,6 +131,27 @@ state: "Test passes if …". The agent judges it after the last step,
 independent of which path it took to get there, and records the case's
 result: a status and a short reason
 ([the statuses](/docs/results/run-report#test-result)).
+
+**Metadata** (optional): your own tags, IDs and notes for the test, in a
+`## Metadata` section right under the title. Most tests do not need one. The
+agent does not read it, and its lines are never steps:
+
+```md title="tests/example_login_test.md"
+# Login Flow · Smoke Test
+
+## Metadata
+- Tags: smoke, login
+- ID: TC-1042
+
+## Preconditions
+…
+```
+
+Each line is free text. A `## Tags` or `## Meta` heading is read as the same
+section. In the rare case that a value there should steer the run, such as a
+locale or a build number, name the heading `## Metadata (read by the agent)`.
+The agent then reads that section for this test, without its comments and
+without numbering its lines.
 
 These templates are starting points, not schemas, the agent reads a test
 the way a tester would, so you're free to choose your own structure. `.md`

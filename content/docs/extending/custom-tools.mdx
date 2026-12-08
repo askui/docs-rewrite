@@ -230,3 +230,17 @@ file that doesn't compile **aborts the run**, and the error is the run's
 outcome: a broken tool is a broken test environment. A tool that is only
 skipped (its device isn't part of the run, its constructor failed) doesn't fail
 the run; a notice in the Developer Report (a `Warning:` line in the CLI) says why.
+
+## Pick a free name
+
+A tool's `name:` is the name the agent calls it by and a test names it by. It
+must be free: no built-in tool, device tool, tool of every run (such as
+`switch_target`) or other custom tool of the project may have it. The run checks this before it starts. A name that is taken
+stops the run like a compile error, and the outcome names the clash and the
+remedy:
+
+```text
+my_wait.cs: the tool name 'wait' is taken by the default tool wait. Rename the tool in my_wait.cs.
+```
+
+The ids of the built-in tools are in the [Tool Store](/docs/extending/tools).

@@ -376,7 +376,7 @@ On a CI runner the environment takes the secret store's place: `${NAME}` and
 `os-keychain://NAME` resolve from the environment variable `NAME`. Set
 `QA_PASSWORD` in the pipeline's secret store, and a tool config that
 references `${QA_PASSWORD}` gets its value. On a runner without AskUI Desktop
-the agent gets no secrets to type, and the **Read MFA Code** tool has no
+the agent gets no secrets to type, and the **Read MFA code** tool has no
 authenticators: a test that needs either runs where AskUI Desktop is installed.
 
 ## Custom tools and MCP servers

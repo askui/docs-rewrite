@@ -16,6 +16,8 @@ possibly do. Manage it under **Extending → Tool Store**.
   className="mt-4 max-w-full rounded-md border border-fd-border shadow-sm"
 />
 
+{/* TODO screenshot: desktop-utils-tools.png, the Tool Store with the new tool labels (Computer zoom, QR scan, Read page, Date time, HTTP request, Read MFA code, Computer list files, Computer read file). */}
+
 | Tier | Behavior |
 | --- | --- |
 | **Device tools** | Screenshot, click, type, injected automatically for the run's device kind. Always on, not listed |
@@ -37,7 +39,7 @@ toolbox. An untouched tool follows its tier default.
 ```json title="utils/tools.json"
 {
   "tools": {
-    "datetime": true,
+    "date_time": true,
     "qr_scan": true,
     "http_request": {
       "enabled": true,
@@ -59,6 +61,10 @@ toolbox. An untouched tool follows its tier default.
 tool stores `enabled` plus its values. A tool that isn't listed follows its
 tier default. Edit via the UI, the file is just what gets committed.
 
+Older projects name the date tool `datetime`. The app reads that entry as
+`date_time`, so the tool keeps its setting, and writes the new id with the
+next save.
+
 </Accordion>
 </Accordions>
 
@@ -68,23 +74,28 @@ All store tools are currently **Optional**, off until you enable them.
 Grouped by where they reach; required parameters in bold. Every tool heading
 is a link, copy it to point a colleague at exactly one tool.
 
+A tool has one name: its id, for example `computer_zoom`. The agent knows the
+tool by this id, and a test names it the same way. The app shows the id with
+spaces: **Computer zoom** in the Tool Store and in lists, "computer zoom" in
+the test editor.
+
 ### Seeing the screen better
 
-#### <Lucide name="zoom-in" /> Screen zoom [#screen-zoom]
+#### <Lucide name="zoom-in" /> Computer zoom [#computer-zoom]
 
-A zoomed-in crop of a screen region (computer device).
+`computer_zoom`: a zoomed-in crop of a screen region (computer device).
 
 - **Use it when:** the agent keeps missing small targets, tiny checkboxes,
   dense tables. The last rung of the
   [misclick ladder](/docs/best-practices/analyzing-failures#the-agent-misclicks).
 
 ```md
-4. Use the zoom tool to click the "Accept AGB" checkbox.
+4. Use `computer_zoom` to click the "Accept AGB" checkbox.
 ```
 
-#### <Lucide name="qr-code" /> QR scanner [#qr-scanner]
+#### <Lucide name="qr-code" /> QR scan [#qr-scan]
 
-Scan and decode a QR code from the screen or an image (computer, web,
+`qr_scan`: scan and decode a QR code from the screen or an image (computer, web,
 Android).
 
 - **Use it when:** the application generates a QR code, invoice, ticket,
@@ -96,9 +107,9 @@ Android).
 
 ### Reading the page
 
-#### <Lucide name="file-code" /> Read web page [#read-web-page]
+#### <Lucide name="file-code" /> Read page [#read-page]
 
-Let the agent read the web page instead of only looking at it (web device).
+`read_page`: let the agent read the web page instead of only looking at it (web device).
 
 - **Use it when:** a test checks an exact value, a field, a price, a table
   cell, an ID, or the agent has to find an element that is small,
@@ -128,7 +139,7 @@ Let the agent read the web page instead of only looking at it (web device).
 
 #### <Lucide name="camera" /> Save screenshot [#save-screenshot]
 
-Save the current screen as a PNG file in the run's folder (computer, web,
+`save_screenshot`: save the current screen as a PNG file in the run's folder (computer, web,
 Android, iOS).
 
 - **Use it when:** a step needs a screenshot as a file of its own, for
@@ -147,9 +158,9 @@ Android, iOS).
 
 ### Test data
 
-#### <Lucide name="calendar-clock" /> Date & time [#date-time]
+#### <Lucide name="calendar-clock" /> Date time [#date-time]
 
-The current date/time; the agent can ask with a day offset (1 = tomorrow).
+`date_time`: the current date/time; the agent can ask with a day offset (1 = tomorrow).
 
 - **Use it when:** a step needs a real date, "enter a delivery date three
   days from today", or verifies a timestamp the UI shows.
@@ -161,7 +172,7 @@ The current date/time; the agent can ask with a day offset (1 = tomorrow).
 
 #### <Lucide name="hash" /> Number converter [#number-converter]
 
-Convert between decimal, hex, binary, octal.
+`number_converter`: convert between decimal, hex, binary, octal.
 
 - **Use it when:** the application shows values in one base and the test
   data is in another, hex device IDs, register values.
@@ -172,9 +183,9 @@ Convert between decimal, hex, binary, octal.
 
 ### Beyond the UI: on this machine
 
-#### <Lucide name="globe" /> HTTP client [#http-client]
+#### <Lucide name="globe" /> HTTP request [#http-request]
 
-HTTP requests (GET, POST, …) against APIs and webhooks; header values
+`http_request`: HTTP requests (GET, POST, …) against APIs and webhooks; header values
 support `${VAR}` [secrets](/docs/extending/secrets).
 
 - **Use it when:** cross-checking the UI against the backend, after
@@ -188,7 +199,7 @@ support `${VAR}` [secrets](/docs/extending/secrets).
 
 #### <Lucide name="database" /> SQL database [#sql-database]
 
-Run allowlisted SQL statements via any ODBC driver; raw SQL is a separate,
+`sql_database`: run allowlisted SQL statements via any ODBC driver; raw SQL is a separate,
 dangerous opt-in.
 
 - **Use it when:** verifying the record actually landed in the database, or
@@ -204,7 +215,7 @@ dangerous opt-in.
 
 #### <Lucide name="terminal" /> Shell script [#shell-script]
 
-Run a pre-configured shell/batch script; the agent invokes it by the name
+`shell_script`: run a pre-configured shell/batch script; the agent invokes it by the name
 you give it.
 
 - **Use it when:** a script already solves it, restarting a scanner
@@ -221,7 +232,7 @@ left to run. To switch it on again, add a script.
 
 #### <Lucide name="file-search" /> File exists [#file-exists]
 
-Check whether a file or directory exists on this machine.
+`file_exists`: check whether a file or directory exists on this machine.
 
 - **Use it when:** the test ends in an export or download, verify the file
   actually appeared.
@@ -233,9 +244,9 @@ Check whether a file or directory exists on this machine.
 
 ### Signing in
 
-#### <Lucide name="shield-check" /> Read MFA Code [#read-mfa-code]
+#### <Lucide name="shield-check" /> Read MFA code [#read-mfa-code]
 
-The current six-digit code from an authenticator you added under
+`read_mfa_code`: the current six-digit code from an authenticator you added under
 [Secrets](/docs/extending/secrets#authenticators), so a login protected by two-factor
 authentication can go through unattended.
 
@@ -254,7 +265,7 @@ you looking in the wrong place.
 ```
 
 It cannot answer a push notification or a hardware security key, and a code that arrives
-by e-mail is the Read Email tool's job instead.
+by e-mail is the job of the [Read email](/docs/extending/integrations) tool.
 
 <Callout type="warn" title="Not yet usable with caching">
 A test that reads an MFA code cannot be replayed from a [cached](/docs/extending/caching)
@@ -268,9 +279,9 @@ authentication.
 For runs where the application under test is on **another machine**
 (computer device) and writes files there.
 
-#### <Lucide name="folder-search" /> List remote files [#list-remote-files]
+#### <Lucide name="folder-search" /> Computer list files [#computer-list-files]
 
-List files in a directory on the machine being controlled.
+`computer_list_files`: list files in a directory on the machine being controlled.
 
 - **Use it when:** checking the export folder on the test machine after the
   run's actions.
@@ -280,9 +291,9 @@ List files in a directory on the machine being controlled.
 5. List the files in the export folder — a new PDF was created.
 ```
 
-#### <Lucide name="file-down" /> Read remote file [#read-remote-file]
+#### <Lucide name="file-down" /> Computer read file [#computer-read-file]
 
-Read a file's text content from the controlled machine.
+`computer_read_file`: read a file's text content from the controlled machine.
 
 - **Use it when:** the content matters, not just the existence, verify a
   log line or an exported CSV on the test machine.
@@ -304,6 +315,9 @@ name the tool explicitly when two could match:
    status is 200.
 7. Use the `sql_database` tool to run the statement `test_data`.
 ```
+
+To name a tool, type `/` in the test editor and pick it. The editor writes the
+tool's id, such as `` `sql_database` ``, into the file.
 
 The full step vocabulary:
 [Step constructs → Tool invocations](/docs/writing-tests/step-constructs#tool-invocations).
