@@ -1,0 +1,241 @@
+---
+icon: PencilLine
+title: Test editor
+description: Write tests, setup, teardown, rules and procedures in plain words. The editor keeps the format, and notes and Look deeper tidy up what you wrote.
+---
+
+The Tests page opens every test, setup, teardown, rules file and procedure in
+the same editor. You type plain words; the editor keeps the parts, the
+numbers and the references in shape. The same editor opens a device's
+[agent prompt](/docs/writing-tests/agents-and-prompts#device-prompt), an app's
+[UI information](/docs/writing-tests/agents-and-prompts#ui-information) and the
+[report format](/docs/extending/reporting#report-format).
+
+{/* TODO screenshot: the Tests page with a test open in the editor, the side column on the right showing the Guide tab (capture step 10, desktop-tests-run). */}
+
+## Write a Test
+
+A test has three parts: **Preconditions**, **Steps** and **Postconditions**.
+What each part holds is on [Test cases](/docs/writing-tests#anatomy--formats).
+
+- **Steps are numbered for you.** You never type a number. Switch a step off
+  and the numbers close over it.
+- **Expect** is a line under a step: what must be visible after it. The agent
+  checks the step there, not only at the end of the test.
+- **A part you do not have yet** shows as a quiet **Add …** button, for
+  example **Add postconditions**.
+- **Empty items** show a grey example. The example is never saved.
+
+The keys:
+
+| Keys | What they do |
+| --- | --- |
+| <kbd>Enter</kbd> | The next step. On an empty last step it goes to the next part. |
+| <kbd>Shift</kbd>+<kbd>Enter</kbd> | A new line in the same step |
+| <kbd>Tab</kbd> | Opens the step's **Expect** line, or goes into it. <kbd>Shift</kbd>+<kbd>Tab</kbd> goes back to the step. Backspace in an empty Expect line removes it. |
+| <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>/</kbd> | Switches the step off or on |
+| <kbd>/</kbd> | Inserts a procedure, a secret or a tool |
+| <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>F</kbd> | Finds text in this file |
+| <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> | Undo. <kbd>Shift</kbd>+<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> is redo. |
+
+Pasting several lines makes one step per line. A leading number or bullet is
+dropped.
+
+### Switch a Step Off
+
+A switched-off step stays in the test, but the agent skips it. It has no
+number.
+
+1. Click the switch in the step's gutter, or press
+   <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>/</kbd> in the step.
+2. Click the switch again to switch the step on. The agent runs it in its
+   place, and the numbers follow.
+
+How a switched-off step looks in the file:
+[Step constructs](/docs/writing-tests/step-constructs).
+
+### Insert a Procedure, a Secret or a Tool
+
+1. Type <kbd>/</kbd> where the reference goes.
+2. Type to filter the list. <kbd>↑</kbd>/<kbd>↓</kbd> choose,
+   <kbd>Enter</kbd> inserts, <kbd>Esc</kbd> closes.
+
+The reference shows as a chip. Click a chip to open what it names: the
+procedure, the secret or the tool. <kbd>Backspace</kbd> next to a chip removes
+the whole chip. A secret without a value on this computer shows **No value
+yet**. A reference you type as text becomes its chip too.
+
+### Add Your Own Tags and IDs
+
+A test can have an optional **Metadata** part for your own tags and IDs, for
+example `Tags: smoke` or `ID: TC-1042`. Most tests do not need it.
+
+1. Click **+ Metadata (optional)** under the test's title.
+2. Type one line per tag or ID. <kbd>Enter</kbd> adds a line.
+3. To let the agent read the lines, for example to name the ID in its report,
+   turn on **The agent reads this** in the part's header. It is off by
+   default.
+
+Remove the last line and the part goes away. No note and no Look deeper
+proposal is ever about a Metadata line. How the part looks in the file:
+[Step constructs](/docs/writing-tests/step-constructs).
+
+### See the File as It Is Saved
+
+1. Open the **⋯** menu of the open file.
+2. Click **Show file**. The file shows as it is on disk, read-only.
+3. Click **Back to the editor** to edit again.
+
+This is the text that Git, the CLI and other editors read. There is no mode
+to edit the file text directly.
+
+## Write the Other Files
+
+- **Setup and teardown** have the test's form: **Steps**, with Preconditions
+  and Postconditions only when you add them. See
+  [Setup, teardown & rules](/docs/writing-tests/setup-teardown-rules).
+- **Rules** are short lines under group headings. One rule per line; a heading
+  groups rules that belong together.
+- **Procedures** are steps, as in a test. The **Parameters** line above the
+  steps is one plain line. See [Procedures](/docs/writing-tests/procedures).
+- **A device's agent prompt and an app's UI information** are lines in groups.
+  <kbd>/</kbd> and Insert work there too. See
+  [Agents & prompts](/docs/writing-tests/agents-and-prompts).
+
+A file or a part the editor cannot put in shape opens as free text. You can
+edit it, and the editor writes it back as you left it. A PDF, or a file that
+is not UTF-8, opens read-only.
+
+## The Side Column
+
+Beside the text, three tabs help while you write:
+
+- **Guide**: what belongs in the part your cursor is in, what belongs
+  elsewhere (with a link to the place), and the keys for this kind of file.
+  The Guide of a project's only test explains the three parts of a test.
+- **Insert**: the project's **Procedures**, **Secrets** and **Tools**, with a
+  find field. Click one to insert it at the cursor. **New procedure**,
+  **New secret** and **Turn on more tools** make what is missing.
+- **Tidy up**: the notes about the open file and the proposals of
+  [Look deeper](#look-deeper). The tab counts them.
+
+{/* TODO screenshot: the side column with the Tidy up tab open, two notes with their fixes and Keep mine. */}
+
+## Notes
+
+While you type, the editor checks the file and marks an item that has a note.
+Notes never block a save. Click a marker to open Tidy up; hover a note there
+to highlight its item.
+
+| Note | Fix |
+| --- | --- |
+| Pixel positions such as `(640, 83)` | **Remove them** |
+| A password or a key written into the test | **Use a secret** |
+| A procedure that does not exist | **Use** the closest name, or **Create it** |
+| A tool named in prose ("use the click tool") | **Name the tool**, or **Drop the phrase** |
+| A secret with no value on this computer | **Add secret value** |
+| A tool that is off in this project | **Turn on** |
+| A tool that needs a kind of device the project has none of | **Open Devices** |
+| An empty line | **Remove it** |
+| A test without steps | none |
+| A test without preconditions or postconditions | **Add preconditions**, **Add postconditions** |
+
+- **One click applies the fix.** A fix that changes the text is one step you
+  can undo.
+- **Keep mine** hides a note you disagree with. It stays away until the
+  item's text changes. AskUI remembers this on this computer, in
+  `.askui/kept-notes.json` of the project.
+- **The test cannot run yet** when a note is about something missing: a
+  secret without a value, an unknown procedure, a tool that is off, or a tool
+  without a device. The test still saves.
+
+### A Test's State in the Tree
+
+The file tree shows each test's own state as its icon. The glyph changes with
+the colour, and the tooltip names the reason:
+
+- **Ready**: no note.
+- **Has notes**: one or more notes you can fix or keep.
+- **Cannot run yet**: something the test names is missing.
+
+This is the state of the text, not the result of a run.
+
+## Look Deeper
+
+Look deeper reviews the open file with a model. Its proposals join the notes
+in Tidy up: better wording, missing parts, and lines that belong elsewhere.
+
+1. Open the **Tidy up** tab.
+2. Click **Look deeper**. It takes a few seconds; **Cancel** stops it, and
+   nothing changes.
+3. For each proposal, click its action (**Accept**, **Remove**, **Add** or a
+   move), or **Keep mine** to leave your text as it is.
+4. Or click **Accept all** to apply every proposal that is ready.
+
+<Callout type="info" title="Usage">
+Each Look deeper is one model call. It counts against your workspace's usage
+limit as **Look deeper**. When the limit is reached, Tidy up shows the limit's
+message, and the notes stay. When Look deeper fails, click **Try again**.
+</Callout>
+
+- **Stale proposals.** When you edit an item after Look deeper read it, its
+  proposal is marked **Changed since — checking again**. Accept all skips it.
+  Two seconds after your last change, Look deeper checks those items again.
+- **Moves.** Three proposals move a line out of the test:
+  - **Move to the UI description**: a sentence about screens, menus or labels
+    goes into the app's UI information.
+  - **Move to the device**: a sentence about the bench, ports or cables goes
+    into the device's agent prompt.
+  - **Store as a secret**: a plain password becomes a
+    [secret](/docs/extending/secrets), and the test references it.
+
+  With several apps, or several devices that fit the test, the proposal's row
+  asks **Which app?** or **Which device?**. Accept waits for your pick, and
+  Accept all leaves such a move for you. A move writes its target first: if
+  the target cannot be written, the test stays unchanged and Tidy up says why.
+- **Undo.** After Accept or Accept all, a message says what changed, for
+  example **Tidied up: 6 changes, one stays for you.** Click **Undo** to put
+  the test back and take back what each move wrote, as long as nothing else
+  changed it since.
+
+{/* TODO screenshot: Tidy up after Look deeper, with a move proposal asking "Which device?", and the "Tidied up" message with Undo. */}
+
+## Spreadsheet Tests
+
+Tests kept as spreadsheets (`.csv`) still run, but the editor does not edit
+them. When a project has such tests, the Tests page offers to convert them
+once.
+
+1. Open the **Tests** page. A dialog lists the tests that are still
+   spreadsheets, with their rows.
+2. Click **Convert N tests**.
+
+- **Each row becomes a step**, and its expected result the step's **Expect**
+  line. An ID or Tags column becomes a line of the test's Metadata; the dialog
+  shows these lines under each sheet.
+- **A sheet whose header has no step column** is converted by a model. The
+  result must have one step per row.
+- **Nothing is lost.** The new test is written beside the sheet; then the
+  sheet moves to the folder `converted-spreadsheets/`.
+- **A sheet that cannot be converted** stays where it was and keeps running.
+  The dialog names it and says why.
+
+**Not now** closes the dialog while this window stays open. A spreadsheet you
+open shows read-only, with **Convert**.
+
+{/* TODO screenshot: the "N tests are still spreadsheets" dialog with Convert and Not now. */}
+
+## Over AskUI MCP
+
+An AI agent that writes tests over AskUI MCP gets the same checks:
+
+- **`lint_document`** returns the notes of a saved test, setup, teardown,
+  rules file or procedure, each with its fix. It changes nothing.
+- **`start_look_deeper`** starts Look deeper over a saved document and returns
+  a job id. It changes no file, but it counts against the usage limit as
+  **Look deeper**.
+- **`get_look_deeper`** reads the job: its state and, once it ended, its
+  proposals with the text each was made for.
+
+The agent writes a fix with `save_document`. There is no CLI command for
+these checks.

@@ -5,8 +5,11 @@ description: What a test case is and how to create, run, and manage one, with th
 ---
 
 Test cases live as files under `tests/` and are managed on the **Tests**
-page: on the left the file tree with all test cases, on the right the editor
-with the opened test case and its Run controls.
+page: on the left the file tree with all test cases, on the right the
+[editor](/docs/writing-tests/editor) with the opened test case and its
+**Run** button.
+
+{/* TODO screenshot: desktop-tests-run.png is outdated. Capture the Tests page with a test open in the new editor, its side column, and the Run button that names its device ("Run · Local"). */}
 
 <img
   src="/docs-rewrite/screenshots/desktop-tests-run.png"
@@ -44,22 +47,45 @@ together, and on which device.
 
 ## Create a test case
 
-A test case is one file: preconditions, steps with expected results,
+A test case is one file: preconditions, steps with what to expect,
 postconditions. The file name is the test's name in runs and reports.
 
-1. Right-click in the file tree → **New Markdown** (or **New CSV**).
-2. Name the file and fill the seeded template. How to phrase steps well:
+With no test open, the Tests page asks **What should work?**
+
+- **Create test**: type in one line what should work, for example "A guest
+  can check out", and click **Create test**.
+  [Test Forge](/docs/extending/forge) writes a first draft, and it opens in
+  the editor.
+- **Write a test**: an empty test with its three parts, each with a grey
+  example.
+- **Forge a test**: Test Forge, from a screen recording, screenshots or a
+  document you already have.
+
+From the file tree:
+
+1. Click **New** above the tree, or right-click a folder.
+2. Pick what to make:
+   - **Write a test**: an empty test in the selected folder.
+   - **Forge a test**: opens Test Forge.
+   - **New folder**.
+   - **Setup**, **Teardown** or **Rules**, while the folder does not have one
+     yet. See [Setup, teardown & rules](/docs/writing-tests/setup-teardown-rules).
+   - **Procedure**: a new [procedure](/docs/writing-tests/procedures).
+3. Type the test's title. Until you first save the test with a title, its
+   file name follows the title.
+4. Fill the three parts. How the editor works:
+   [Test editor](/docs/writing-tests/editor). How to phrase steps well:
    [Writing good tests](/docs/best-practices/writing-good-tests).
 
+{/* TODO screenshot: desktop-tests-context-menu.png is outdated. Capture the New menu of the file tree with Write a test, Forge a test, New folder, Setup / Teardown / Rules and Procedure. */}
 <img
   src="/docs-rewrite/screenshots/desktop-tests-context-menu.png"
-  alt="The file tree's right-click menu with New Markdown, New CSV, New folder, and the quick-create entries for setup, teardown, and rules"
+  alt="The file tree's menu with the entries to create a test, a folder, and the folder's setup, teardown and rules"
   className="mt-4 max-w-full rounded-md border border-fd-border shadow-sm"
 />
 
-The same menu holds everything on this page: creating files and folders, the
-quick-create entries for setup / teardown / rules, **Run on**,
-**Copy / Paste**, and **Duplicate / Rename / Delete**.
+The right-click menu also holds **Run on**, **Copy / Paste**, and
+**Duplicate / Rename / Delete**.
 
 ### Anatomy & formats
 
@@ -160,9 +186,10 @@ Sign in with the QA credentials — the secrets named
 
 ## Run a test case
 
-1. Pick a connected device in **Run on**.
-2. Press **Run**, or right-click any file or folder → **Run on** → a
-   profile.
+1. Open the test. The **Run** button names the device it runs on, for
+   example **Run · Local**.
+2. Press **Run**, or open the button's menu to pick another device, or
+   right-click any file or folder → **Run on** → a profile.
 
 Details in [Running a test](/docs/running-tests).
 
