@@ -206,6 +206,12 @@ Tests kept as spreadsheets (`.csv`) still run, but the editor does not edit
 them. When a project has such tests, the Tests page offers to convert them
 once.
 
+Every `.csv` file in the `tests/` folder is a spreadsheet test, at any depth,
+and the dialog converts every one. A `.csv` file outside `tests/` is data that
+a test or a tool reads. The dialog never lists it, and the file opens without
+**Convert**. So keep test data in a folder of its own, for example
+`test_data/`.
+
 1. Open the **Tests** page. A dialog lists the tests that are still
    spreadsheets, with their rows.
 2. Click **Convert N tests**.
