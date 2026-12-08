@@ -72,14 +72,15 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
 
 9. Close the dialog with **Cancel** — do NOT save any profile.
 
-10. Open the **Tests** page and select an existing test file so its editor and
-    the Run controls (Run button, Run-on picker) are visible. Call
+10. Open the **Tests** page and select an existing test file so its editor,
+    the side column with its **Guide** tab, and the **Run** button that names
+    its device (for example "Run · Local") are visible. Call
     `save_screenshot[desktop-tests-run]`.
 
 10b. Still on the **Tests** page, select the project's `ui.md` in the file tree
     (the file the Tests page marks **Context only**). Below its editor a bar
     reads "Rather not write it by hand? PromptForge drafts your UI prompt from
-    screenshots." — click its **Forge from screenshots** button. Wait until the
+    a description, ideally with screenshots." — click its **Forge from screenshots** button. Wait until the
     PromptForge page is shown (the "Add screenshots" drop zone, the
     "Description (bullet points)" field and the disabled **Verify** button),
     then call `save_screenshot[desktop-tests-forge-ui]`. Return to the Tests
@@ -87,8 +88,9 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
     Verify. If the project has no `ui.md`, skip this step and say so in the
     reason of the result you record.
 
-10c. Still on the **Tests** page, close every open editor tab so the editor shows
-    "No test open". Click its **Forge a test** button. Wait until the TestForge
+10c. Still on the **Tests** page, close every open editor tab so the page shows
+    "What should work?" with the **Write a test** and **Forge a test** tiles.
+    Click **Forge a test**. Wait until the TestForge
     page is shown (the "Experimental" badge, the "Sources" section with
     "Choose files or a .zip" and "pick a folder", the optional "Description"
     field and the disabled **Start forging** button), then call
@@ -97,11 +99,11 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
     click Start forging. If the page shows "TestForge needs an AskUI account"
     instead, take the screenshot anyway and say so in the report.
 
-11. Right-click on an empty area of the file tree (below the last file) so the
-    context menu opens with its **Create** section — "New Markdown",
-    "New CSV", "New folder", and any "New setup.md"-style entries. With the
-    menu open, call `save_screenshot[desktop-tests-context-menu]`, then press
-    Escape to close it — do NOT click any menu entry.
+11. Click the chevron of the **New** button above the file tree so its menu
+    opens: "Write a test", "Forge a test", "New folder", and any "Setup",
+    "Teardown" or "Rules" entries, and "Procedure". With the menu open, call
+    `save_screenshot[desktop-tests-context-menu]`, then press Escape to close
+    it — do NOT click any menu entry.
 
 12. Click the alarm-clock button next to the Run controls to open the
     **Scheduled runs** dialog. When it is shown, call
@@ -169,7 +171,8 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
     commit or sync.
 
 17. On the **Tests** page with a test open, click the chevron of the **Run**
-    split button so the profile dropdown (Run on) opens. Call
+    button so its device menu opens, with the find field and the groups
+    "This test last ran on", "Fit this test" and "All N devices". Call
     `save_screenshot[desktop-run-dropdown]`, then press Escape — do NOT
     start a run this way.
 

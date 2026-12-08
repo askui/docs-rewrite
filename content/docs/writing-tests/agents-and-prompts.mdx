@@ -84,7 +84,15 @@ don't need describing. Your prompt adds to that knowledge: it comes after it
 and wins where the two disagree.
 
 1. Open **Devices** and click **Edit** on the profile.
-2. Fill the **Prompt** field:
+2. Open the **Agent prompt** tab and write one fact per line. A heading
+   groups lines that belong together. <kbd>/</kbd> or the **Insert** tab
+   names a secret, a procedure or a tool as a real reference, and the Guide
+   beside the text says what belongs here: facts about the device and its
+   bench only. Screens and labels of the app belong in its
+   [UI information](#ui-information).
+3. Save the device.
+
+On disk, the prompt reads like this:
 
 ```markdown
 * Always execute on display 1.
@@ -132,6 +140,13 @@ session expired — sign in again."
 "Destructive actions open a centered confirmation dialog that must be
 confirmed or dismissed before continuing."
 ```
+
+An app on the **Apps under Test** page keeps its UI description in its
+**UI information** tab. It opens in the same
+[editor](/docs/writing-tests/editor) as a test: one fact per line, a heading
+groups the facts of one screen. A variant's UI information shows only what
+differs. The app's lines are inherited and shown read-only, collapsed, for
+example "Everything else comes from trailhead — 4 groups, 11 lines".
 
 This is also where you steer **how** the agent operates your UI, "enter
 numbers via the on-screen numpad, never the keyboard"
