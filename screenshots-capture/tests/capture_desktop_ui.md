@@ -20,20 +20,26 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
       Caution: Use the **Pixel 9 (for Mac)** profile if you are operating a Mac!
    2. Open the **Tests** page and select `enable_airplane_mode_android.md`. Run it
       on the **Pixel 9** device (Run-on picker or right-click → Run on).
-   3. Open the **Runs** page and select the run that just started. Wait until
-      the conversation is visibly streaming — at least one agent message and
-      one Android screenshot in the log, run still in progress.
+   3. Open the **Runs** page and click the run that just started in the runs
+      list. Its page opens on the **Conversation log** tab; the tabs
+      **Results**, **Execution reports** and **Downloads** wait while it
+      runs. Wait until the log shows the running test as its checklist, with
+      one item running and an Android screen on the device stage beside it.
    4. Call `save_screenshot[desktop-runs-live]` while the run is still
       executing.
-   5. Let the run finish — do NOT stop it. When it is done, open the finished
-      run's conversation log and scroll to a stretch that shows **both** an
-      inline screenshot image **and** at least one tool call (the collapsible
-      rows naming a tool, e.g. `move_mouse` / `mouse_click` / `screenshot`) —
-      that pairing is the point of the shot: it shows what the agent looked at
-      next to what it did. Expand a tool call if they render collapsed. With both
-      visible in the same frame, call `save_screenshot[desktop-conversation-log]`.
-      If no single frame can show both, capture the frame containing the image
-      plus the nearest tool calls rather than a log of plain text.
+   5. Let the run finish — do NOT stop it. When it is done, stay on the
+      **Conversation log** tab. Click a checklist item of the test so its
+      actions open, then click an action that taps the screen, so the stage
+      shows the screenshot with the tap drawn as a ring. With the open item,
+      the picked action and the drawn ring visible in the same frame, call
+      `save_screenshot[desktop-conversation-log]`.
+   6. Click the **Results** tab of the same run. Wait until the figures (Pass
+      rate, Conclusive, Duration, Cost), the status counts and **All tests**
+      are shown, then call `save_screenshot[desktop-runs-results]`.
+   7. In the runs list, click the funnel button (**Filter runs**) so the
+      filter panel opens with its groups **When**, **Outcome**, **Kind** and
+      **Started by**. Call `save_screenshot[desktop-runs-filter]`, then click
+      **Done** — do NOT change a filter.
 
 2. Open the **Dashboard** page. Wait until its cards/counters have loaded, then
    call `save_screenshot[desktop-dashboard]`.
@@ -152,16 +158,15 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
     shown, then call `save_screenshot[desktop-utils-dreaming]`. Do NOT turn
     Dreaming on, click "Analyze now", or change any field.
 
-15f. Open the **Runs** page with no test selected. In the report pane on the
-    right, under "No test selected", click **Generate Management Report** so
-    the Management report dialog opens. Click
+15f. Open the **Runs** page. At the foot of the runs list, click **Create
+    management report** so the Management report editor opens. Click
     the **90 days** preset so the range includes the demo run from step 1.
     Wait until the list of runs (each with a ticked checkbox) and the
     "Additional information" section are shown — or, if there are no runs in
     the range, the "No runs in this range." message. Then call
     `save_screenshot[desktop-management-report]`. Do NOT untick a run, type a
     software version, tick **Bundle the execution reports**, or click **Generate**. Close the
-    dialog with **Cancel** afterwards.
+    editor with **Cancel** afterwards.
 
 16. With the demo project open, click the git branch chip in the top bar so
     the source-control flyout opens (changes list, commit field, sync row).

@@ -56,48 +56,38 @@ entry criteria weren't met.
 
 ## Watch it live
 
-The conversation is the live test execution log, every message, tool call,
-and screenshot as it happens. Use it to catch unexpected behaviour before
-the report exists.
+The conversation log follows a run live: each test as its checklist, and
+every device's screen as the agent acts. Use it to catch unexpected
+behaviour before the report exists.
 
 1. Open the **Runs** page.
-2. Pick the run in the runs sidebar on the left, it lists every run of the
-   project, and **several runs can be active at once**; each streams its own
-   conversation.
-3. Read the bar at the top of the conversation. It is the run's header, and
-   it states, from left to right: a dot that pulses while the run goes, the
-   icon for a test run or a plan run, the run's name, what started it, how
-   many tests the run is for (setups and teardowns are not counted), and how
-   long it has been running. A run still waiting for its device says
-   **Waiting…** there instead: the queue is not time the run spent working.
-4. Follow along with **Autofollow**, at the right of the same bar: it keeps
-   the view pinned to the newest entry; scroll up to inspect something and
-   it pauses, click it to snap back. It is offered only while the run is
-   live, since nothing more arrives once a run has finished.
-5. Cut a run short with **Stop**, beside Autofollow. The app asks you to
-   confirm first, because a stopped run cannot be resumed. After that,
-   **Stop** reads *Canceling…* until the run unwinds. A run that has not started yet still shows the
-   bar, so you can stop it before it does.
-6. When the run finishes, the view becomes the finished run's log, with the
-   outcome counts and the cost. It is the same view you get by picking the
-   run in the list, see [results](/docs/results#conversation-log).
+2. Pick the run in the runs list on the left. It lists every run of the
+   project, and **several runs can be active at once**; each has its own
+   page. A running run opens on its **Conversation log** tab. The other tabs
+   wait until it has finished.
+3. Read the head of the page: the run's name, and a line with what started
+   it, which test it is on (`test 34 of 84`), the time left once it is
+   known, and the device it runs on.
+4. Watch the log follow the run. It opens each new test as the agent starts
+   it, and the stage shows the newest screen. Click a tile or an action to
+   look at something else: following pauses. Click the tile of the running
+   test to follow again.
+5. Cut a run short with **Stop run** in the head of the page. The app asks
+   you to confirm first, because a stopped run cannot be resumed.
+6. When the run finishes, the waiting tabs open. It is the same page you get
+   by picking the run in the list, see [results](/docs/results#conversation-log).
 
-There is one view of the conversation, and it holds everything: the agent's
-narration and every tool call with its result, output, and screenshots.
+{/* TODO screenshot: desktop-runs-live is outdated. Capture a running run on its Conversation log tab: the waiting tabs, the checklist with a running item, and the device stage. */}
 
 <img
   src="/docs-rewrite/screenshots/desktop-runs-live.png"
-  alt="The Runs page showing an agent conversation with messages, tool calls, and step screenshots"
+  alt="The Runs page showing a live run in the conversation log"
   className="mt-4 max-w-full rounded-md border border-fd-border shadow-sm"
 />
 
-### Reading the conversation
+### Reading the conversation log
 
 <include>../../_shared/conversation-elements.mdx</include>
-
-The same view stays available after the run finishes, see the
-[conversation log](/docs/results#conversation-log) on the results
-page.
 
 After the run: [read the execution report](/docs/results/run-report#execution-report). Recurring runs:
 [Scheduling](/docs/running-tests/scheduling). Headless / CI:

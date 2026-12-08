@@ -9,8 +9,8 @@ page is the loop for **why**, and where the fix belongs.
 
 ## Find the cause
 
-1. Start at the [summary report](/docs/results/run-report#summary-report):
-   which cases didn't pass, and with which status?
+1. Start at the run's [Results](/docs/results#results) tab: which cases
+   didn't pass, and with which status? **Need attention** lists them first.
    - **`FAILED`**: two possible truths, step 2 decides which:
      - **The test told the agent the wrong thing** → fix the test
        ([Fix it](#fix-it), below).
@@ -67,10 +67,12 @@ page is the loop for **why**, and where the fix belongs.
    - **Expected vs. Actual**: plus the step screenshot, if the expectation
      is right and the application really did something else, you've found a
      product defect.
-3. Still unclear? Switch from the execution report to the
-   [conversation log](/docs/results#conversation-log), it shows what the
-   agent actually did, in detail: every decision, tool call, and screenshot
-   on the way to the failure.
+3. Still unclear? Click **Show in conversation log** above the execution
+   report. The [conversation log](/docs/results#conversation-log) shows
+   what the agent actually did: the item of the test it was on, every
+   action, and each device's screen at that moment. A red action is the
+   [tool error the test ended on](/docs/results#tool-errors); an amber one
+   is an infrastructure error, with its remedy.
 4. Before closing: scan **Issues**, also on tests that passed. The agent
    notes anomalies there (slow responses, odd dialogs) that are often the
    early warning for the next run's failure.
@@ -129,8 +131,8 @@ this screen. Escalate in this order:
 ### The agent takes a lot of steps
 
 **How you see it:** the
-[conversation log](/docs/results#conversation-log)'s TEST header shows the
-tool-call count per case, compare it with earlier runs of the same case
+[conversation log](/docs/results#conversation-log) counts the actions of a
+test below the device stage (`Action 12 of 45`), compare it with earlier runs of the same case
 (a case that normally takes ~13 calls suddenly needs 45). Watching
 [live](/docs/running-tests#watch-it-live), wandering looks like repeated
 screenshots and back-and-forth navigation; the token numbers per step add

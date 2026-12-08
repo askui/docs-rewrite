@@ -47,8 +47,8 @@ result decides what happens next:
 | Result | Setup | Teardown |
 | --- | --- | --- |
 | `PASSED`, or nothing recorded | Passed. The tests run. | Passed. |
-| `WARNING` | Passed. Its reason appears in the [summary report](/docs/results/run-report#summary-report). | Its reason appears in the summary report. |
-| `FAILED` or `BROKEN` | Failed. The tests beneath it do not run and show as `SKIPPED`. | Its reason appears in the summary report. The run goes on, also with the next folder. |
+| `WARNING` | Passed. Its reason appears in the [run summary](/docs/results/run-report#run-summary). | Its reason appears in the run summary. |
+| `FAILED` or `BROKEN` | Failed. The tests beneath it do not run and show as `SKIPPED`. | Its reason appears in the run summary. The run goes on, also with the next folder. |
 
 Only a failed or broken setup counts towards the run's result: the run
 fails. A setup's warning and every teardown result appear in the summary

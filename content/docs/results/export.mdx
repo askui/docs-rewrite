@@ -9,8 +9,8 @@ Three reports export as **PDF**, **JSON**, and **JUnit XML**:
 | Report | Where you export it |
 | --- | --- |
 | [Execution report](/docs/results/run-report#execution-report) of one test | **Runs** page: **Export** in the header row above the report, or right-click the test |
-| [Run summary](/docs/results/run-report#summary-report) of one run | **Runs** page: **Export** on the summary report |
-| [Management Report](/docs/results/management-report) of a date range | **Runs** page, with no test selected: **Generate Management Report** in the report pane, then **Download PDF**, **Download JSON**, or **Download JUnit XML** |
+| [Run summary](/docs/results/run-report#run-summary) of one run | **Runs** page: **Export** in the head of the run's page |
+| [Management Report](/docs/results/management-report) of a date range | **Runs** page: **Create management report** at the foot of the runs list, then **Download PDF**, **Download JSON**, or **Download JUnit XML** |
 
 PDF is for people who don't have the app: a test manager, a customer, an
 auditor. JSON is for your own toolchain: a dashboard, a quality gate, or a
@@ -19,16 +19,19 @@ system, such as Jenkins or GitLab.
 
 ## Export a report
 
-1. Open the execution report or the summary report on the **Runs** page.
-2. Click **Export**. Above an execution report, it sits in the header row
-   with the test's name, which stays visible while the report scrolls.
+1. Open the run on the **Runs** page. For an execution report, open it on
+   the run's **Execution reports** tab.
+2. Click **Export**. For the run, it sits in the head of the run's page.
+   For an execution report, it sits in the row above the report, which stays
+   visible while the report scrolls.
 3. Pick **Export as PDF**, **Export as JSON**, or **Export as JUnit XML**.
 4. Pick the folder and the file name in the save dialog.
 
 The save dialog opens in the project's `reports/` folder. The first export
 creates that folder. You can pick any other location.
 
-For an execution report, you can also right-click the test and pick
+For an execution report, you can also right-click the test on the
+**Execution reports** tab and pick
 **Export as PDF**, **Export as JSON**, or **Export as JUnit XML**. The entries appear once the test's
 report is written. The Management Report has its own steps:
 [Create a report](/docs/results/management-report#create-a-report).

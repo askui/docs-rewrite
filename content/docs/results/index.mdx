@@ -1,44 +1,119 @@
 ---
 icon: History
 title: Runs
-description: Every run keeps its full results, open them in the app, read the conversation log, write missing execution reports, export, or grab the files on disk.
+description: Every run keeps its full results. Open a run's page with its Results, Execution reports, Conversation log and Downloads tabs, read tool errors, export, or grab the files on disk.
 ---
 
 Every run is kept: the result of each test, its execution report, the
 screenshots, and the complete conversation. The **Runs** page is where you
-open them.
+open them. Each run has one page with four tabs: **Results**, **Execution
+reports**, **Conversation log**, and **Downloads**.
 
 ## Reports at a glance
 
 | Name | What it is | Written by, and when | Where you find it | For whom |
 | --- | --- | --- | --- | --- |
-| [Conversation log](#conversation-log) | Every message of the run, one after another. The raw record, not a report. | The run, live while it runs, kept afterwards | The run's **Conversation log** entry. On disk: `conversation.json` | Anyone who needs to see what the agent did |
-| [Execution report](/docs/results/run-report#execution-report) | One test, step by step, with screenshots | A separate agent, after the test, per the project's [report format](/docs/extending/reporting#report-format) | The test's entry under the run. On disk: `<test>/<test>_report.md` | Testers and anyone who reviews a test |
-| [Summary report](/docs/results/run-report#summary-report) | The result table of one run, one row per test | The run, from the recorded results | The run's **Summary report** entry. On disk: `summary_report.md` | Testers and test leads |
-| [Developer Report](#open-a-runs-results) | The self-contained HTML file of one run, formerly the HTML report, with every execution, its tokens, and its cost | The run, when it ends | The run's **Developer Report** entry, opens in your browser. On disk: `report.html` | Developers who debug a run |
-| [Management Report](/docs/results/management-report) | One report over many runs in a date range | You, on demand. Built without an AI model | **Generate Management Report** on the Runs page. Exported as PDF, JSON, or JUnit XML | Test managers and release sign-off |
+| [Results](#results) | The figures and the status of every test of one run | The run, from the recorded results | The run's **Results** tab. On disk: `summary_report.md` | Testers and test leads |
+| [Execution report](/docs/results/run-report#execution-report) | One test, step by step, with screenshots | A separate agent, after the test, per the project's [report format](/docs/extending/reporting#report-format) | The run's **Execution reports** tab. On disk: `<test>/<test>_report.md` | Testers and anyone who reviews a test |
+| [Conversation log](#conversation-log) | Each test as its checklist, with every action of the agent and every device's screen at that moment | The run, live while it runs, kept afterwards | The run's **Conversation log** tab. On disk: `conversation.json` | Anyone who needs to see what the agent did |
+| [Developer Report](#developer-report) | The self-contained HTML file of one run, formerly the HTML report, with every execution, its tokens, and its cost | The run, when it ends | Right-click the run, **Open Developer Report**. Opens in your browser. On disk: `report.html` | Developers who debug a run |
+| [Management Report](/docs/results/management-report) | One report over many runs in a date range | You, on demand. Built without an AI model | **Create management report** at the foot of the runs list. Exported as PDF, JSON, or JUnit XML | Test managers and release sign-off |
 
-## Open a run's results
+## Pick a run
 
-1. Open the **Runs** page.
-2. Pick the run in the sidebar, newest first, one entry per run with its
-   pass tally. Each entry is named after the plan it ran, or after its
-   tests (`login_test +2 more`); a run that failed during setup still
-   carries the names of the tests it was started for. A run in progress
-   sits under **Running**, and moves into the history the moment it
-   completes. The icon before the name says what the run executed: the
-   **Test Plans** icon for a test plan, the **Tests** icon for a test or a
-   folder, the same icons as in the left navigation.
-3. Choose what to look at:
-   - **Conversation log**: the full execution record (below).
-   - **Summary report**: the run-level table, one row per test.
-   - **Developer Report**: the run's `report.html`, with every step and
-     screenshot, opened in your browser. It is meant for debugging.
-   - **The per-test entries**: each test's
-     [execution report](/docs/results/run-report#execution-report) with its status badge.
+The runs list on the left of the **Runs** page shows one line per run. Runs
+that are queued or running sit on top under **Queued** and **Running**. Past
+runs follow, grouped by when they ran: **Today**, **Yesterday**, and so on.
 
-**Open in file manager** in the right-click menu of a test jumps to its
-files on disk, the run's folder is one level up.
+{/* TODO screenshot: the Runs page with the runs list (one line per run, a worst-status marker with its count) and a finished run open on its Results tab. Capture as desktop-runs-results. */}
+
+Each line reads, from left to right:
+
+- **Trigger icon**: what started the run, for example a schedule, the CLI,
+  or an AI agent. Hover over it for its name.
+- **Name**: the plan the run executed, or its tests (`login_test +2 more`).
+  A run that failed during setup still carries the names of the tests it
+  was started for.
+- **Plan variant**: the variant of the plan the run used, when it has one.
+  When another run of the same name ran that day, the start time follows.
+- **Worst status**: the most severe status among the run's tests, with how
+  many tests ended with it. The order is Failed, Broken, Unclear, Blocked,
+  Warning, Skipped, Passed. Hover over it to read it in words.
+
+A running run shows a spinner and how many of its tests are done, for
+example `34/84`. A queued run shows its reason when you hover over it, and
+its **✕** cancels it after you confirm.
+
+Click a line to open the run's page. A click does nothing else: the run's
+parts are the tabs of that page. The list shows the newest eight runs;
+**Show all N runs** expands it.
+
+In a narrow window the runs list can be hidden. The row **Runs ›** above
+the page then picks the run, and its arrows step to the newer and the older
+run.
+
+## The run's page
+
+The head of the page names the run and states its facts in one line, for
+example `84 tests in 41:12 · today 07:17, triggered by schedule · ran on Chrome – Staging`.
+The page never gives the run a status of its own. Only its tests have a
+status.
+
+Beside the facts:
+
+- **Run again** runs the run again, as **Rerun all** does
+  ([Run it again](#run-it-again)). It is greyed out, with the reason, when
+  the run cannot be repeated.
+- **Export** saves the run's results as PDF, JSON, or JUnit XML
+  ([Export](/docs/results/export)).
+- **Stop run** replaces both while the run goes on. The app asks you to
+  confirm first, because a stopped run cannot be resumed.
+
+The four tabs:
+
+- **Results**: the figures and every test's status ([below](#results)).
+- **Execution reports**: the report of each test, with their count
+  ([below](#execution-reports)).
+- **Conversation log**: each test as its checklist beside the devices
+  ([below](#conversation-log)).
+- **Downloads**: the files the browser of the run downloaded, with their
+  count. Click a file to open it in its default app. **Open folder** opens
+  the downloads folder in the file manager.
+
+A finished run opens on **Results**, a running one on **Conversation log**.
+While a run goes on, the other three tabs wait and say **Available when the
+run has finished**. They open once it ends.
+
+When a run finishes while you are on another page, a message says so.
+**View results** opens the run on its **Results** tab.
+
+## Results
+
+The **Results** tab sums up a finished run.
+
+- **Figures**:
+  - **Pass rate**: the share of passed tests, with `74 of 80 passed` below
+    it.
+  - **Conclusive**: the share of tests that ended with a conclusive
+    status, with `4 not conclusive` below it.
+  - **Duration**: how long the run executed, and the time per test.
+  - **Cost**: what the run cost in inference, test execution and execution
+    reports together, and the cost per test. A run whose model has no known
+    price shows `–`.
+- **Statuses**: every status with how many tests ended with it. A status no
+  test reached is dimmed.
+- **Need attention**: the tests that failed or did not end conclusively,
+  worst first, each with the agent's reason, its folder, and its duration.
+  **Open** shows the test's execution report.
+- **All tests**: every test in the order it ran. Click a test to open its
+  execution report.
+- **By folder**: each folder of tests with its passed tests out of all, and a
+  bar of its statuses. It shows which area of the product is in trouble.
+
+The counting rules are those of the
+[run summary](/docs/results/run-report#run-summary). A run that recorded no
+results shows **No results recorded**; its conversation log shows what
+happened.
 
 ## Results and execution reports
 
@@ -46,21 +121,11 @@ Each test has two things:
 
 - **The result**: the status and the short reason that the agent recorded
   at the end of the test. The result decides whether the test passed, and
-  the summary report, the Dashboard, and the
+  **Results**, the Dashboard, and the
   [Management Report](/docs/results/management-report) count it.
 - **The execution report**: the written record of the test, step by step,
   with screenshots. A separate agent writes it after the test, from the
   test's conversation. It explains the result and never changes it.
-
-The recorded results also decide whether the whole run passed. A run
-passes when every counted test passed (`PASSED` or `WARNING`) and the run
-reached every test it was started for. A test the run never reached fails
-the run, and its result line ends with `· N not executed`. An error in the
-conversation does not fail the run by itself, because the agent may have
-recovered from it, for example by retrying a model request. The result line
-then ends with `· error logged:` and the error's first line. A run without
-any recorded result fails, with the error's text or with
-`No tests ran — …`.
 
 Whether a test gets a report depends on the **Create report** setting under
 [Extending → Reporting](/docs/extending/reporting#create-report): always,
@@ -68,21 +133,41 @@ only for failed or broken tests, or never. A
 [test plan](/docs/writing-tests/plans#build-a-plan) can override it for its
 runs.
 
+## Execution reports
+
+The **Execution reports** tab lists every test of the run:
+
+- **All** and **Need attention** pick which tests show. Each carries its
+  count.
+- **Find a test…** narrows the list by the test's name.
+- Each row shows the test's name, its status, and where its report stands.
+  Click a row to read its report.
+- Right-click a row for the test's menu
+  ([Open the test in the editor](#open-the-test-in-the-editor),
+  [Run it again](#run-it-again), export, and **Open in file manager**).
+
+An open report has a row above it that stays visible while the report
+scrolls:
+
+- **Execution reports**, the name at its start, leads back to the list.
+- The test's name opens a list of every report of the run.
+- The arrows step to the **Previous report** and the **Next report**.
+- **Show in conversation log** opens the test in the conversation log.
+- **Export** saves the report as PDF, JSON, or JUnit XML.
+
 ### Report states
 
-The icon of each test row shows where its report stands:
+The line under each test says where its report stands:
 
-| Icon | State |
+| Line | State |
 | --- | --- |
-| Empty file | No report. Right-click to generate one. |
-| Spinner | The report is queued or being written. |
-| File with text lines | The report is ready. Click the test to read it. |
-| Amber file with a cross | The report could not be written. The report pane shows the error. Right-click to try again. |
-
-Hover over the icon to read the state.
+| **No execution report** | No report. Right-click to generate one. |
+| **Report queued** or **Writing the report…**, with a spinner | The report is queued or being written. |
+| The test's file | The report is ready. Click the test to read it. |
+| **The report could not be written** | The report pane shows the error. Right-click to try again. |
 
 The run does not wait for its reports. The next test starts while the
-previous report is still being written, and the icons update as reports
+previous report is still being written, and the lines update as reports
 finish.
 
 ### Write a report later
@@ -90,11 +175,11 @@ finish.
 A test without a report can get one at any time after the run:
 
 - Right-click the test and pick **Generate execution report**.
-- Or select the test and click **Generate execution report** in its empty
+- Or open the test and click **Generate execution report** in its empty
   report pane.
-- To write every missing report of a run at once, right-click the run and
-  pick **Generate missing execution reports**. A report that failed counts
-  as missing.
+- To write every missing report of a run at once, right-click the run in
+  the runs list and pick **Generate missing execution reports**. A report
+  that failed counts as missing.
 
 A written report is never generated again: the menu entry appears only
 for tests without a report, or with a report that failed.
@@ -110,63 +195,51 @@ Each report costs model tokens. The costs are written into the reports:
 - An execution report shows **Cost of this test:** right behind its
   status: the execution cost, and in parentheses the total with the
   report, for example `$0.38 ($0.41 with reporting)`.
-- The summary report in the app ends with **Cost of this run:**, the test
+- The **Cost** figure on the **Results** tab is the whole run: the test
   execution and all execution reports.
 
 ## Management Report
 
-With no test selected, the report pane on the right shows **No test
-selected**, a small **or**, and a **Generate Management Report** button.
-The button creates a [Management Report](/docs/results/management-report):
-one PDF over the runs in a date range.
-
-You can keep several runs open at once, for example to compare two runs.
-Click another run and the first one stays open. Click an open run to close
-it, and the report you are reading stays in place. **Collapse all** (the
-button next to **Refresh** at the top of the sidebar) closes every run.
+**Create management report**, at the foot of the runs list, opens the
+[Management Report](/docs/results/management-report) editor: one report
+over the runs in a date range. The button stays in place while the list
+scrolls.
 
 ## Find a past run
 
-The sidebar shows the newest eight runs; **Show all** expands the list.
 Once history grows past a screen, search it instead:
 
-- **Search box**: type part of a plan name or a test name. The list keeps
+- **Search runs…**: type part of a plan name or a test name. The list keeps
   only the runs that ran it, still grouped by day, and a line reads
   **N of M runs**. Matching ignores case.
-- **Filter** (the funnel button): narrow by a date-time window and by ticking
-  boxes.
-  - **From** / **To**, your local time, both edges included. **To 10:30**
-    runs through the end of that minute.
+- **Filter runs** (the funnel button): narrow the list by four groups. The
+  button shows how many groups are active.
 
-    For the usual windows there are buttons: **Today**, **Last 7 days** and
-    **This month** under the start field, and **Now** beside the end field.
-    Each lands on a midnight. Last 7 days counts today as one of them, and
-    This month starts on the 1st.
-  - **Kind**: plan run, test run.
-  - **Trigger**: only the triggers your history actually holds are offered.
-    A project that has never had a scheduled run gets no Scheduled box.
-  - **Outcome**: passed, failures, broken, warnings. These are not
-    alternatives, a run is found by every box that is true of it: one that
-    passed *with* warnings answers to Passed and Warnings, and one holding
-    both a failed and a broken test answers to Failures and Broken.
-    Failures and Broken are apart because they are different problems: a
-    failed test made its check and lost, a broken one never got that far.
+  {/* TODO screenshot: the open Filter runs panel with When, Outcome, Kind and Started by. Capture as desktop-runs-filter. */}
 
-  Ticking several boxes in one group widens it, "any of these". Different
-  groups narrow each other, and so does the search text.
+  - **When**: **Any**, **Today**, **7 days**, **30 days**, or **Custom**.
+    **7 days** and **30 days** count today as one of them. **Custom** shows
+    **From** and **To** dates, both days included.
+  - **Outcome**: a test status, from Failed to Passed. A run is found when
+    at least one of its tests ended with a ticked status.
+  - **Kind**: **Plan run**, **Test run**.
+  - **Started by**: only the triggers your history actually holds are
+    offered. A project that has never had a scheduled run gets no
+    **Schedule** choice.
 
-While a search or filter is active the eight-run cap is lifted, so every
-match is listed, and only matches are listed — including the run you have
-open, whose report stays in the right pane until you pick another.
-**Clear** next to the count drops the text and every filter;
-**Reset filters** inside the popover drops the filters alone.
+  Several choices in one group widen it, "any of these". Different groups
+  narrow each other, and so does the search text. The panel counts the
+  matching runs. **Reset** drops every filter, **Done** closes the panel.
+
+While a search or filter is active every match is listed, and only matches
+are listed. **Clear** next to the count drops the text and every filter.
 
 Your search stays as you left it when you go to another page and come back.
 Each project keeps its own, and it is forgotten when you quit the app.
 
 ## Run it again
 
-Right-click a run in the sidebar:
+**Run again** in the run's head, or right-click a run in the runs list:
 
 - **Rerun all** runs that run again: the same tests, in the same order, on
   the device it used. A test plan run does not re-read the plan, so tests
@@ -184,8 +257,9 @@ its Run button on the **Test Plans** page.
 If a test the rerun would repeat has been renamed or deleted, the rerun is
 refused and says which one. It never runs part of a run.
 
-Right-click a test under the selected run for **Rerun this test**: only that
-test, on the device the run used, whether the run was a test plan or not.
+Right-click a test on the **Execution reports** tab for **Rerun this test**:
+only that test, on the device the run used, whether the run was a test plan
+or not.
 
 A rerun starts exactly like a first run: if the device is busy you are asked
 whether to queue it, see [Running tests](/docs/running-tests). A rerun is one
@@ -200,55 +274,94 @@ out and says why.
 
 ## Open the test in the editor
 
-Each test under a run has a pencil at the right of its row, and **Open in
-editor** in its right-click menu. Either opens that test's file on the
-**Tests** page, so a failed test is one click from its fix. Both are
-disabled when no file is known for the row: a test file that was renamed
-or removed since the run, or an older run whose test name matches two
-files.
+Right-click a test on the **Execution reports** tab and pick **Open in
+editor**. It opens that test's file on the **Tests** page, so a failed test
+is one click from its fix. The entry is disabled when no file is known for
+the test: a test file that was renamed or removed since the run, or an
+older run whose test name matches two files.
 
 ## Conversation log
 
-Beside the written reports, every run keeps its full conversation, each
-agent message, tool call, and screenshot in order. Where the report gives
-the result, the log is the complete execution record: open it when a status
-alone doesn't explain what happened.
+The **Conversation log** tab shows what the agent did in each test. Where
+the report gives the result, the log is the execution record: open it when
+a status alone doesn't explain what happened.
 
-The bar at the top of the log states, from left to right: the icon for a test
-run or a plan run, the run's name, how many tests it was for (setups and
-teardowns are not counted), how those tests ended, how long it ran, and what
-it cost in inference. The duration covers the run itself — a wait for a busy
-device is not counted.
-
-The outcome counts read the good news first, for example *5 tests · 4 passed
-· 1 warning*, and each carries the same colour that status has in the run
-list. An outcome no test reached is left out, and so is a cost for a run whose
-model has no known price.
+{/* TODO screenshot: desktop-conversation-log is outdated. Capture the Conversation log tab of a finished run: the tile strip, a test's checklist with one item open, and the device stage with a drawn action. */}
 
 <img
   src="/docs-rewrite/screenshots/desktop-conversation-log.png"
-  alt="The conversation log of a finished run, agent messages, tool calls, and screenshots in order"
+  alt="The conversation log of a finished run"
   className="mt-4 max-w-full rounded-md border border-fd-border shadow-sm"
 />
 
-Reading it element by element:
-
 <include>../../_shared/conversation-elements.mdx</include>
 
-During a run the same view streams live, [Watch it live](/docs/running-tests#watch-it-live).
+During a run the same view follows the run live,
+[Watch it live](/docs/running-tests#watch-it-live).
+
+## Tool errors
+
+A tool call can fail: the agent called a tool of another device, sent a
+wrong argument, or the device was gone. The agent recovers from most of
+these. So the conversation log and the Developer Report show each failed
+call in one of three ways, the same in both:
+
+- **Recovered**: the agent went on, and a later call of the test worked. It is
+  no problem of the test or the setup.
+  - In the conversation log: a neutral marker on the action. Hover over it
+    to read the error.
+  - In the Developer Report: the line **Recovered · the agent went on after
+    this error**, closed. Open it to read the error.
+- **Infrastructure error**: a device, a driver, a connection, or a service
+  the tool needs was missing, or the call ran out of time. This needs your
+  attention before the next run, also when the agent recovered from it.
+  - In the conversation log: an amber marker on the action, and the remedy
+    below it.
+  - In the Developer Report: an amber box headed **Infrastructure error**,
+    with the error and the remedy.
+- **The test ended on this error**: the last failed call before a test
+  ended `FAILED`, `BROKEN`, or `UNCLEAR`, with no working call after it.
+  - In the conversation log: a red marker on the action, and the error or
+    its remedy below it.
+  - In the Developer Report: a red box headed **The test ended on this
+    error**. It is the only red of a tool call.
+
+A wrong tool or a wrong argument is never an infrastructure error, whatever
+its words. The remedy is the error's last sentence: what you do to fix the setup. It
+shows apart from the error only when the error does not already end with it.
+
+Runs from earlier versions did not record what kind of error a tool
+reported. For them, the wording of the error decides whether it is an
+infrastructure error, for example "could not be established" or "not
+connected".
+
+A tool error never changes a test's status: the agent's recorded result
+does. To write your own tool so that its errors show the right way, see
+[Report a failure](/docs/extending/custom-tools#report-a-failure).
+
+## Developer Report
+
+The Developer Report is the whole run in one HTML file, `report.html`. It is
+meant for debugging, for example when support asks for it. Right-click the
+run in the runs list and pick **Open Developer Report**: it opens in your
+browser.
+
+It holds what the conversation log leaves out: the agent's own words
+between its actions, the exact **System prompt** of each phase, the
+In-Flight Guidance checks, the run's notices, and the tokens and cost of
+each test.
 
 ## Share results
 
-To hand a result to someone without the app, export it. Above an
-execution report, a slim header row shows the test's name and an
-**Export** button, and it stays visible while the report scrolls. The
-summary report has an **Export** button too. Pick **Export as PDF**,
+To hand a result to someone without the app, export it. **Export** sits in
+the run's head for the run's results, and in the row above an open
+execution report for that report. Pick **Export as PDF**,
 **Export as JSON**, or **Export as JUnit XML**. The right-click menu of a
 test with a written report offers the same entries:
 [Export](/docs/results/export).
 
 To hand over everything, zip the run's timestamped folder (**Open in file
-manager** on a test, one level up). The reports are plain Markdown with the
+manager** in the right-click menu of the run). The reports are plain Markdown with the
 screenshots next to them, readable anywhere.
 
 ## On disk
@@ -259,7 +372,7 @@ Each run is one timestamped folder under `agent_workspace/`:
 <project>/agent_workspace/
 └── 2026-07-23_21-56-55/          ← one folder per run
     ├── conversation.json          ← the conversation (the app re-renders it)
-    ├── summary_report.md          ← run-level table
+    ├── summary_report.md          ← the run summary, shown on Results
     ├── report.html                ← the Developer Report
     ├── tests_setup_result.json    ← a setup's result (teardowns alike)
     └── open_notepad_windows/      ← one folder per test
