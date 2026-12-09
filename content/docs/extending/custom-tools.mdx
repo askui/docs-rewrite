@@ -17,7 +17,7 @@ or the AskUI Solution Engineering team, not edited ad hoc by test authors.
 
 <img
   src="/docs-rewrite/screenshots/desktop-utils-custom.png"
-  alt="The Custom Tools tab on the Extending page listing the project's .cs tool files with a drop zone"
+  alt="The Custom Tools section on the Extending page listing the project's .cs tool files with a drop zone"
   className="mt-4 max-w-full rounded-md border border-fd-border shadow-sm"
 />
 
@@ -35,7 +35,7 @@ There is no in-app code editor: write tools in your own IDE, or describe a chang
 to an existing tool with its pen icon.
 
 <Callout type="info" title="Or let the app draft it">
-You don't have to write the C# yourself: **Forge a tool** on the Custom Tools tab
+You don't have to write the C# yourself: **Forge a tool** on **Extending → Custom Tools**
 drafts a tool from a plain-language description and writes it into
 `utils/custom_tools/` once you accept it. See [Forge](/docs/extending/forge).
 </Callout>
@@ -219,7 +219,9 @@ computer runs, on a browser or an Android run it is skipped with a warning.
 A tool acts on a **target** now, the device as the agent sees it. A tool
 written for an earlier version stops the run before the first test, and the
 error names the type to take instead. Change the constructor parameter and
-the field, the calls stay as they are:
+the field. The device actions, such as clicks, typing, screenshots and file
+access, stay as they are. Connecting and disconnecting is the run's job now,
+so remove those calls:
 
 ```csharp
 // before
@@ -235,6 +237,9 @@ public MyTool(ComputerTarget computer)
 | `IWebAgentOs` or `WebBrowserDriver` | `ASKUI001` / `ASKUI003` | `WebTarget` |
 | `IAndroidAgentOs` or `AndroidDeviceDriver` | `ASKUI001` / `ASKUI003` | `AndroidTarget` |
 | `IIosAgentOs` or `IosSimulatorDriver` | `ASKUI001` / `ASKUI003` | `IosTarget` |
+
+A tool that still names `AutomationException` fails with `ASKUI002`: the type
+is `AutomationError` now.
 
 A tool that took `IAgentOs` to run on browser runs too now takes
 `ISurface`, to act on whichever device the run has.
@@ -266,6 +271,13 @@ costs tokens.
 
 A file can need both. Click **Fix** first: it renames the old types, and the row
 then shows only the errors that are left. Fix those with ToolForge.
+
+## How long a call may take
+
+A call that takes longer than 30 seconds is stopped. The agent gets an error
+that says so, and the run goes on. A tool that takes longer by design sets
+`CallTimeout` in its constructor, for example `CallTimeout = TimeSpan.FromMinutes(5);`.
+`Timeout.InfiniteTimeSpan` never stops it.
 
 ## Keep results small
 

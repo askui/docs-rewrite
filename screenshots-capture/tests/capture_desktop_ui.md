@@ -75,8 +75,8 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
 
 8. Click **Device type**, expand **Advanced setups** if needed, and pick
    **Multiple devices**. Set **Name** to `Build Farm`, then open the
-   **Connection** tab. Under **Devices that can join**, click two of the
-   listed devices so both show as numbered rows under **Devices, in order**.
+   **Connection** tab. Under **Add to the group**, click **Add** next to two
+   devices so both show as numbered rows under **Devices, in order**.
    Then call `save_screenshot[desktop-profile-multiple-devices]`.
 
 9. Close the editor with **Cancel** — do NOT save any device. If it asks

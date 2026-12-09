@@ -12,11 +12,11 @@ description: All environment variables recognised by AskUI Desktop, the CLI, and
 
 ## Model of a CLI run
 
-The CLI reads the first three for a run with
-[your own model](/docs/running-tests/cli#model-options), and the image edge for every run,
-AskUI Inference included. A flag wins over each of them, and so does a setting of AskUI Desktop.
-`askui run --help` lists them under **Environment**. AskUI Desktop does not
-read them: it takes the model from its Settings.
+The CLI reads these for a run with
+[your own model](/docs/running-tests/cli#model-options). A flag wins over each
+of them, and so does a setting of AskUI Desktop. `askui run --help` lists them
+under **Environment**. AskUI Desktop reads the two API keys as well, for an
+Anthropic or OpenAI model whose settings hold no key.
 
 **`VLM_PROVIDER_MODEL_ID`** — the model of your own provider, when neither
 `--model-id` nor the app's Settings name one.
@@ -28,8 +28,9 @@ no credential flag is set.
 credential flag is set. A run against an endpoint of your own takes no key
 from this variable.
 
-**`ASKUI_VLM_MAX_IMAGE_EDGE`** — the longest edge of a screenshot sent to the
-model, in pixels. The default is 1024.
+The longest edge of a screenshot sent to the model is no variable: it is the
+provider's setting `providers.<name>.tuning.image.maxEdge`, see
+[CLI configuration](/docs/running-tests/cli-configuration).
 
 ## AgentOS connection
 
