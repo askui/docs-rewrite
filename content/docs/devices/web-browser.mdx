@@ -9,13 +9,16 @@ Desktop launches and controls itself. No AgentOS, no separate install.
 
 ## Create it
 
-1. **Add device** → **Web browser**.
-2. Fill in the fields:
+1. **Add device** → **A web browser**.
+2. Open the **Connection** tab and fill in the fields:
    - **Browser**: Chromium, Firefox, or WebKit *(select, default `Chromium`)*
    - **Start URL**: full URL every session opens with, e.g. `https://staging.example.com` *(text, optional)*
-   - **Headless**: no visible window; the agent still sees the page through screenshots *(toggle, default off)*
+   - **Headless**: no visible window; the agent still sees the page through screenshots *(checkbox, default off)*
    - **Window size**: the size the browser window opens at. Pick a preset or type the width and height *(Chromium only, default `Default`)*. See [Window size](#window-size).
-3. **Add device**.
+   - **Save downloads with the run**: keeps the files the browser downloads
+     *(checkbox, default off)*. The folder defaults to one inside the run's own
+     folder; type another, or click **Browse…** and pick it.
+3. Click **Add device**.
 
 <img
   src="/docs-rewrite/screenshots/desktop-profile-web-browser.png"
@@ -28,7 +31,7 @@ Desktop launches and controls itself. No AgentOS, no separate install.
 1. **Connect**. Until this computer has the browser build of the profile's
    engine, the row reads **Set up** instead: it downloads the build once,
    about 170 MB for Chromium, and every Project on this computer uses it.
-   The same download is the engine's row under **Settings → This machine →
+   The same download is the engine's row under **Settings → AgentOS →
    Web**.
 2. Pick the profile in the test's **Run on** dropdown and press **Run**.
 
