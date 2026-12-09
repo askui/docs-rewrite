@@ -164,6 +164,11 @@ model. A text‑only model will connect but won't be able to see the screen.
 Below the model: **Model rates** (your provider's prices, for the cost shown in
 run reports), **Image handling** and, for the test-run model, **Truncation**.
 
+On **AskUI Inference** the form has the same **Image handling**, without the
+coordinate system: the hosted models know their own. The Global Model and the
+Testing Model cards also show **Truncation**. Select **Save** under these
+sections to keep them. They apply to every AskUI Inference model.
+
 ## Supported models
 
 - **Claude models (recommended)**: the Anthropic Messages API is the tested
@@ -218,7 +223,7 @@ Run a test as usual. The agent now uses your provider.
 
 Behind a corporate proxy, configure network access **first**, the setup
 wizard's **Behind a proxy? Configure network access** section, or
-**Settings → This machine → Network proxy**: otherwise the test call can't reach the
+**Settings → Network → Proxy**: otherwise the test call can't reach the
 endpoint. Details: [Network proxy](/docs/troubleshooting/network-proxy).
 
 ## Gateway message transforms
