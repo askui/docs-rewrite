@@ -14,9 +14,9 @@ costs nothing to build.
 
 ## Create a report
 
-1. Open the **Runs** page. Make sure no test is selected.
-2. In the report pane on the right, click **Generate Management Report**.
-   A dialog opens.
+1. Open the **Runs** page.
+2. In the page header, click **Generate Management Report**. The
+   **Management report** editor opens as a page, at step 1 of 2.
 3. Pick the date range: **7 days**, **30 days**, or **90 days**, or set the
    two dates.
 4. Optional: type part of a run's name under **Run name**, for example
@@ -26,22 +26,24 @@ costs nothing to build.
 5. Check the list of runs. All listed runs are included. Untick a run
    to leave it out, or use **Select all** and **Unselect all**
    ([several runs at once](#leave-out-a-run)).
-6. Optional: fill in the fields under **Additional information**
+6. Click **Next**. Step 2 of 2 asks for the report's details.
+7. Optional: fill in the additional information
    ([below](#additional-information)).
-7. Optional: tick **Bundle the execution reports**. To include the tests
+8. Optional: tick **Bundle the execution reports**. To include the tests
    that have no report yet, also tick
    **Generate missing execution reports first**.
-8. Click **Generate**. After a few seconds, the dialog shows
+9. Click **Generate**. After a few seconds, the page shows
    **The report is ready.**, with the runs, the tests, the pass rate, and
    the conclusive share, for example
    `12 runs · 360 tests · 86% passed · conclusive 334/360 (93 %)`.
-9. Click **Download PDF**, **Download JSON**, or **Download JUnit XML**
-   to save the report. On the desktop, **Open** shows the PDF in your
-   default PDF viewer.
+10. Click **Download PDF**, **Download JSON**, or **Download JUnit XML**
+    to save the report. On the desktop, **Open** shows the PDF in your
+    default PDF viewer.
 
-**Change selection** goes back to the range and the runs. **Done** closes
-the dialog. Nothing is saved in the project: the report exists only as the
-file you save. To create it again, pick the same range, runs, and options.
+**Back to runs** (step 2) and **Change selection** (when the report is ready)
+go back to the range and the runs. **Done** closes the page. Nothing is saved
+in the project: the report exists only as the file you save. To create it
+again, pick the same range, runs, and options.
 
 ## Additional information
 
@@ -152,7 +154,7 @@ not pass. A setup's `WARNING` is not a failure, because its tests ran.
 ## Leave out a run
 
 A run on a broken or misconfigured device can distort the numbers.
-Untick it in the dialog's run list, and the figures, charts, and tables no
+Untick it in the editor's run list, and the figures, charts, and tables no
 longer count it. The report still lists the run, marked as excluded, so it
 shows what was left out.
 
@@ -179,7 +181,7 @@ Not every test execution has a report, for example when
 or broken tests only. Tick **Generate missing execution reports first** to
 write them before the PDF is built. The option is available only when you
 bundle, and it shows how many reports are missing. While it works, the
-dialog shows **Writing the missing execution reports — n of m…**. Each
+page shows **Writing the missing execution reports — n of m…**. Each
 report costs model tokens.
 
 Section 5, **Test Execution Reports**, lists the test executions of the

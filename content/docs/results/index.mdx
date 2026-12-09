@@ -22,9 +22,8 @@ open them.
 
 1. Open the **Runs** page.
 2. Pick the run in the sidebar, newest first, one entry per run with its
-   figures: one count per status its tests ended with, each with the
-   status's icon and colour, then the pass rate. Hover the pass rate to
-   read the conclusive share. Each entry is named after the plan it ran, or after its
+   tally: each outcome's icon with its count, for example ✓ 20 ⚠ 3 ✕ 4.
+   Hover over a count to read it in words ("20 passed"). Each entry is named after the plan it ran, or after its
    tests (`login_test +2 more`); a run that failed during setup still
    carries the names of the tests it was started for. A run in progress
    sits under **Running**, and moves into the history the moment it
@@ -41,6 +40,16 @@ open them.
 
 **Open in file manager** in the right-click menu of a test jumps to its
 files on disk, the run's folder is one level up.
+
+On a window 1440 px wide or more, the **Test file** column beside the report
+shows the test file behind the open report. **Hide details** (the button in its
+header) puts it away, and **Details** in the page header brings it back. On a
+narrower window, **Details** opens it as a drawer.
+
+Below 1024 px the sidebar closes. A run picker above the page header then picks
+the run, and for a past run what of it to read: its conversation log, summary
+report or a test. The arrow buttons beside it (**Newer run**, **Older run**)
+step through the runs.
 
 ## Results and execution reports
 
@@ -128,9 +137,7 @@ Each report costs model tokens. The costs are written into the reports:
 
 ## Management Report
 
-With no test selected, the report pane on the right shows **No test
-selected**, a small **or**, and a **Generate Management Report** button.
-The button creates a [Management Report](/docs/results/management-report):
+**Generate Management Report** in the page header creates a [Management Report](/docs/results/management-report):
 one PDF over the runs in a date range.
 
 You can keep several runs open at once, for example to compare two runs.

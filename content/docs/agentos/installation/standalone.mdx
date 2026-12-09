@@ -77,9 +77,14 @@ C:\Users\<you>\AskUI\AgentOS\AskuiRemoteDeviceController.exe
 </Step>
 <Step>
 **Point AskUI Desktop at it.** Open **Settings** in AskUI Desktop, go to
-**This machine**, and paste the path under **Computer → Controller path**.
-Use the full path, `~` is not expanded. The change applies on the next device
-connect, no restart needed.
+**AgentOS → Computer**, and paste the path under **Controller path**, or click
+**Browse…** and pick the file. Click **Save**. Use the full path, `~` is not
+expanded. The change applies on the next device connect, no restart needed.
+
+A device for this computer can use a controller of its own: open the device's
+editor on the **Devices** page and set **Controller binary (optional)** on its
+**Connection** tab, again by path or with **Browse…**. Empty uses the one in
+Settings.
 </Step>
 </Steps>
 
