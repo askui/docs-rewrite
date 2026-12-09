@@ -1,9 +1,36 @@
 ---
-title: AgentOS service issues (Windows)
-description: Restart the service, fix CTRL+ALT+DEL, elevated apps, and port errors on Windows.
+title: AgentOS service issues
+description: Failed installations, restarting the service, CTRL+ALT+DEL, elevated apps, port errors, and the Linux and macOS service.
 ---
 
-<Callout title="Note">The steps on this page apply to AgentOS running as a **Windows system service**. For standalone mode on macOS or Linux, check the terminal output for errors.</Callout>
+<Callout title="Note">Most steps on this page apply to AgentOS running as a **Windows system service**. For the service on Linux and macOS, see [Linux and macOS](#linux-and-macos). For standalone mode, check the terminal output for errors.</Callout>
+
+### Windows installation stops without a message
+
+A new installation, silent or not, stops before it changes anything when the
+license or the user is missing or invalid. Run it again with a log, then search
+the log:
+
+```powershell
+Select-String C:\Windows\Temp\askui-install.log 'validate-installation:'
+```
+
+The line names what is missing. See [Silent (exe)](/docs/agentos/installation/silent#when-the-installation-stops).
+For an automatic update, the log is `C:\Windows\Temp\AskUI-Updater.log`, see
+[Update an older installation](/docs/agentos/installation/updating#update-an-older-installation).
+
+### Client is refused with `CredentialsRejected`
+
+AgentOS accepts only clients that send the user name and the password of one of
+its users. After a wrong password it refuses every login for one second.
+
+1. Open PowerShell **as Administrator** in the `Binaries` folder of the
+   installation.
+2. List the users: `.\AskUI.AgentOS.Configuration.exe -ShowUsers System`.
+3. Set a new password: `.\AskUI.AgentOS.Configuration.exe -AddUser System -User <name>`,
+   type the password, then press Enter.
+
+On Linux and macOS, run the same options with `sudo agent-os-service config`.
 
 ### Restart the AgentOS service
 
@@ -11,10 +38,10 @@ Many issues are resolved by restarting the service. To restart it via Task Manag
 
 1. Open **Task Manager** (`Ctrl+Shift+Esc`).
 2. Switch to the **Services** tab (the puzzle-piece icon).
-3. Search for **`AskUI.AgentOS.Service`**.
+3. Search for **`AskUI.AgentOS.Host`**.
 4. Right-click the entry and choose **Restart**.
 
-<Callout title="Note">On installations older than 26.8 the service is named `AskuiCoreService`.</Callout>
+<Callout title="Note">Older installations name the service `AskUI.AgentOS.Service` or `AskuiCoreService`.</Callout>
 
 ### Agent can't press CTRL+ALT+DEL
 
@@ -24,7 +51,7 @@ The login/lock screen cannot be automated unless the local security policy allow
 2. Navigate to **Computer Configuration → Administrative Templates → Windows Components → Windows Logon Options**.
 3. Set **Disable or enable software Secure Attention Sequence** to **Enabled**.
 
-Also verify that `SERVICE_ENABLE_SAS` is set to `1` (default) in the [Silent installer parameters](/docs/agentos/installation/silent/#parameters).
+Also verify that CTRL+ALT+DEL is allowed in AgentOS. It is off by default: choose **Yes** for **Allow CTRL+ALT+DEL** in the installer, or pass `SERVICE_ENABLE_SAS=1`, see [Silent installer parameters](/docs/agentos/installation/silent/#parameters).
 
 <Callout type="warn">
 The service includes a `windows.forceSas` option that overrides group policies. This is **not recommended** as it may trigger system integrity checks. Configure the GPE policy instead.
@@ -36,7 +63,7 @@ Windows prevents non-elevated processes from sending input to elevated (Run as A
 
 To enable elevated mode:
 
-- **Service Installer (GUI)**: Open **Windows Add/Remove Programs**, find AskUI AgentOS, click **Modify**, and enable the elevated AgentOS Execution Engine option. Alternatively, reinstall AgentOS with the option enabled.
+- **Service Installer (GUI)**: Run the installer again, or on AMD64 open **Windows Add/Remove Programs**, find AskUI AgentOS and click **Modify**. Choose **Yes** for **Allow control of administrative applications**.
 - **Silent Installer**: Set `SERVICE_EXECUTION_ENGINE_ELEVATED` to `1`, see [Silent installer parameters](/docs/agentos/installation/silent/#parameters).
 
 <Callout type="warn">
@@ -69,3 +96,47 @@ This variable is intentionally set to `false` when connecting to a remote AgentO
 <Callout type="warn">
 **Do not** stop or remove the service from Windows Services manually. Always **uninstall the full AskUI AgentOS application** via Windows Add/Remove Programs. This ensures proper cleanup so the client falls back to standalone mode.
 </Callout>
+
+## Linux and macOS
+
+The console installer writes a log to `/tmp/AskUI-AgentOS-Installer-<time>.log`
+and prints its path at the end. To see the failing step:
+
+```bash
+grep -E -A3 '^\+ AskUI.AgentOS.Configuration|^Error' "$(ls -t /tmp/AskUI-AgentOS-Installer-*.log | head -n1)"
+```
+
+### `A license is required` or `A user name and a password are required`
+
+A new installation, or an upgrade of a version without users, misses an option.
+The installer exits with `2` and changes nothing. Add `--license-key`,
+`--license-file` or `--license-relay-address` with `--license-relay-port`, and
+`--user <name> --password '<password>'`. See
+[Install](/docs/agentos/installation/linux-macos#install).
+
+### `Login Screen Not Supported` on Linux
+
+GDM runs its login screen on Wayland. Turn Wayland off in
+`/etc/gdm3/custom.conf`, restart GDM or the machine, then run the installer again:
+
+```ini
+[daemon]
+WaylandEnable=false
+```
+
+GDM 50 and later (e.g. Ubuntu 26.04) supports only Wayland and cannot be used.
+
+### AgentOS logs a missing license after an upgrade
+
+The upgrade did not carry the license over. Set it again, then restart AgentOS:
+
+```bash
+sudo agent-os-service config -LicenseKey <key>
+sudo agent-os-service config -StopHost System
+sudo agent-os-service config -StartHost System
+```
+
+### Automations fail on macOS
+
+Accessibility or Screen Recording is not granted. Allow both for the programs in
+`/opt/askui/AgentOS/Binaries` under **System Settings → Privacy & Security**.

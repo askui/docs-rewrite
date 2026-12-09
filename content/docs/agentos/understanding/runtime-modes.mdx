@@ -30,11 +30,11 @@ Restarting the OS service below is a separate job, done on the machine it runs o
 
 ## OS Service
 
-AgentOS runs as a Windows system service with SYSTEM privileges.
+AgentOS runs as a system service: on Windows with SYSTEM privileges, on Linux and macOS as root.
 
 **Best for:** Enterprise deployments, CI/CD pipelines, headless VMs, and scenarios where RDP sessions may disconnect.
 
-The OS service requires the [Windows installer](/docs/agentos/installation/service). Once installed, AskUI Desktop and the CLI automatically use the service instead of standalone mode.
+The OS service requires the [Windows installer](/docs/agentos/installation/service) or the [Linux and macOS installer](/docs/agentos/installation/linux-macos). Once installed, AskUI Desktop and the CLI automatically use the service instead of standalone mode.
 
 ## Feature Comparison
 
@@ -42,12 +42,12 @@ The OS service requires the [Windows installer](/docs/agentos/installation/servi
 | --- | --- | --- |
 | **Primary use** | Local dev / desktop | Enterprise / CI/CD |
 | **CI/CD ready (Windows)** | No (requires OS service) | Yes (unattended/headless) |
-| **CI/CD ready (macOS/Linux)** | Yes |, |
+| **CI/CD ready (macOS/Linux)** | Yes | Yes |
 | **RDP resilience** | No (session locks on disconnect) | Yes (session transfer) |
 | **Logon screen control** | No | Yes |
 | **Send CTRL+ALT+DEL** | No | Yes (Secure Attention Sequence) |
-| **Privileges** | Current user | SYSTEM |
-| **Install method** | AskUI installer (standalone coming soon) | Windows installer |
+| **Privileges** | Current user | SYSTEM (Windows), root (Linux, macOS) |
+| **Install method** | AskUI installer (standalone coming soon) | Windows installer, Linux and macOS installer |
 
 <Callout title="Tip">
 **Not sure which to pick?** Start with **standalone** for development. Move to the **OS service** when you need CI/CD, headless VMs, or RDP resilience.
