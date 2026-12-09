@@ -54,6 +54,36 @@ To run on your own model, use a [license key](/docs/get-started/licensing).
 An AirGap or ModelBridge setup you saved in License mode is kept, but not used
 while you are signed in; your runs use AskUI Inference instead.
 
+## Pick a hosted model on AskUI Inference
+
+On **AskUI Inference** you pick the model in two steps, both as cards:
+
+1. **Provider**: **Anthropic Claude**, **OpenAI GPT** or **Google Gemini**.
+   Picking a provider selects its recommended model right away.
+2. **Model**: the provider's models, from the fastest and cheapest on the left
+   to the most capable on the right. A **Recommended** badge marks the model we
+   suggest for most tests.
+
+| Provider | Models, fastest to most capable | Recommended |
+|---|---|---|
+| Anthropic Claude | Haiku 5.5 · Sonnet 5.5 · Opus 5.5 | Haiku 5.5 |
+| Google Gemini | Flash 3.8 · Hydrogen 4 · Neon 4 · Carbon 4 | Hydrogen 4 |
+| OpenAI GPT | Luna 6 · Terra 6.1 · Sol 6.2 · Astra 6.2, all **Coming soon** | none yet |
+
+The OpenAI GPT models are shown but cannot be picked yet. Picking **OpenAI GPT**
+only shows them; your model stays as it was.
+
+Three buttons above the cards pick within the provider you see:
+**Fastest** (the model on the left), **Recommended** (the badged model) and
+**Best** (the model on the right).
+
+Outside the cards, in dropdowns, messages and the **Use the global model**
+label, a model is named with its family, e.g. **Claude Haiku 5.5** or
+**Gemini Hydrogen 4**.
+
+Until you pick one, AskUI Inference uses **Claude Haiku 5.5**. A model you
+picked before stays picked.
+
 <Tabs items={['AskUI AirGap', 'Azure AI Foundry', 'Vertex AI', 'Other']}>
   <Tab value="AskUI AirGap">
 

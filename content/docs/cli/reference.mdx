@@ -224,7 +224,7 @@ message names the provider and says where to fix them.
 | Option | Default | Description |
 | --- | --- | --- |
 | `--model-provider <p>` | `askui` | `askui` (AskUI Inference), `airgap` (AskUI AirGap), or your own `anthropic`, `openai`, `openai-compatible`, or `vertex`. |
-| `--model-id <id>` | provider default | The model to use. With `askui`, selects the hosted model: `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-haiku-5-5` or `gemini-3.8-flash`; default is the model chosen in AskUI Desktop, else `claude-sonnet-5-5`. |
+| `--model-id <id>` | provider default | The model to use. With `askui`, selects the hosted model: `claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`, `gemini-3.8-flash`, `gemini-4-hydrogen`, `gemini-4-neon` or `gemini-4-carbon`; default is the model chosen in AskUI Desktop, else `claude-haiku-5-5`. |
 | `--model-endpoint <url>` | none | Endpoint URL. Required for `openai-compatible`; a URL ending in `/chat/completions` is used as-is, a base URL gets the path appended. |
 | `--model-api-key <key>` | none | API key, sent as `x-api-key` or `Authorization`, per provider. |
 | `--model-token <token>` | none | Bearer token, e.g. an OAuth access token (Entra, gateways). |
@@ -245,8 +245,8 @@ options work with `vertex` only.
 
 ```bash
 # Hosted models on the AskUI hub
-askui run                                   # the app's model, else Claude Sonnet 5.5
-askui run --model-id gemini-3.8-flash       # hosted Gemini
+askui run                                   # the app's model, else Claude Haiku 5.5
+askui run --model-id gemini-4-hydrogen      # hosted Gemini
 
 # Bring your own model
 askui run --model-provider anthropic --model-api-key "$ANTHROPIC_API_KEY"
