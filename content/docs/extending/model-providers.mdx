@@ -1,14 +1,14 @@
 ---
 icon: BrainCircuit
 title: Your own model — AskUI AirGap and ModelBridge
-description: Point AskUI Desktop at your own model, on AskUI AirGap Hosting or through the AskUI ModelBridge (Azure AI Foundry, Vertex AI, any Anthropic- or OpenAI-compatible API), instead of the AskUI hub.
+description: Point AskUI Desktop at your own model, on AskUI AirGap Hosting or through the AskUI ModelBridge (Anthropic, OpenAI, Azure AI Foundry, Vertex AI, any Anthropic- or OpenAI-compatible API), instead of the AskUI hub.
 ---
 
 By default, AskUI Desktop runs inference through the **AskUI hub**, billed to
 your workspace, nothing to configure. **Bring your own model (BYOM)** points the
 agent at a model you control instead: on your **AskUI AirGap** Hosting, or through
-the **AskUI ModelBridge** — your model from Azure AI Foundry, Vertex AI or any
-compatible API. Pick where the model runs, connect to it, then name the model.
+the **AskUI ModelBridge** — your model from Anthropic, OpenAI, Azure AI Foundry,
+Vertex AI or any compatible API. Pick where the model runs, connect to it, then name the model.
 
 <Callout title="Note">
 BYOM changes only **where inference runs**, the agent, prompts, tools, and run
@@ -40,8 +40,11 @@ The form looks the same everywhere. First pick where the model runs:
 - **AskUI AirGap**: a model on your AskUI AirGap Hosting, inside your own
   network.
 - **AskUI ModelBridge**: your own model from a cloud account or any compatible
-  API. Its providers (Azure AI Foundry, Vertex AI, Other; AWS Bedrock coming
-  soon) show in a second row, **Model Provider**, once you pick it.
+  API. Its providers show in a second row, **Model Provider**, once you pick it:
+  **Anthropic**, **OpenAI**, **AWS Bedrock** (Coming soon), **Azure AI Foundry**,
+  **Vertex AI** and **Other**. On every ModelBridge provider the **API key** and
+  the **Model** are required, and the **Base URL** wherever the provider has one.
+  The form fills in nothing for you.
 
 What your mode cannot use is shown as **Not available**, with the reason:
 
@@ -129,30 +132,35 @@ and Gemini with its publisher, `google/gemini-2.5-flash`.
   </Tab>
   <Tab value="Other">
 
-Any **Anthropic‑ or OpenAI‑compatible API**: Anthropic or OpenAI directly,
-[OpenRouter](https://openrouter.ai), or your own gateway.
+Any **Anthropic‑ or OpenAI‑compatible API** at its base URL:
+[OpenRouter](https://openrouter.ai), or your own gateway. For Anthropic's or
+OpenAI's own API, use the **Anthropic** or **OpenAI** provider instead.
 
 | Field | Required | Notes |
 | --- | --- | --- |
-| **Base URL** | Required, except for Anthropic | Leave **blank** with a Claude model for Anthropic's own API. An OpenAI-compatible URL ends in `/v1`, e.g. `https://openrouter.ai/api/v1`. |
-| **API key** | Required for the Anthropic API | Generate an Anthropic key in the [Anthropic console](https://console.anthropic.com/settings/keys). Optional for an OpenAI-compatible server that doesn't require one. |
+| **Base URL** | Required | Also for a Claude model. An Anthropic-compatible gateway takes its base URL. An OpenAI-compatible URL ends in `/v1`, e.g. `https://openrouter.ai/api/v1`. |
+| **API key** | Required | The key of your gateway or provider, also for an OpenAI-compatible server. |
 
-**Authentication** has a second mode for a gateway fronted by
-**Microsoft Entra ID**: e.g. an internal LLM gateway of your company.
-Choose **Microsoft Entra (OAuth2 client credentials)** instead of
-**API key (or none)** and fill in the app registration:
-
-- **Tenant ID**: GUID or domain, e.g. `contoso.onmicrosoft.com` *(required)*
-- **Client ID**: the application (client) id of your app registration *(required)*
-- **Scope**: the resource scope, usually ending in `/.default`, e.g.
-  `api://<app-id>/.default` *(required)*
-- **Client secret**: stored encrypted on this device, like an API key *(required)*
-
-Saving acquires a token to verify the app registration; during runs, tokens
-are minted and refreshed automatically.
+If a field is empty, **Save** shows **A base URL is required.** or **An API key
+is required.**
 
   </Tab>
 </Tabs>
+
+### Anthropic and OpenAI
+
+The **Anthropic** and **OpenAI** providers use the vendor's own API. They have
+no base URL field and no protocol to change.
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| **API key** | Required | An Anthropic key from the [Anthropic console](https://console.anthropic.com/settings/keys), or an OpenAI key from the [OpenAI platform](https://platform.openai.com/api-keys). |
+| **Model** | Required | A Claude model id on Anthropic, e.g. `claude-sonnet-5-5`. A model id from OpenAI's [model list](https://platform.openai.com/docs/models) on OpenAI, e.g. `gpt-6.1-terra`. |
+
+If you saved Anthropic's own API on **Other** with a blank base URL before, that
+setup now opens on the **Anthropic** provider and keeps working unchanged. An
+OpenAI-compatible setup on **Other** saved without a key keeps running. The form
+asks for a key the next time you save it.
 
 **AWS Bedrock** shows as **Coming soon**: it authenticates differently (SigV4)
 and is not wired up yet. Until then, put a gateway in front that re-exposes it
@@ -162,7 +170,7 @@ Anthropic- or OpenAI-compatibly and use **Other**, or
 ## Name the model
 
 Enter the provider's **Model** id, e.g. `claude-sonnet-5-5` or
-`Qwen/Qwen3-VL-235B-A22B-Instruct`. It is required.
+`Qwen/Qwen4-35B-A3B`. It is required.
 
 The **protocol** is picked for you, and the form shows which one and why:
 
@@ -175,7 +183,9 @@ The **protocol** is picked for you, and the form shows which one and why:
   called: one ending in `/anthropic` is the Anthropic API, anything else
   OpenAI-compatible,
 - on **Vertex AI** a Claude model uses Vertex's Anthropic API and every other
-  model (Gemini) its OpenAI-compatible endpoint; there is nothing to change.
+  model (Gemini) its OpenAI-compatible endpoint; there is nothing to change,
+- on **Anthropic** and **OpenAI** the protocol is the provider's own API; there
+  is nothing to change either.
 
 If the form can't tell, e.g. a Claude model behind a gateway whose URL doesn't
 end in `/v1`, select **Change** under the model and pick the protocol yourself.
@@ -212,15 +222,15 @@ sections to keep them. They apply to every AskUI Inference model.
   model with vision works; ids come from Anthropic's
   [model list](https://docs.anthropic.com/en/docs/about-claude/models/overview).
   Newer Claude generations also use adaptive thinking automatically.
-- **GPT-5.4 models**: supported through the OpenAI-compatible protocol:
-  `gpt-5.4`, `gpt-5.4-mini` and `gpt-5.4-nano`, from OpenAI directly or via
-  OpenRouter. They see screenshots and call tools, so they drive a UI,
+- **GPT-6 models**: supported through the OpenAI-compatible protocol:
+  `gpt-6.2-sol`, `gpt-6.1-terra` and `gpt-6-luna`, on the **OpenAI** provider or
+  via OpenRouter on **Other**. They see screenshots and call tools, so they drive a UI,
   they're just not the path AskUI tests against.
 - **Gemini vision models**: `gemini-2.5-pro`, `gemini-3-pro-preview` and
   the Flash variants work the same way: on the **Vertex AI** tab
   (`google/gemini-2.5-flash`), or through any gateway that exposes them
   OpenAI-compatibly (OpenRouter, or your own proxy).
-- **Self-hosted VLMs**: a screen-capable model such as `Qwen/Qwen3-VL-…` on
+- **Self-hosted VLMs**: a screen-capable model such as `Qwen/Qwen4-35B-A3B` on
   AskUI AirGap Hosting, which keeps screenshots inside your own network.
 - **What won't work**: text-only models, and models without tool/function
   calling. Every action the agent takes is a tool call on a screenshot;
