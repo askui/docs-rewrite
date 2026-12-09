@@ -366,9 +366,10 @@ choose in kebab case, such as `azure-prod`.
 
 **`globalModel.provider`**, **`globalModel.modelId`** (`user`, `project`): the
 model every other model takes what it does not set from. Unset, it is AskUI
-Inference with `claude-sonnet-5-5`. On AskUI Inference the model ids are
-`claude-sonnet-5-5`, `claude-opus-5-5`, `claude-haiku-5-5` and
-`gemini-3.8-flash`. An empty model id takes the provider's default model.
+Inference with `claude-haiku-5-5`. On AskUI Inference the model ids are
+`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`,
+`gemini-3.8-flash`, `gemini-4-hydrogen`, `gemini-4-neon` and
+`gemini-4-carbon`. An empty model id takes the provider's default model.
 
 **`runs.model.provider`**, **`runs.model.modelId`** (`user`, `project`): the
 model the test runs use. Empty takes the global model's.
