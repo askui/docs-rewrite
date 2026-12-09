@@ -81,12 +81,12 @@ makes each step unambiguous.
 
 </div>
 
-**Small targets: use the Screen zoom tool**: enable it in the
-[Tool Store](/docs/extending/tools#screen-zoom) first, then say so in the
+**Small targets: use the Computer zoom tool**: enable it in the
+[Tool Store](/docs/extending/tools#computer-zoom) first, then say so in the
 step, with a verification after the click:
 
 ```md
-4. Use the zoom tool to click the "Accept AGB" checkbox.
+4. Use `computer_zoom` to click the "Accept AGB" checkbox.
 5. Check afterwards that the checkbox is checked.
 ```
 
@@ -291,8 +291,8 @@ first, then name it in the step
   SQL or an API call is faster and more reliable than clicking the same
   forms before every test.
 - **See what the screen hides**: the
-  [zoom tool](/docs/extending/tools#screen-zoom) for small targets, the QR
-  scanner for encoded content, a remote file for the application's log.
+  [Computer zoom](/docs/extending/tools#computer-zoom) tool for small targets,
+  [QR scan](/docs/extending/tools#qr-scan) for encoded content, a remote file for the application's log.
 - **Recover from infrastructure**: a
   [rule](/docs/writing-tests/setup-teardown-rules#rules) plus a tool
   ("if the scanner stops responding, run the `restart_scanner` tool and

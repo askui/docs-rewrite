@@ -98,14 +98,14 @@ The same cycle as the app records it,
     </div>
     <div className="flex flex-col gap-1 px-4 py-2.5 sm:flex-row sm:items-baseline sm:gap-4">
       <span className="w-20 shrink-0 text-[11px] uppercase tracking-wider text-fd-muted-foreground">Decide</span>
-      <span>The order was created in the UI. The step asks me to confirm it in the backend, so I will use the HTTP client.</span>
+      <span>The order was created in the UI. The step asks me to confirm it in the backend, so I will use the HTTP request tool.</span>
     </div>
     <div className="flex flex-col gap-1 px-4 py-2.5 sm:flex-row sm:gap-4">
       <span className="w-20 shrink-0 pt-0.5 text-[11px] uppercase tracking-wider text-fd-muted-foreground">Act</span>
       <span>
         <span className="inline-flex flex-wrap items-center gap-1.5 rounded-full border bg-fd-card py-0.5 pl-1 pr-2.5">
           <span className="flex size-[18px] items-center justify-center rounded-full bg-fd-muted text-fd-muted-foreground"><Lucide name="globe" size={11} /></span>
-          <span className="text-xs font-medium">HTTP client</span>
+          <span className="text-xs font-medium">HTTP request</span>
           <code className="rounded bg-fd-muted px-1 text-[11px]">GET</code>
           <span className="font-mono text-xs text-fd-muted-foreground">api.example.com/orders/4711</span>
           <span className="font-mono text-xs text-emerald-600">→ 200 OK</span>
@@ -124,7 +124,7 @@ The stage labels on the left are this page's four stages; the app itself
 shows the narration, the screenshots inline, and the tool-call chips with
 their results (plus tokens and latency per step). The cycle is the same whether
 the agent acts on the screen or calls a
-[tool](/docs/extending/tools) like the HTTP client. Only the "act" differs.
+[tool](/docs/extending/tools) like HTTP request. Only the "act" differs.
 Every element of the log: [Runs](/docs/results#conversation-log).
 
 ## Why not a script?
@@ -158,7 +158,7 @@ they are the pieces a run is assembled from:
   can possibly do. We ship most of them: the device tools (screenshot,
   click, type) come with the device kind, and the
   [Tool Store](/docs/extending/tools) adds ready-made ones like SQL, HTTP or
-  screen zoom. You extend from there where your product needs it, your own
+  computer zoom. You extend from there where your product needs it, your own
   C# [custom tools](/docs/extending/custom-tools), or existing
   [MCP servers](/docs/extending/mcp), and you decide which of them a
   project actually gets.

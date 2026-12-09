@@ -39,6 +39,31 @@ every case in its folder, even after failures.
 2. Clear any temporary files created during testing.
 ```
 
+## Written like a test
+
+A setup and a teardown take the form of a [test case](/docs/writing-tests#anatomy--formats),
+and the agent reads them the same way:
+
+- **Steps**: under `## Setup Steps` or `## Teardown Steps`, as the starters
+  write them. `## Steps` works too.
+- **Preconditions and Postconditions**: optional. Add them when the setup
+  needs a start state or a clear end state, for example "The start screen is
+  visible".
+- **Expect lines, comments and switched-off steps**: work as in a test
+  ([Step constructs](/docs/writing-tests/step-constructs#expectations)).
+
+```md title="setup.md"
+## Setup Steps
+
+1. Open the application under test.
+   - Expect: The login screen is visible.
+2. Log in using the `login_to_ui` procedure with the QA username and password secrets.
+// 3. Reset the demo data. Switched off until QA-512 is fixed.
+
+## Postconditions
+- The start screen is visible and the QA user is signed in.
+```
+
 ## How a setup or teardown ends
 
 A setup and a teardown record a result at the end, like a test does. The
