@@ -11,12 +11,13 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
 
 1. **A genuinely live run.** This is the one exception to the "never start
    runs" rule — start exactly this demo run and let it finish:
-   1. Open the **Devices** page. If the **Pixel 9** profile is not connected,
-      click **Start** and wait until it shows Ready (a cold boot can take
-      several minutes — the card shows the phases). While its button reads
-      **Checking…**, wait for it. If it reads **Set up**, click it, install
-      what the dialog lists (Android platform-tools, then the Android SDK),
-      close the dialog, then click **Start**.
+   1. Open the **Devices** page. If the **Pixel 9** device is not connected,
+      click **Start** in its row and wait until its status reads **connected**
+      (a cold boot can take several minutes — the row shows the phases). While
+      its button reads **Checking…**, wait for it. If it reads **Set up**, click
+      it: the device's setup opens as a page. Install what it lists (Android
+      platform-tools, then the Android SDK), click **Close**, then click
+      **Start**.
       Caution: Use the **Pixel 9 (for Mac)** profile if you are operating a Mac!
    2. Open the **Tests** page and select `enable_airplane_mode_android.md`. Run it
       on the **Pixel 9** device (Run-on picker or right-click → Run on).
@@ -35,42 +36,51 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
       If no single frame can show both, capture the frame containing the image
       plus the nearest tool calls rather than a log of plain text.
 
-2. Open the **Dashboard** page. Wait until its cards/counters have loaded, then
-   call `save_screenshot[desktop-dashboard]`.
+2. Open the **Dashboard** page. Wait until its tiles (Latest run, Test suite,
+   Pass rate over time, Recent runs) have loaded, then call
+   `save_screenshot[desktop-dashboard]`.
 
-3. Open the **Devices** page (Device Center). Wait until the device list is
-   shown, then call `save_screenshot[desktop-devices]`.
+3. Open the **Devices** page. Wait until the device list is shown (one row per
+   device, each with its status and a **Connect** or **Start** button with a ▾
+   beside it), then call `save_screenshot[desktop-devices]`.
 
-4. Still on the Devices page, click **Add device**. When the dialog with the
-   device-kind cards is shown, call `save_screenshot[desktop-add-profile]`.
+4. Still on the Devices page, click **Add device**. The device editor opens as a
+   page (beside the device list on a wide window). When it shows **What should
+   the agent control?** with the device kinds, call
+   `save_screenshot[desktop-add-profile]`.
 
-   For steps 5–8: the **Name** field keeps whatever was typed before, so after
-   switching kind it still shows the previous kind's name — a Multi-computer
-   screenshot labelled "An Android Device" teaches the reader the wrong thing.
-   Before each of those captures, clear the Name field and type the name given
-   for that kind, and check every other visible field belongs to the kind on
-   screen (no leftover host, port, or image from the previous one).
+   For steps 5–8: pick a kind by clicking its row. The editor then has tabs
+   (**General**, **Connection**, **Provisioning**, **Agent prompt**,
+   **Timeouts**); **Device type** at the editor's bottom goes back to the kinds.
+   The **Name** field on the **General** tab keeps whatever was typed before, so
+   after switching kind it still shows the previous kind's name — a screenshot
+   of one kind labelled with another kind's name teaches the reader the wrong
+   thing. Before each of those captures, open **General**, clear the Name field
+   and type the name given for that kind, then open the tab named in the step
+   and check every visible field belongs to the kind on screen.
 
-5. In the same dialog, select the **Remote computer** kind so its fields (Host,
-   Port, Display) are shown. Set **Name** to `Build Server`, then call
+5. Pick **Another computer**. Set **Name** to `Build Server`, then open the
+   **Connection** tab so its fields (Host, Port, Display) are shown, and call
    `save_screenshot[desktop-profile-remote-computer]`.
 
-6. Select the **Web browser** kind (Browser, Start URL, Headless fields). Set
-   **Name** to `Chrome Browser`, then call
+6. Click **Device type**, pick **A web browser**. Set **Name** to
+   `Chrome Browser`, then open the **Connection** tab (Browser, Start URL,
+   Headless, Save downloads with the run) and call
    `save_screenshot[desktop-profile-web-browser]`.
 
-7. Select the **An Android emulator** kind (Device type, System image, Lifecycle),
-   wait until its dropdowns have loaded. Set **Name** to `Pixel 9`, then call
+7. Click **Device type**, pick **An Android emulator**. Set **Name** to
+   `Pixel 9`, then open the **Provisioning** tab (Device type, System image,
+   Lifecycle), wait until its dropdowns have loaded, and call
    `save_screenshot[desktop-profile-android-emulator]`.
 
-8. Select the **Multi computer** kind (rows of Name/Host/Port/Display/Prompt).
-   Set the profile **Name** to `Build Farm`, and give the per-computer rows names
-   that read as machines (e.g. `builder-01`, `builder-02`) — not a phone or
-   browser name. Fill the first row's **Prompt** with a short machine note (e.g.
-   `Windows 11; the build runs here.`) so the per-row field is visible in the
-   shot. Then call `save_screenshot[desktop-profile-multi-computer]`.
+8. Click **Device type**, expand **Advanced setups** if needed, and pick
+   **Multiple devices**. Set **Name** to `Build Farm`, then open the
+   **Connection** tab. If it lists devices that can join, add two computers
+   (not a phone or browser) so the group shows them in order. Then call
+   `save_screenshot[desktop-profile-multi-computer]`.
 
-9. Close the dialog with **Cancel** — do NOT save any profile.
+9. Close the editor with **Cancel** — do NOT save any device. If it asks
+   **Discard the new device?**, click **Discard**.
 
 10. Open the **Tests** page and select an existing test file so its editor and
     the Run controls (Run button, Run-on picker) are visible. Call
@@ -80,7 +90,7 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
     (the file the Tests page marks **Context only**). Below its editor a bar
     reads "Rather not write it by hand? PromptForge drafts your UI prompt from
     screenshots." — click its **Forge from screenshots** button. Wait until the
-    PromptForge page is shown (the "Add screenshots" drop zone, the
+    PromptForge page is shown (the "Screenshots (optional)" drop zone, the
     "Description (bullet points)" field and the disabled **Verify** button),
     then call `save_screenshot[desktop-tests-forge-ui]`. Return to the Tests
     page afterwards — do NOT upload a screenshot, type a description, or click
@@ -89,9 +99,9 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
 
 10c. Still on the **Tests** page, close every open editor tab so the editor shows
     "No test open". Click its **Forge a test** button. Wait until the TestForge
-    page is shown (the "Experimental" badge, the "Sources" section with
-    "Choose files or a .zip" and "pick a folder", the optional "Description"
-    field and the disabled **Start forging** button), then call
+    page is shown (the "Sources" section with its drop zone and the
+    **Pick a folder** button, the "Description" field and the disabled
+    **Start forging** button), then call
     `save_screenshot[desktop-tests-forge-test]`. Return to the Tests page
     afterwards — do NOT add a source, pick a folder, type a description, or
     click Start forging. If the page shows "TestForge needs an AskUI account"
@@ -103,72 +113,72 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
     menu open, call `save_screenshot[desktop-tests-context-menu]`, then press
     Escape to close it — do NOT click any menu entry.
 
-12. Click the alarm-clock button next to the Run controls to open the
-    **Scheduled runs** dialog. When it is shown, call
-    `save_screenshot[desktop-schedule-dialog]`, then close it — do NOT add a
-    schedule.
+12. Click **Configure triggers** (the lightning button next to the Run
+    controls). **Triggers for** the open test opens as a page. Click
+    **Add trigger** so the **New trigger** editor shows **Trigger type**,
+    **Device profile** and **Cadence**. Call
+    `save_screenshot[desktop-schedule-dialog]`, then click **Cancel** and
+    **Close** — do NOT add a trigger.
 
 12b. Open the **Test Plans** page. Wait until the plans list is shown (each row
-    is a `plans/<name>.yaml` plan with its test count, device and Run button) —
+    is a plan with its test count, device and a **Run** button with a ▾ beside it) —
     or, if the project has no plans yet, its empty state. Then call
     `save_screenshot[desktop-plans]`. Do NOT create, edit, run, or delete a
     plan.
 
-13. Open the **Extending** page, **Tool Store** tab. Wait for the tool list, then call
-    `save_screenshot[desktop-utils-tools]`.
+13. Open **Extending** and pick **Tool Store** in its section list (the side
+    pane; on a narrow window the section select above the page title). Wait for
+    the tool list, then call `save_screenshot[desktop-utils-tools]`. Do NOT
+    click a tool's row.
 
-14. Switch to the **Secrets** tab, then call
+14. Switch to the **Secrets** section. Keep its **Secrets** tab open, then call
     `save_screenshot[desktop-utils-secrets]`. Do NOT add, edit, or reveal any
-    secret.
+    secret, and do NOT click a secret's row.
 
-15. Switch to the **MCP Servers** tab, then call `save_screenshot[desktop-utils-mcp]`.
+15. Switch to the **MCP Servers** section, then call
+    `save_screenshot[desktop-utils-mcp]`. Do NOT click a server's row.
 
-15b. Switch to the **Custom Tools** tab. Wait until the file list (or the
+15b. Switch to the **Custom Tools** section. Wait until the file list (or the
     empty drop zone) is shown, then call `save_screenshot[desktop-utils-custom]`.
     Do NOT add or remove any file.
 
-15b2. Still on the **Custom Tools** tab, click **Forge a tool**. Wait until the
+15b2. Still on the **Custom Tools** section, click **Forge a tool**. Wait until the
     ToolForge page is shown (the "Structured description" field, the "Example
     source" folder field and the disabled **Verify** button), then call
     `save_screenshot[desktop-utils-forge-tool]`. Return to **Extending → Custom
     Tools** afterwards — do NOT type a description, pick a folder, or click
     Verify.
 
-15c. Switch to the **Reporting** tab. Wait until the "Create report" and
-    "Reporting model" cards and the collapsed **Report format** row are shown.
-    Click the collapsed **Report format** row at the bottom so the `utils/format.md` editor (or, if the project has no
-    format file yet, its "Create utils/format.md" call-to-action) opens, then
+15c. Switch to the **Reporting** section and open its **Format** tab. Click the
+    collapsed **Report format** row so the `utils/format.md` editor (or, if the
+    project has no format file yet, its call-to-action to create it) opens, then
     call `save_screenshot[desktop-utils-format]`. Do NOT change any setting,
-    edit a file, or click Create.
+    edit a file, or create one.
 
-15d. Switch to the **In-Flight Guidance** tab. Wait until the "In-Flight
-    Guidance" card is shown (the "Enable In-Flight Guidance for this project"
-    switch with its description), then call
+15d. Switch to the **In-Flight Guidance** section, **Setup** tab. Wait until
+    the "In-Flight Guidance for this project" section with its switch is shown,
+    then call
     `save_screenshot[desktop-utils-inflight]`. Do NOT toggle it on or change any
     field.
 
-15e. Switch to the **Dreaming** tab. Wait until the "Dreaming" card (with its
-    "Experimental" badge and the "Enable Dreaming for this project" toggle) is
-    shown, then call `save_screenshot[desktop-utils-dreaming]`. Do NOT turn
+15e. Switch to the **Dreaming** section, **Setup** tab. Wait until the
+    "Dreaming for this project" section with its switch is shown, then call `save_screenshot[desktop-utils-dreaming]`. Do NOT turn
     Dreaming on, click "Analyze now", or change any field.
 
-15e2. Switch to the **Usage limit** tab. Wait until the "Monthly limit for
+15e2. Switch to the **Usage limit** section. Wait until the "Monthly limit for
     this project" section (the checkbox "Enforce a monthly usage limit for
     this project" with the amount field below it, and the line "This month on
     this computer: …") is shown, then call
     `save_screenshot[desktop-utils-usage]`. Do NOT tick the checkbox or enter
     an amount: each change is saved at once.
 
-15f. Open the **Runs** page with no test selected. In the report pane on the
-    right, under "No test selected", click **Generate Management Report** so
-    the Management report dialog opens. Click
-    the **90 days** preset so the range includes the demo run from step 1.
-    Wait until the list of runs (each with a ticked checkbox) and the
-    "Additional information" section are shown — or, if there are no runs in
-    the range, the "No runs in this range." message. Then call
-    `save_screenshot[desktop-management-report]`. Do NOT untick a run, type a
-    software version, tick **Bundle the execution reports**, or click **Generate**. Close the
-    dialog with **Cancel** afterwards.
+15f. Open the **Runs** page. In the page header, click **Generate Management
+    Report**. The **Management report** editor opens as a page at "Step 1 of 2".
+    Click the **90 days** preset so the range includes the demo run from step 1.
+    Wait until the list of runs (each with a ticked checkbox) is shown — or, if
+    there are no runs in the range, the "No runs in this range." message. Then
+    call `save_screenshot[desktop-management-report]`. Do NOT untick a run or
+    click **Next**. Close the editor with **Cancel** afterwards.
 
 16. With the demo project open, click the git branch chip in the top bar so
     the source-control flyout opens (changes list, commit field, sync row).

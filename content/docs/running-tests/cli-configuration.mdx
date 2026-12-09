@@ -47,7 +47,7 @@ An API key or a password is never stored in a Project. Signing in stays
 The first start of AskUI Desktop or the CLI after the update carries the
 settings of the earlier version over, once. A value that cannot be carried
 over starts at its default. The CLI prints a warning once, and AskUI Desktop
-shows a card under **Settings → This machine** until you dismiss it. Set those
+shows a card under **Settings → AgentOS** until you dismiss it. Set those
 values again. An older AskUI version does not find the settings again after
 the update.
 
@@ -424,6 +424,10 @@ context window, from 0 to 1, at which the conversation is summarized.
 
 The tuning belongs to the provider, so every model on it is fed the same way.
 
+`providers.askui` is AskUI Inference. It holds only its tuning:
+`tuning.image.maxEdge`, `tuning.image.nativeScreenshot` and the two
+`tuning.context` values. The coordinate system does not apply to it.
+
 When you set up a model other than the global one in AskUI Desktop, the app
 saves its provider under that model's name and the kind, such as `runs-azure`
 or `forge-azure`. Changing it never touches the global model's provider or its
@@ -433,7 +437,7 @@ key.
 
 **`reporting.createReport`** (`project`, `user`, `project-local`): when a test
 gets an [Execution Report](/docs/extending/reporting): `always` (default),
-`failures` (failed or broken tests), `never`.
+`failures` (tests that ended `FAILED`, `UNCLEAR`, or `BROKEN`), `never`.
 
 **`reporting.model.provider`**, **`reporting.model.modelId`** (`project`,
 `user`, `project-local`): the report writer's model. Empty takes the global
