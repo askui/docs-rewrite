@@ -4,7 +4,7 @@ description: Download and install the AskUI Desktop app on Windows or macOS.
 ---
 
 The entry point for authoring and running AI-driven UI tests. Runs on Windows
-and macOS.
+and macOS, on Macs with Apple Silicon and on Intel Macs.
 
 <Steps>
 
@@ -12,21 +12,37 @@ and macOS.
 **Download the installer** for your platform:
 
 <Cards>
-  <Card
+  <DownloadLink
     title="Windows (x64)"
     href="https://files.askui.com/releases/AskUIDesktop/latest/AskUI-Desktop-latest-Installer-Win-AMD64.exe"
     description="Signed, self-contained."
+    source="docs_desktop_download"
+    label="windows-amd64"
+    os="Windows"
   />
-  <Card
+  <DownloadLink
     title="macOS (Apple Silicon)"
     href="https://files.askui.com/releases/AskUIDesktop/latest/AskUI-Desktop-latest-Installer-Mac-ARM64.dmg"
-    description="Notarized."
+    description="Notarized. For Macs with an M chip."
+    source="docs_desktop_download"
+    label="mac-arm64"
+    os="macOS"
+  />
+  <DownloadLink
+    title="macOS (Intel)"
+    href="https://files.askui.com/releases/AskUIDesktop/latest/AskUI-Desktop-latest-Installer-Mac-X64.dmg"
+    description="Notarized. For Macs with an Intel processor."
+    source="docs_desktop_download"
+    label="mac-x64"
+    os="macOS"
   />
 </Cards>
 
-Also on your [AskUI Hub](https://hub.askui.com) account and the
-[Releases page](https://github.com/askui/integrated-task-platform/releases/latest)
-(always newest).
+Not sure which Mac you have? Open the Apple menu → **About This Mac**. It
+names the chip (Apple M…) or the processor (Intel).
+
+Also on the [AskUI download page](https://www.askui.com/start) (always
+newest) and your [AskUI Hub](https://hub.askui.com) account.
 </Step>
 
 <Step>
@@ -39,8 +55,9 @@ Also on your [AskUI Hub](https://hub.askui.com) account and the
 </Step>
 
 <Step>
-**Launch and sign in** with your AskUI account. On first launch the onboarding
-wizard sets up permissions and your first project.
+**Launch and sign in** with your AskUI account. No account yet? Choose **Create
+account**: it opens AskUI's sign-up page in your browser. On first launch the
+onboarding wizard sets up permissions and your first project.
 </Step>
 
 <Step>
@@ -48,3 +65,45 @@ wizard sets up permissions and your first project.
 </Step>
 
 </Steps>
+
+## Supported Systems
+
+| Mac | macOS versions | Installer |
+| --- | --- | --- |
+| Apple Silicon | macOS 15, 26 and 27 | `…-Installer-Mac-ARM64.dmg` |
+| Intel | macOS 15 and 26 | `…-Installer-Mac-X64.dmg` |
+
+AskUI Desktop does not install on macOS 14 or older. macOS 26 is Apple's last
+release for Intel Macs.
+
+Each Mac updates itself to the build for its own processor. You never have to
+pick the right update.
+
+### What Works on an Intel Mac
+
+Everything works as on a Mac with Apple Silicon, except desktop tests on this
+Mac:
+
+| Test on | Intel Mac |
+| --- | --- |
+| [Web browser](/docs/devices/web-browser) | Yes |
+| [Android emulator](/docs/devices/android-emulator) | Yes, with system images up to Android API 35. Images from API 36 on need a newer graphics stack than an Intel Mac has, so they are not offered |
+| [Android phone](/docs/devices/android-phone) | Yes |
+| [iOS simulator](/docs/devices/ios-simulator) | Yes, with Xcode |
+| [Remote computer](/docs/devices/remote-computer), the desktop of another computer | Yes, through that computer's [AgentOS](/docs/agentos) |
+| This Mac's desktop | Not yet |
+| The `askui` [command line](/docs/running-tests/cli) | Yes |
+
+<Callout title="AgentOS is not yet available for Intel Macs">
+Desktop tests on this Mac need [AgentOS](/docs/agentos). AgentOS for Intel
+Macs is coming soon. Until then, the app says "AgentOS is not yet available
+for Intel Macs." and keeps its AgentOS buttons disabled: **Set up** under
+**Settings → AgentOS**, **Get AgentOS** on the **Devices** page, **This
+computer** when you add a device, and **Desktop** in the onboarding.
+
+To test a desktop app now, run it on a Mac with Apple Silicon, on Windows or
+on Linux, and add that computer as a
+[Remote computer](/docs/devices/remote-computer). Got an AgentOS build for
+your Intel Mac from AskUI? Enter its path under **Settings → AgentOS →
+Controller path**.
+</Callout>

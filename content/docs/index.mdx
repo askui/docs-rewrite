@@ -1,8 +1,11 @@
 ---
 icon: House
 title: Overview
+metaTitle: Documentation overview
 description: Agentic UI test automation based on Computer Use Agents, author tests in plain language and run them on Desktop, Mobile & Web, from your local machine to CI and multi-device fleets.
 ---
+
+import { Lucide } from '@/components/lucide';
 
 **AskUI** is agentic UI test automation based on **Computer Use Agents (CUA)**. It lets non-technical people automate **Desktop, Mobile & Web** applications without writing code, there is no selector to write and no recording to maintain. You describe a step in plain language ("click the login button", "fill in the email field with the QA credentials"), a CUA agent carries it out on the real screen, and a report shows you exactly what happened and why.
 
@@ -30,6 +33,10 @@ You author and run tests in the **Desktop App**, integrate everything into your 
   <Card title="AgentOS" href="/docs/agentos">
     The runtime layer that makes any OS available to the CUA agent.
     Installation, deployment modes, and enterprise configuration.
+  </Card>
+  <Card icon={<Lucide name="CirclePlay" size={18} />} title="Video tutorials" href="/docs/get-started/video-tutorials">
+    Short step-by-step videos for AskUI Desktop, from installation to custom
+    tools and MCP servers.
   </Card>
   <Card title="Account & Billing" href="/docs/account-billing/workspaces">
     Workspaces, access tokens, and plans in the AskUI Hub.

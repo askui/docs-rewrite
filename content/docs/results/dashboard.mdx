@@ -4,30 +4,51 @@ title: Dashboard
 description: Every run of the project rolled into one view, counters, pass-rate trend, and status over time.
 ---
 
-Where a [run report](/docs/results/run-report) covers a single execution,
+Where a [summary report](/docs/results/run-report#summary-report) covers a single execution,
 the **Dashboard** rolls every run in the project into one view, the closest
 thing to a test execution status report across your whole suite. Open the
 **Dashboard** page when you want the trend rather than one result.
 
 <img
   src="/docs-rewrite/screenshots/desktop-dashboard.png"
-  alt="The Dashboard in AskUI Desktop showing total runs, average pass rate, per-status counters, and a test-status-over-time chart"
+  alt="The Dashboard in AskUI Desktop with the latest run, the test suite, the pass rate over time and the recent runs"
   className="mt-4 max-w-full rounded-md border border-fd-border shadow-sm"
 />
 
-Section by section:
+Tile by tile:
 
-- **In flight**: what is running or queued right now — green dot running,
-  amber dot queued with the reason it waits. Links to the
-  [Runs page](/docs/running-tests#watch-it-live). Shown only while
-  something is active.
-- **Upcoming schedules**: the next few [schedules](/docs/running-tests/scheduling)
-  by their due time. Shown only when schedules exist.
-- **The verdict**: one sentence on the latest run — did it pass, and when.
-- **Needs attention**: the failing or broken tests of the latest run, each
-  a link into its report.
-- **Trend**: pass-rate over the recent runs, once there are at least two.
-- **Recent runs**: the run history, newest first.
+- **Test plans** and **Devices**: up to three of each. **Manage →** opens their
+  page.
+- **Tests successfully completed · last 7 days**: the tests that ran and did
+  not break (passed, warned or failed) this week, against the week before.
+- **Latest run**: the latest run's pass rate as a ring, its result in one
+  sentence, its conclusive share, for example **Conclusive 28/30 (93 %)**,
+  and **Open run →**. The sentence names every failed or not conclusive
+  status, for example "1 failed, 1 unclear of 30 tests". When nothing needs
+  a look, it reads "All 12 tests passed", or "6 passed, 21 skipped of 27
+  tests" when tests were skipped.
+- **Test suite**: how many tests the project has, and a bar with the outcomes
+  of the latest run, a segment per status. Tests that run did not cover stay
+  grey.
+- **Pass rate over time**: the average pass rate and a line over the recent
+  runs, once at least two runs have a pass rate. A run where no test passed
+  or failed has none and is left out.
+- **Running now**, **Next scheduled** or **Activity**: what is running or
+  queued right now against the parallel limit, otherwise the next
+  [scheduled](/docs/running-tests/scheduling) run, otherwise the number of runs.
+  **Open Runs →** links to the [Runs page](/docs/running-tests#watch-it-live).
+- **Cost per test**: the average cost per test over 30 days, and the latest
+  run's. Shown only once a run has a known cost.
+- **Needs attention**: the tests that did not pass in the latest run, for
+  example `FAILED`, `UNCLEAR`, `BROKEN`, or `BLOCKED`. Click a row to open
+  the run.
+- **Tests by folder**: a bar of outcomes per folder.
+- **Recent runs**: the run history, newest first. **All runs →** opens the
+  Runs page.
+
+The pass rate is passed ÷ (passed + failed); skipped and not conclusive
+tests are left out of it. What each status means and how the conclusive
+share is computed: [Test statuses](/docs/results/test-statuses).
 
 The numbers derive from each run's
 [summary report](/docs/results/run-report#summary-report), the counting

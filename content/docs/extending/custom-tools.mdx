@@ -17,19 +17,28 @@ or the AskUI Solution Engineering team, not edited ad hoc by test authors.
 
 <img
   src="/docs-rewrite/screenshots/desktop-utils-custom.png"
-  alt="The Custom Tools tab on the Extending page listing the project's .cs tool files with a drop zone"
+  alt="The Custom Tools section on the Extending page listing the project's .cs tool files with a drop zone"
   className="mt-4 max-w-full rounded-md border border-fd-border shadow-sm"
 />
 
-- **File list**: every `.cs` file in `utils/custom_tools/`. The trash icon
-  removes one: the file is deleted, the agent loses the tool on the next run.
+- **File list**: every `.cs` file in `utils/custom_tools/`. The pen icon opens
+  the tool in [ToolForge](/docs/extending/forge#edit-a-custom-tool) so you can
+  describe a change to it. The trash icon removes one: the file is deleted, the
+  agent loses the tool on the next run.
 - **Drop zone**: drop `.cs` files or click to choose. Copying files into
   the folder manually works too, the folder is watched.
 - **Open folder**: opens `utils/custom_tools/` in your file explorer.
 - **Warnings**: the same NuGet package requested at different versions
   across files is flagged; the higher version wins at run start.
 
-There is no in-app code editor, write tools in your own IDE.
+There is no in-app code editor: write tools in your own IDE, or describe a change
+to an existing tool with its pen icon.
+
+<Callout type="info" title="Or let the app draft it">
+You don't have to write the C# yourself: **Forge a tool** on **Extending → Custom Tools**
+drafts a tool from a plain-language description and writes it into
+`utils/custom_tools/` once you accept it. See [Forge](/docs/extending/forge).
+</Callout>
 
 ## Create a tool
 
@@ -95,10 +104,13 @@ What the example uses, and what else a tool file can do:
 - **Secrets**: implement `ISecretsConsumer` and the run hands the tool the
   project's [named secrets](/docs/extending/secrets); `ADMIN_API_KEY` above
   comes from Extending → Secrets, not from the file.
-- **Device access**: a constructor asking for `IAgentOs` (desktop),
-  `IWebAgentOs` (browser), `IAndroidAgentOs`, or `IIosAgentOs` gets the
-  run's device layer injected. Parameterless (like above) works on every
-  run; a tool whose device isn't part of the run is skipped with a warning.
+- **Device access**: a constructor asking for `ComputerTarget` (computer),
+  `WebTarget` (browser), `AndroidTarget`, or `IosTarget` gets the run's
+  device injected. A constructor asking for `ISurface` gets
+  every device of the run, whatever its kind. Parameterless (like above) works
+  on every run; a tool whose device isn't part of the run is skipped with a
+  warning. A tool written for an earlier version may need
+  [one change](#update-a-tool-from-an-earlier-version).
 - **The .NET standard library**: available without any package: ZIP
   archives (`System.IO.Compression`), cryptography, regular expressions,
   XML, sockets, starting processes. Namespaces beyond the injected common
@@ -110,28 +122,40 @@ What the example uses, and what else a tool file can do:
   ZipFile.ExtractToDirectory("export.zip", "export");
   ```
 
-- **NuGet packages**: for everything the standard library doesn't cover,
-  declared per file at the top, `#:package Npgsql@8.0.3`, resolved
-  through your normal `NuGet.config`, so enterprise feeds work unchanged.
+- **Libraries the app ships for tools**: also available without a package —
+  the AskUI SDK, **ZXing.Net** (QR and barcodes, namespace `ZXing`) and
+  **SixLabors.ImageSharp** (images). Don't declare them: a tool always runs on
+  the app's copy, whatever version a directive names.
+- **NuGet packages**: for everything else, declared per file at the top,
+  `#:package Npgsql@8.0.3`, one package per line with an exact version,
+  resolved through your normal `NuGet.config`, so enterprise feeds work
+  unchanged. Declare a library even if the app happens to contain it (for
+  example Newtonsoft.Json); while it does, the app's copy is used. Packages
+  with a platform-specific build or a native part, such as `System.IO.Ports`
+  for serial ports or `Microsoft.Data.Sqlite`, get the build for the machine
+  the run is on.
+- **Nothing else is injected.** A constructor takes nothing, `ISurface`, or
+  exactly one device; a constructor that asks for anything else (a logger, an
+  `HttpClient`, configuration) is never called. Create what you need inside the
+  tool.
 
 ## A tool using all of it
 
-A visual reference check, it pulls a screenshot through the run's device
-layer (`IAgentOs` in the constructor), compares pixels with a NuGet package
-(`#:package`), and returns an **image** the agent can look at, not just text:
+A visual reference check, it pulls a screenshot through the run's computer
+(`ComputerTarget` in the constructor), compares pixels with ImageSharp (shipped
+with the app, so no `#:package` line), and returns an **image** the agent can
+look at, not just text:
 
 ```csharp title="utils/custom_tools/compare_with_reference.cs"
-#:package SixLabors.ImageSharp@3.1.7
-
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
 
 public sealed class CompareWithReferenceTool : Tool
 {
-    private readonly IAgentOs _agentOs;
+    private readonly ComputerTarget _computer;
 
-    public CompareWithReferenceTool(IAgentOs agentOs)
+    public CompareWithReferenceTool(ComputerTarget computer)
         : base(
             name: "compare_with_reference",
             description: "Compares the current screen against a reference image. "
@@ -151,13 +175,13 @@ public sealed class CompareWithReferenceTool : Tool
                 ["required"] = new JsonArray("reference"),
             })
     {
-        _agentOs = agentOs;
+        _computer = computer;
     }
 
     public override async ValueTask<ToolResult> InvokeAsync(
         JsonObject input, CancellationToken cancellationToken = default)
     {
-        var screenshot = await _agentOs.ScreenshotAsync(cancellationToken);
+        var screenshot = await _computer.ScreenshotAsync(cancellationToken);
         using var actual = Image.Load<Rgba32>(screenshot.PngBytes);
         using var expected = Image.Load<Rgba32>(input["reference"]!.GetValue<string>());
         expected.Mutate(e => e.Resize(actual.Width, actual.Height));
@@ -187,8 +211,73 @@ public sealed class CompareWithReferenceTool : Tool
    at most 1% of the pixels may deviate.
 ```
 
-Because the constructor requires `IAgentOs`, this tool exists only on
-computer and web runs, on an Android run it is skipped with a warning.
+Because the constructor requires `ComputerTarget`, this tool exists only on
+computer runs, on a browser or an Android run it is skipped with a warning.
+
+## Update a tool from an earlier version
+
+A tool acts on a **target** now, the device as the agent sees it. A tool
+written for an earlier version stops the run before the first test, and the
+error names the type to take instead. Change the constructor parameter and
+the field. The device actions, such as clicks, typing, screenshots and file
+access, stay as they are. Connecting and disconnecting is the run's job now,
+so remove those calls:
+
+```csharp
+// before
+public MyTool(IAgentOs agentOs)        // or: MyTool(AgentOSDriver computer)
+
+// after
+public MyTool(ComputerTarget computer)
+```
+
+| The constructor takes | Error | Take instead |
+| --- | --- | --- |
+| `IAgentOs` or `AgentOSDriver` | `ASKUI001` / `ASKUI003` | `ComputerTarget` |
+| `IWebAgentOs` or `WebBrowserDriver` | `ASKUI001` / `ASKUI003` | `WebTarget` |
+| `IAndroidAgentOs` or `AndroidDeviceDriver` | `ASKUI001` / `ASKUI003` | `AndroidTarget` |
+| `IIosAgentOs` or `IosSimulatorDriver` | `ASKUI001` / `ASKUI003` | `IosTarget` |
+
+A tool that still names `AutomationException` fails with `ASKUI002`: the type
+is `AutomationError` now.
+
+A tool that took `IAgentOs` to run on browser runs too now takes
+`ISurface`, to act on whichever device the run has.
+
+## Check and fix your tools
+
+Check your tools before a run, for example after an upgrade:
+
+1. Open **Extending → Custom Tools**.
+2. Click **Check tools**.
+
+AskUI Desktop compiles every file as a run would, and runs none of them. Each
+row shows **Compiles**, or the errors with their line numbers.
+
+If a row shows an error from the table above, click **Fix**. AskUI Desktop
+replaces the old type names in the file and checks it again. The file as it was
+stays beside it as `<name>.cs.bak`, which a run does not load. Fix changes only
+type names, never a comment or a string.
+
+If a row shows any other error, click **Fix with ToolForge**.
+[ToolForge](/docs/extending/forge#edit-a-custom-tool) opens on that file with
+the errors as the request:
+
+1. Click **Verify**, and answer ToolForge's questions if it asks any.
+2. Click **Accept & Update Tool**.
+
+ToolForge replaces the file and keeps no `.bak`. It uses the model, so this
+costs tokens.
+
+A file can need both. Click **Fix** first: it renames the old types, and the row
+then shows only the errors that are left. Fix those with ToolForge.
+
+## How long a call may take
+
+A call that takes longer than 30 seconds is stopped. The agent gets an error
+that says so, and the run goes on. A tool that takes longer by design sets
+`CallTimeout` in its constructor, for example `CallTimeout = TimeSpan.FromMinutes(5);`.
+`Timeout.InfiniteTimeSpan` never stops it.
 
 ## Keep results small
 
@@ -205,5 +294,7 @@ Return what the agent needs to decide the step, not everything you have:
   agent must see.
 
 Files compile when a run starts (cached; unchanged files cost nothing). A
-file that doesn't compile **aborts the run**, with the error as the first
-entry in the conversation log, a broken tool is a broken test environment.
+file that doesn't compile **aborts the run**, and the error is the run's
+outcome: a broken tool is a broken test environment. A tool that is only
+skipped (its device isn't part of the run, its constructor failed) doesn't fail
+the run; a notice in the Developer Report (a `Warning:` line in the CLI) says why.

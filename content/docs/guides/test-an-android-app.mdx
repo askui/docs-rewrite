@@ -14,15 +14,15 @@ Emulator or real phone:
 - **Emulator**: [create an Android emulator profile](/docs/devices/android-emulator):
   device type, Android version, lifecycle. No phone needed; missing SDK
   tooling is a one-click **Set up**.
-- **Real phone**: enable USB debugging, plug it in, **Add as profile** from
-  the discovered list: [Android phone](/docs/devices/android-phone).
+- **Real phone**: enable USB debugging, plug it in, **Adopt** it under
+  **Discovered on this machine**: [Android phone](/docs/devices/android-phone).
 
 ## 2: Start it
 
-**Start** on the profile card. First emulator boot takes minutes, the
-[card walks through the states](/docs/devices/android-emulator#run-it)
-(Set up → Creating → Booting → Ready). Green dot = the device is an available
-test environment.
+**Start** on the profile's row. First emulator boot takes minutes, the
+[row walks through the states](/docs/devices/android-emulator#run-it)
+(Set up → Creating → Booting → Ready). Once its status reads **connected**, the
+device is an available test environment.
 
 ## 3: Write the test case
 
@@ -61,7 +61,7 @@ every decision, tap, and device screenshot as it happens.
 
 ## 5: Analyze the result
 
-The [run report](/docs/results/run-report) gives per-step expected vs.
+The [execution report](/docs/results/run-report#execution-report) gives per-step expected vs.
 actual with a screenshot each, your incident log when something failed. The
 [conversation log](/docs/results#conversation-log) holds the
 complete execution record. Remember the agent may have taken a different
