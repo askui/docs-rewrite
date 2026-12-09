@@ -114,20 +114,6 @@ OpenAI's own API, use the **Anthropic** or **OpenAI** provider instead.
 If a field is empty, **Save** shows **A base URL is required.** or **An API key
 is required.**
 
-**Authentication** has a second mode for a gateway fronted by
-**Microsoft Entra ID**: e.g. an internal LLM gateway of your company.
-Choose **Microsoft Entra (OAuth2 client credentials)** instead of
-**API key (or none)** and fill in the app registration:
-
-- **Tenant ID**: GUID or domain, e.g. `contoso.onmicrosoft.com` *(required)*
-- **Client ID**: the application (client) id of your app registration *(required)*
-- **Scope**: the resource scope, usually ending in `/.default`, e.g.
-  `api://<app-id>/.default` *(required)*
-- **Client secret**: stored encrypted on this device, like an API key *(required)*
-
-Saving acquires a token to verify the app registration; during runs, tokens
-are minted and refreshed automatically.
-
   </Tab>
 </Tabs>
 
