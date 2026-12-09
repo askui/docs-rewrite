@@ -424,6 +424,10 @@ context window, from 0 to 1, at which the conversation is summarized.
 
 The tuning belongs to the provider, so every model on it is fed the same way.
 
+`providers.askui` is AskUI Inference. It holds only its tuning:
+`tuning.image.maxEdge`, `tuning.image.nativeScreenshot` and the two
+`tuning.context` values. The coordinate system does not apply to it.
+
 When you set up a model other than the global one in AskUI Desktop, the app
 saves its provider under that model's name and the kind, such as `runs-azure`
 or `forge-azure`. Changing it never touches the global model's provider or its
@@ -433,7 +437,7 @@ key.
 
 **`reporting.createReport`** (`project`, `user`, `project-local`): when a test
 gets an [Execution Report](/docs/extending/reporting): `always` (default),
-`failures` (failed or broken tests), `never`.
+`failures` (tests that ended `FAILED`, `UNCLEAR`, or `BROKEN`), `never`.
 
 **`reporting.model.provider`**, **`reporting.model.modelId`** (`project`,
 `user`, `project-local`): the report writer's model. Empty takes the global
@@ -452,6 +456,20 @@ global model's.
 
 Set only `reporting.model.modelId`, and the report writer uses that model at
 the global model's provider.
+
+### Usage limit
+
+**`usageLimit.enabled`** (`project`, `user`): `true` enforces the scope's limit.
+`false` (default) keeps the amount and limits nothing.
+
+**`usageLimit.monthlyUsd`** (`project`, `user`): the most the work on your own
+model may cost the Project in a calendar month, in USD, 0 or more. A stored amount
+counts only while `usageLimit.enabled` beside it is `true`. When `project` and
+`user` both enforce a limit, the lower one applies, whatever the order above. A
+limit from environment variables counts only when enabled, like the one of any
+other scope: a pipeline sets both `ASKUI_USAGELIMIT__ENABLED=true` and
+`ASKUI_USAGELIMIT__MONTHLYUSD=<amount>`, and that limit counts as the Project's.
+See [Usage limit](/docs/extending/usage-limit).
 
 ### Network
 

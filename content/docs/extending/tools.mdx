@@ -8,7 +8,8 @@ import { Lucide } from '@/components/lucide';
 
 Everything the agent does happens through a **tool**, mouse, screenshot,
 file access, database query. The toolbox is the boundary of what a test can
-possibly do. Manage it under **Extending → Tool Store**.
+possibly do. Manage it under **Extending → Tool Store**. Click a tool's row to
+open its page: what it does, how the agent uses it, what it needs, and its setup.
 
 <img
   src="/docs-rewrite/screenshots/desktop-utils-tools.png"
@@ -196,7 +197,7 @@ dangerous opt-in.
   [setup and teardown](/docs/writing-tests/setup-teardown-rules).
 - **Parameters:** **ODBC driver**, **Server**, **Database**, credentials,
   Allowed statements (`name: SQL` per line, the agent runs statements by
-  these names), Allow raw SQL, full list in the add dialog.
+  these names), Allow raw SQL, full list in the tool's setup.
 
 ```md
 9. Run the "open_orders" SQL statement — the new order appears with status NEW.
@@ -210,7 +211,8 @@ you give it.
 - **Use it when:** a script already solves it, restarting a scanner
   service as a [recovery](/docs/writing-tests/step-constructs#beyond-steps),
   resetting the test database.
-- **Parameters:** **Tool name**, **Script path**, **Description**.
+- **Parameters:** **Scripts**, each with a tool name, the script's path and a
+  description. Type the path, or click **Browse…** and pick the script.
 
 Deleting the tool's last script switches the tool off, because it has nothing
 left to run. To switch it on again, add a script.
@@ -225,10 +227,36 @@ Check whether a file or directory exists on this machine.
 
 - **Use it when:** the test ends in an export or download, verify the file
   actually appeared.
-- **Parameters:** **Base directory**.
+- **Parameters:** **Base directories**, folders on this machine. Type a path, or
+  click **Browse…** and pick the folder.
 
 ```md
 7. Check that the file "order_export.pdf" exists in C:/exports.
+```
+
+#### <Lucide name="file-spreadsheet" /> Excel [#excel]
+
+Read, write and format Excel workbooks (`.xlsx`). Excel does not need to be
+installed. Formulas are not supported: they are neither written nor
+calculated, and a formula cell reads as the value Excel last saved.
+
+- **Use it when:** checking the workbook the application exported, or
+  preparing the workbook it imports.
+- **Parameters:** **Allowed folders** (a relative folder such as `data` is
+  inside the test project; an absolute folder such as `C:\exports` holds on
+  this machine and on the controlled machine), one switch per tool area: Read,
+  Write, Sheets, Data, Formatting, Rules, Objects. With only Read on, the
+  agent cannot change a workbook.
+- **Files on the controlled machine:** when the application runs on another
+  computer, the agent reads a workbook from that computer if it is not on this
+  machine, and saves changes on this machine. It cannot save onto the
+  controlled machine.
+- **What it will not do:** replace an existing file without being told to,
+  or save over a workbook with charts or macros, which the tool cannot keep.
+  It saves a copy instead.
+
+```md
+8. Read the "Orders" sheet of C:/exports/orders.xlsx — row 2 holds the order number from step 3.
 ```
 
 ### Signing in
@@ -286,7 +314,8 @@ Read a file's text content from the controlled machine.
 
 - **Use it when:** the content matters, not just the existence, verify a
   log line or an exported CSV on the test machine.
-- **Parameters:** **Base directory**.
+- **Parameters:** **Base directories**, folders on this machine. Type a path, or
+  click **Browse…** and pick the folder.
 
 ```md
 6. Read the exported CSV — it contains the order number from step 3.

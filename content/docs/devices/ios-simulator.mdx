@@ -7,9 +7,8 @@ description: An Apple iOS simulator provisioned on a Mac, device type and iOS ru
 An **iOS simulator** profile provisions an Apple simulator.
 
 <Callout type="warn" title="macOS only">
-Apple ships the simulator exclusively with Xcode on a Mac. On Windows this
-kind is greyed out in the Add-profile dialog, running AskUI Desktop on
-Windows cannot drive an iOS simulator, not even a remote one.
+Apple ships the simulator exclusively with Xcode on a Mac. AskUI Desktop on
+Windows cannot create or start an iOS simulator.
 </Callout>
 
 **Preconditions:** a Mac running AskUI Desktop, the full Xcode (the
@@ -22,9 +21,9 @@ sudo xcode-select -s /Applications/Xcode.app/Contents/Developer && sudo xcodebui
 brew tap facebook/fb && brew trust facebook/fb && brew install idb-companion
 ```
 
-While one is missing, the device row reads **Set up**, and its dialog shows
-these steps with a copy button. The **Simulator tools** section under
-**Settings → AgentOS → iOS** shows them too.
+While one is missing, the device row reads **Set up**, and its setup shows
+these steps with a copy button. The **Simulator tools** section on the **iOS** tab
+of **Settings → AgentOS** shows them too.
 
 ## Use an existing simulator
 
@@ -32,18 +31,19 @@ The **Devices** page does not list the simulators Xcode already has: there is on
 per device type and runtime. To use one of them:
 
 1. **Add device** → **An iPhone**.
-2. Under **Use a simulator from this Mac**, click **Use this simulator** next to it.
+2. Open the **Provisioning** tab. Under **Use a simulator from this Mac**, click
+   **Use this simulator** next to it.
 
 AskUI Desktop can then start and stop that simulator, and never deletes it.
 
 ## Create it
 
-1. **Add device** → **iOS simulator**.
-2. Fill in the fields:
-   - **Device type**: the iPhone / iPad model to simulate *(select, default `iPhone 15`)*
-   - **Runtime**: the iOS version; empty picks the newest installed *(select, optional)*
+1. **Add device** → **An iPhone**.
+2. Open the **Provisioning** tab. Below the simulators of this Mac and the **or**,
+   fill in **Create a new simulator**:
+   - **Device & iOS version**: the iPhone / iPad model to simulate and its iOS version *(two selects)*
    - **Lifecycle**: same semantics as the [Android emulator](/docs/devices/android-emulator#create-it) *(select, default `Persistent`)*
-3. **Add device**.
+3. Click **Add device**.
 
 ## Run it
 

@@ -5,8 +5,8 @@ description: Test on a physical Android device, discovered via adb, added as a p
 ---
 
 A physical Android phone or tablet is discovered automatically and turned
-into a profile with one click, from the Add-device dialog or from the
-**Android devices** list on the Devices page.
+into a profile with one click, from **Add device** or from the
+**Discovered on this machine** list on the Devices page.
 
 **Preconditions:** Developer options and **USB debugging** enabled on the
 device; connected via USB (accept the debugging prompt on the phone), or
@@ -22,27 +22,27 @@ slightly between phone makers.
 ## Create it
 
 1. Plug the device in.
-2. **Add device** → **An Android device**. The dialog lists the phones this
-   computer can see, and says what to fix when it sees none, use the rescan
-   button after you fixed it.
-3. Optionally fill in **Name**, **Description** and **Prompt** above the
-   list, the same fields every other kind has; an empty name means the
-   phone's model.
-4. Click **Add as device** next to the phone, the device becomes a regular
-   profile card, bound to its serial, and the dialog closes.
+2. **Add device** → **An Android device**. The editor has two tabs.
+3. Optionally fill in the **General** tab: **Name** and **Description** under
+   **Device**, and **Prompt** under **Agent prompt**, the same fields every other
+   kind has. An empty name means the phone's model.
+4. Open the **Connection** tab. **Phones connected to this computer** lists the
+   phones this computer can see, and says what to fix when it sees none; use the
+   rescan button after you fixed it.
+5. Click **Add as device** next to the phone. The device becomes a regular
+   profile row, bound to its serial, and the editor closes.
 
 A car's head unit or another embedded screen that runs Android: an Android
 Automotive build reports itself as one, and the agent treats it as a head unit.
 A build that doesn't is treated like a phone; describe the head unit in the
 device's **Prompt** (see [Device prompt](/docs/writing-tests/agents-and-prompts#device-prompt)).
 
-The same phone also appears under **Android devices** on the
-[Devices](/docs/devices) page, where **Details** shows what was discovered
-(model, Android version, state) and **Add as device** does the same thing.
+The same phone also appears under **Discovered on this machine** on the
+[Devices](/docs/devices) page, where **Adopt** does the same thing.
 
 ## Run it
 
-1. **Connect** the profile card.
+1. **Connect** the profile's row.
 2. Pick the profile in the test's **Run on** dropdown and press **Run**.
 
 Keep the device awake and unlocked during runs, the agent acts on the real
@@ -50,10 +50,10 @@ screen.
 
 ## Wireless
 
-No USB: enable wireless debugging on the device, then enter its `ip:port` in
-the Wi-Fi field of the Add-device dialog, or in the field next to **Connect
-wireless** on the Devices page. The device joins the list and can be added as
-a profile the same way.
+No USB: enable wireless debugging on the device. Then, on the **Connection**
+tab of **Add device** → **An Android device**, below the phones and the **or**,
+enter its `ip:port` under **Connect a phone over Wi-Fi** and click **Connect**.
+The device joins the list and can be added as a profile the same way.
 
 A device shown as `offline` or `unauthorized` can't be added, reconnect the
 cable and accept the debugging prompt on the device.
@@ -61,16 +61,17 @@ cable and accept the debugging prompt on the device.
 ## No adb on this computer
 
 Talking to a phone needs `adb`, from Google's Android platform-tools. When this
-computer has none, the **An Android device** entry of the Add-device dialog lists
-no phones and says that this computer needs Google's `adb` tool, and the phone's
-row on the Devices page reads **Set up** in place of **Connect**.
+computer has none, the **Connection** tab of **Add device** → **An Android
+device** lists no phones and says that this computer needs Google's `adb` tool,
+and the phone's row on the Devices page reads **Set up** in place of **Connect**.
 
-**Set up** opens a dialog that installs the platform-tools from Google's own
-download, about 15 MB. A phone needs nothing else: no Java, no licence to accept,
-no emulator. The dialog shows the progress, can be stopped, and also shows the
-manual steps if you prefer to install it yourself. The same install is the
-**Android platform-tools** row under **Settings → AgentOS → Android**. Once
-it is there, reopen the Add-device dialog and your phone is in the list.
+**Set up** opens the device's setup, which installs the platform-tools from
+Google's own download, about 15 MB. A phone needs nothing else: no Java, no
+licence to accept, no emulator. The setup shows the progress, can be stopped, and
+also shows the manual steps if you prefer to install it yourself. The same install
+is the **Android platform-tools** row under **Settings → AgentOS → Android**. Once
+it is there, open **Add device** → **An Android device** again and your phone is
+in the list.
 
 **An adb you already have counts** — AskUI Desktop uses the first one it finds:
 the file `ASKUI_ADB_PATH` names, the platform-tools of the SDK in `ANDROID_HOME`
