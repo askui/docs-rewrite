@@ -186,7 +186,7 @@ iOS simulator gets it started for the run, and the CLI prints each phase
 setting decides whether the device stops or keeps running. A device that is
 already running is reused when the profile says so.
 
-[Multi computer](/docs/devices/multi-computer) profiles and phones driven
+[Multiple devices](/docs/devices/multiple-devices) profiles and phones driven
 through the AskUI Remote Companion run as in the app.
 
 A provisioned device that AskUI Desktop holds right now stops the run with
@@ -200,7 +200,6 @@ reason:
 
 - A profile that provisions a **remote VM**. Connect it in AskUI Desktop,
   then run on a profile that points at its host.
-- A **multi-surface** profile that combines several kinds of device.
 - A **managed iOS simulator without a udid**.
 - A profile whose **id another profile has too**. Give each its own id in
   `devices.json`, see [Run stops with "has the same id as"](/docs/troubleshooting/run-failures#run-stops-with-has-the-same-id-as).
@@ -270,6 +269,12 @@ askui run --model-provider vertex --model-id claude-sonnet-5-5 \
 
 Pass keys and tokens from the environment, as above, so they never land in
 a pipeline file.
+
+Without a credential flag, `--model-provider anthropic` takes its key from
+`ANTHROPIC_API_KEY`, and `--model-provider openai` from `OPENAI_API_KEY`.
+Without `--model-id`, your own provider takes its model from
+`VLM_PROVIDER_MODEL_ID`. A flag always wins, see
+[Environment variables](/docs/reference/environment-variables#model-of-a-cli-run).
 
 <Callout type="warn">
 The agent drives the UI from **screenshots**, so BYOM models must be
@@ -492,7 +497,7 @@ A test the run never finished is `BLOCKED`, with the reason.
 | `0` | Nothing failed, and every test is conclusive. Warnings are allowed. A run where every test was `SKIPPED` is `0`. | nobody |
 | `1` | At least one test is `FAILED`: a proven defect. This wins over every other code from a finished run. | the product team |
 | `2` | Usage error: an unknown option, a missing or bad value, or two options that exclude each other. | the pipeline author |
-| `3` | Environment or configuration error: missing or rejected credentials; a project, target, or plan that cannot be read; a custom tool that does not compile; a device that cannot be reached; a test that declares several platforms; a profile the CLI cannot run; an unset `${VAR}`; a start URL that does not load; a provisioned device that AskUI Desktop holds. | the pipeline author |
+| `3` | Environment or configuration error: missing or rejected credentials; a project, target, or plan that cannot be read; a custom tool that does not compile; a [required MCP server](/docs/extending/mcp#require-an-mcp-server-for-a-run) that cannot be connected; a device that cannot be reached; a profile the CLI cannot run; an unset `${VAR}`; a start URL that does not load; a provisioned device that AskUI Desktop holds. | the pipeline author |
 | `4` | No tests ran: the selection was empty, or the runner failed before any test counted. | the pipeline author |
 | `5` | No test failed, but at least one is `UNCLEAR`, `BROKEN`, or `BLOCKED` (a setup that did not pass blocks its tests), or the runner failed after tests were counted. | the bench or test owner |
 | `6` | The project reached the monthly [usage limit](/docs/extending/usage-limit) in effect on your own model, the project's or your personal one, so the run did not start. Raise `usageLimit.monthlyUsd` in the scope the message names, or wait for the next month. | the budget owner |
