@@ -30,20 +30,55 @@ To automate the login/lock screen (Secure Attention Sequence), a Group Policy se
 <Step>
 **Run the installer**
 
-Run the EXE and approve the administrator elevation request.
+Run the EXE, approve the administrator elevation request and accept the Terms of
+Service.
+</Step>
+
+<Step>
+**Enter the license**
+
+The **License** screen asks how this machine is licensed. Pick a **License type**
+and fill in its fields:
+
+- **Floating license - online key:** your license key. The machine validates it
+  online and needs outbound internet access.
+- **Enterprise license server - key plus relay address:** the **Address** and
+  **Port** of the license relay in your network.
+- **Offline license file (\*.lic):** the license file issued by AskUI. No network
+  access needed.
+
+**Next** stays disabled until the chosen type is complete. The fields are read
+when they lose the focus, so press **Tab** after typing.
 </Step>
 
 <Step>
 **Configure the service (optional)**
 
-The installer includes a **Service Configuration** screen:
+The **Service Configuration** screen:
 
-- **Connection Scope:** Use **Public (0.0.0.0)** if AgentOS needs to be reachable from another machine (e.g. a remote CI runner). Keep **Private (127.0.0.1)** for local use only.
-- **Log Level:** `Info` for production, `Debug` for troubleshooting.
-- **Allow CTRL+ALT+DEL:** Enable to automate the Windows lock/login screen (requires Group Policy, see [Troubleshooting](/docs/troubleshooting/agentos-service#agent-cant-press-ctrlaltdel)).
-- **Allow control of administrative applications:** Enable only if you need to automate apps running as administrator.
+- **Connection Scope:** Use **Public (0.0.0.0)** if AgentOS needs to be reachable
+  from another machine (e.g. a remote CI runner). The installer then opens the
+  port in the Windows firewall. Keep **Private (127.0.0.1)** for local use only.
+- **Set Log Level:** **Info** for production, **Verbose** for troubleshooting.
+- **Allow CTRL+ALT+DEL (Secure Attention Sequence):** Enable to automate the
+  Windows lock/login screen (requires Group Policy, see [Troubleshooting](/docs/troubleshooting/agentos-service#agent-cant-press-ctrlaltdel)).
+  Off by default.
+- **Allow control of administrative applications:** Enable only if you need to
+  automate apps running as administrator.
+</Step>
 
-Click **Next**, then **Install**.
+<Step>
+**Create the user**
+
+Clients connect to AgentOS with a user name and a password. This is a user of
+AgentOS, not a Windows account.
+
+- **User name:** 1 to 64 characters out of `A-Z`, `a-z`, `0-9`, period,
+  underscore and hyphen.
+- **Password:** 16 to 64 characters, not the user name. It cannot be shown
+  again, only set anew.
+
+Press **Tab** after typing to enable **Next**, then click **Install**.
 </Step>
 
 <Step>
@@ -56,8 +91,26 @@ If the installer asks to reboot, restart the machine so all changes take effect.
 
 AskUI Desktop and the CLI automatically detect the service and use it instead of standalone mode. For silent/unattended installation, see [Silent (exe)](/docs/agentos/installation/silent).
 
+To change the settings, the license or the user later, see
+[Change the installation](#change-the-installation).
+
 The installer also sets up the **AskUI AgentOS Updater** service, which keeps AgentOS current on its own. See [Updating](/docs/agentos/installation/updating).
+
+## Change the installation
+
+Run a newer installer over the installation, or, on AMD64, open
+**Windows Add/Remove Programs**, find **AskUI AgentOS** and click **Modify**.
+Both show the same screens, but keep what you leave alone:
+
+- **License:** leave the fields empty to keep the license.
+- **Service Configuration:** every setting is on **Keep**. Only the settings you
+  change are written.
+- **User:** leave both fields empty to keep the users. Enter a user to add it, or
+  an existing one to set its password.
 
 ## Uninstalling
 
 Always uninstall via **Windows Add/Remove Programs**. Do not remove the service from Windows Services manually.
+
+The settings in `C:\ProgramData\askui GmbH\AskUI AgentOS\` stay, so a reinstall
+gets them back.

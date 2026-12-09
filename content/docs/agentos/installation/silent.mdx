@@ -1,6 +1,6 @@
 ---
 title: Silent (exe)
-description: "Silent installation parameters and runtime configuration for the AgentOS Windows service."
+description: "Silent installation, licensing and user parameters for the AgentOS Windows service."
 ---
 
 Install AgentOS as a Windows service unattended, for scripts, CI/CD pipelines, or automated provisioning.
@@ -14,95 +14,113 @@ Install AgentOS as a Windows service unattended, for scripts, CI/CD pipelines, o
 
 ## Quick Start
 
-Run from an **elevated** command prompt (Run as administrator):
+Run from PowerShell **as Administrator**. A new installation needs a license and
+the user clients connect with:
 
-```bash
-"AskUI-Agent-OS-<version>-Service-Installer-Win-AMD64.exe" /qn
+```powershell
+Start-Process .\AskUI-Agent-OS-<version>-Service-Installer-Win-AMD64.exe -Wait -ArgumentList '/exenoui /qn LICENSE_KEY=<key> SERVICE_USER_NAME=<name> SERVICE_USER_PASSWORD=<password> /l*v C:\Windows\Temp\askui-install.log'
 ```
 
-<Callout title="Note">Replace `<version>` with the actual version number (e.g. `26.2.1.3`).</Callout>
+<Callout title="Note">Replace `<version>` with the version you downloaded (e.g. `26.122.368`).</Callout>
 
-With custom options (replace `<installer_path>` with the full path to where you downloaded the installer):
-
-```bash
-"<installer_path>" /qn APPDIR="C:\ASKUI" /l*vx installer.log
-```
-
-<Callout title="Tip">Append `/l*vx installer.log` to any command to write detailed installer logs.</Callout>
+<Callout title="Tip">Keep `/l*v <file>` in every command. Without it there is no installer log, and a silent installation that fails says why only there.</Callout>
 
 ## Parameters
+
+Pass these as `NAME=value` in the argument list.
 
 | Parameter | Default | Description |
 | --- | --- | --- |
 | `APPDIR` | `C:\Program Files\askui GmbH\AskUI AgentOS` | Install location. Must be accessible to all users. |
-| `SERVICE_SUBNET` | `127.0.0.1` | Network subnet the service listens on. |
+| `SERVICE_USER_NAME` | — | The user clients connect with. 1 to 64 characters out of `A-Z`, `a-z`, `0-9`, `.`, `_` and `-`. Required on a new installation. |
+| `SERVICE_USER_PASSWORD` | — | That user's password. 16 to 64 characters, not the user name. Never written to the log. Required on a new installation. |
+| `SERVICE_SUBNET` | `127.0.0.1` | IP address the service listens on. `0.0.0.0` accepts connections from the network and opens the port in the Windows firewall. |
 | `SERVICE_LISTENING_PORT` | `26000` | Main service port. |
-| `SERVICE_LOG_LEVEL` | `Info` | Log verbosity: `Info` or `Debug`. |
-| `SERVICE_ENABLE_SAS` | `1` | Enable Secure Attention Sequence (CTRL+ALT+DEL). `0` to disable. |
+| `SERVICE_LOG_LEVEL` | `Info` | Log verbosity: `Debug`, `Verbose`, `Info`, `Warning`, `Error`, `Critical` or `Always`. |
+| `SERVICE_ENABLE_SAS` | `0` | Enable Secure Attention Sequence (CTRL+ALT+DEL). `1` to enable. |
 | `SERVICE_EXECUTION_ENGINE_ELEVATED` | `0` | Run the AgentOS Execution Engine with elevated privileges. `1` to enable. |
-| `SERVICE_EXECUTION_ENGINE_LISTENING_PORT` | `23000` | AgentOS Execution Engine port. |
 | `SERVICE_EXECUTION_ENGINE_VISIBLE` | `0` | Show the AgentOS Execution Engine UI/process. `1` to make visible. |
 | `SERVICE_TRANSFER_SESSION_ON_DISCONNECT` | `1` | Transfer remote sessions on disconnect (RDP resilience). `0` to disable. |
 
+A wrong value, such as a port outside `1` to `65535`, fails the installation
+before any setting is written.
+
 **Example with multiple parameters:**
 
-```bash
-"<installer_path>" /qn SERVICE_LISTENING_PORT=27000 SERVICE_LOG_LEVEL=Info SERVICE_ENABLE_SAS=1 /l*vx installer.log
+```powershell
+Start-Process .\AskUI-Agent-OS-<version>-Service-Installer-Win-AMD64.exe -Wait -ArgumentList '/exenoui /qn LICENSE_KEY=<key> SERVICE_USER_NAME=ci-runner SERVICE_USER_PASSWORD=<password> SERVICE_SUBNET=0.0.0.0 SERVICE_LISTENING_PORT=27000 SERVICE_LOG_LEVEL=Debug /l*v C:\Windows\Temp\askui-install.log'
 ```
 
 ## Licensing
 
-Activate the license during the silent install instead of afterwards. Pick a
-mode with `LICENSE_TYPE`, then pass the values that mode needs.
+A new installation needs one of three licensing modes. Pick it with
+`LICENSE_TYPE`, then pass the values that mode needs.
 
 | Parameter | Default | Description |
 | --- | --- | --- |
 | `LICENSE_TYPE` | `FLOATING` | Licensing mode: `FLOATING`, `RELAY` or `FILE`. Determines which of the parameters below are read. |
-| `LICENSE_KEY` | — | Your license key. Required for `FLOATING` and `RELAY`. |
+| `LICENSE_KEY` | — | Your license key. Required for `FLOATING`. |
 | `LICENSE_RELAY_ADDRESS` | — | Address of your license relay. Required for `RELAY`. |
 | `LICENSE_RELAY_PORT` | — | Port of your license relay. Required for `RELAY`. |
-| `LICENSE_FILE` | — | Absolute path to an offline `.lic` file. Required for `FILE`. |
+| `LICENSE_FILE` | — | Absolute path to an offline `.lic` file. Required for `FILE`. With `LICENSE_KEY` as well for an encrypted file. |
 
-**Floating license** — the machine validates the key against AskUI online:
+**Floating license**: the machine validates the key against AskUI online:
 
-```bash
-"<installer_path>" /qn LICENSE_TYPE=FLOATING LICENSE_KEY="<your_key>"
+```text
+LICENSE_KEY=<your_key>
 ```
 
-**Enterprise license server** — the machine validates against a relay you run:
+**Enterprise license server**: the machine validates against a relay you run:
 
-```bash
-"<installer_path>" /qn LICENSE_TYPE=RELAY LICENSE_KEY="<your_key>" LICENSE_RELAY_ADDRESS="license.example.internal" LICENSE_RELAY_PORT="8080"
+```text
+LICENSE_TYPE=RELAY LICENSE_RELAY_ADDRESS=license.example.internal LICENSE_RELAY_PORT=8080
 ```
 
-**Offline license file** — for machines with no route to a license server. The
-path must be readable by the installer at install time:
+**Offline license file**: for machines with no route to a license server. The
+file must exist when the installer runs:
 
-```bash
-"<installer_path>" /qn LICENSE_TYPE=FILE LICENSE_FILE="C:\licenses\agentos.lic"
+```text
+LICENSE_TYPE=FILE LICENSE_FILE=C:\licenses\agentos.lic
 ```
 
-<Callout type="warn">
-A mode is only applied when every parameter it requires is present. Pass
-`LICENSE_TYPE=RELAY` without `LICENSE_RELAY_ADDRESS`, for example, and the
-installer completes successfully with no license configured. Check the install
-log, or the activation state after install, rather than relying on the exit code.
-</Callout>
+## When the Installation Stops
 
-<Callout title="Note">
-Licensing can also be changed later without reinstalling: open **Windows
-Add/Remove Programs**, find AskUI AgentOS and click **Modify**.
-</Callout>
+A new installation without a complete license or without a valid user stops
+before it changes anything. The installer log names what is missing:
 
-## Runtime Configuration
-
-After installation, the service can be tuned by editing:
-
-```
-C:\Program Files\askui GmbH\AskUI AgentOS\Configs\AskuiCoreService.json
+```powershell
+Select-String C:\Windows\Temp\askui-install.log 'validate-installation:'
 ```
 
-<Callout type="warn">After changing this file, **restart the computer** for changes to take effect.</Callout>
+For example:
+
+```text
+validate-installation: AskUI AgentOS needs a license. For a license relay, both the address and the port are required: LICENSE_TYPE=RELAY LICENSE_RELAY_ADDRESS=<address> LICENSE_RELAY_PORT=<port>.
+```
+
+The installer does not check that the license is valid. With a wrong key,
+AgentOS installs and starts, but its execution engine stops right away. The
+reason is in the [AgentOS logs](/docs/troubleshooting#logs).
+
+## Change the Installation
+
+Run an installer of a newer version with only the parameters to change. Without
+parameters it changes nothing:
+
+- **Settings:** a `SERVICE_*` parameter that is not given keeps its current
+  value.
+- **License:** kept unless a license parameter is given.
+- **Users:** kept. `SERVICE_USER_NAME` and `SERVICE_USER_PASSWORD` add a user, or
+  set a new password for an existing one.
+
+```powershell
+Start-Process .\AskUI-Agent-OS-<version>-Service-Installer-Win-AMD64.exe -Wait -ArgumentList '/exenoui /qn SERVICE_LOG_LEVEL=Debug /l*v C:\Windows\Temp\askui-install.log'
+```
+
+The settings live in
+`C:\ProgramData\askui GmbH\AskUI AgentOS\Configuration\`, outside the
+installation folder, so updates and reinstalls keep them. Change them through
+the installer, not by editing the files.
 
 ## Updates
 
