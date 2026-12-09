@@ -5,11 +5,11 @@ description: Failed installations, restarting the service, CTRL+ALT+DEL, elevate
 
 <Callout title="Note">Most steps on this page apply to AgentOS running as a **Windows system service**. For the service on Linux and macOS, see [Linux and macOS](#linux-and-macos). For standalone mode, check the terminal output for errors.</Callout>
 
-### Windows installation stops without a message
+### Silent Windows installation stops without a message
 
-A new installation, silent or not, stops before it changes anything when the
-license or the user is missing or invalid. Run it again with a log, then search
-the log:
+A new installation stops before it changes anything when the license or the
+user is missing or invalid. The setup wizard shows the reason in a dialog, a
+silent installation only in its log. Run it again with a log, then search it:
 
 ```powershell
 Select-String C:\Windows\Temp\askui-install.log 'validate-installation:'
