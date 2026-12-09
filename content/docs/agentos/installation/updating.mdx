@@ -10,7 +10,9 @@ new versions in the background.
 <Callout title="Note">
 This page applies to installs made with the [OS Service](/docs/agentos/installation/service)
 or [Silent](/docs/agentos/installation/silent) installer. A `pip` install is
-updated with `pip install --upgrade askui-agent-os`.
+updated with `pip install --upgrade askui-agent-os`. The Linux and macOS
+installer has no automatic updates, see
+[Upgrade](/docs/agentos/installation/linux-macos#upgrade).
 </Callout>
 
 ## Automatic updates
@@ -22,21 +24,21 @@ updated with `pip install --upgrade askui-agent-os`.
 - **No elevation prompt** — the check and the install are performed by the
   **AskUI AgentOS Updater** service, which runs as `LocalSystem`. A signed-in
   standard user sees no UAC dialog and needs no administrator rights.
-- **Configuration is preserved** — files written by the previous version are
-  kept, not overwritten. This includes your activated license key.
+- **Configuration is preserved** — the updater passes no settings to the
+  installer, so an update changes none. Settings, users and license are kept
+  outside the installation folder, in `C:\ProgramData\askui GmbH\AskUI AgentOS\`
+  and the SYSTEM profile.
+
+An automatic update from a version older than 26.113 fails, and the old version
+keeps running. See [Update an older installation](#update-an-older-installation).
 
 Machines that must stay on a fixed version can
 [turn automatic updates off](#turn-off-automatic-updates).
 
 ## Manual update
 
-Three ways to update on demand. All of them keep your configuration and your
-license key.
-
-**Run the updater from the notification area.**
-
-1. Open the notification area at the right end of the Windows taskbar.
-2. Find the **AskUI AgentOS** icon and click it.
+Two ways to update on demand. Both keep your settings, your users and your
+license.
 
 **Run the updater from the command line.**
 
@@ -52,7 +54,7 @@ silent check and closes without a window. To change settings, use the
 as `/checknow`, see [Updater commands](#updater-commands).
 </Callout>
 
-Both routes rely on the **AskUI AgentOS Updater** service to install without an
+The updater relies on the **AskUI AgentOS Updater** service to install without an
 elevation prompt. If you have [turned automatic updates off](#turn-off-automatic-updates)
 by disabling that service, a standard user can no longer update this way.
 
@@ -62,10 +64,36 @@ update feed, or when you roll a specific version out across a fleet.
 1. Download the current installer, [AMD64](https://files.askui.com/releases/Installer/Latest/AskUI-Agent-OS-Latest-Service-Installer-Win-AMD64.exe)
    or [ARM64](https://files.askui.com/releases/Installer/Latest/AskUI-Agent-OS-Latest-Service-Installer-Win-ARM64.exe).
 2. Run it on the existing installation. It upgrades in place, no uninstall
-   first.
+   first. Leave the license and user fields empty and every setting on **Keep**
+   to change nothing, see [Change the installation](/docs/agentos/installation/service#change-the-installation).
 
-This route needs administrator rights, same as the original install. For
-unattended rollout, see [Silent (exe)](/docs/agentos/installation/silent).
+This route needs administrator rights, same as the original install. Silently,
+an update needs no parameters:
+
+```powershell
+Start-Process .\AskUI-Agent-OS-<version>-Service-Installer-Win-AMD64.exe -Wait -ArgumentList '/exenoui /qn /l*v C:\Windows\Temp\askui-install.log'
+```
+
+For unattended rollout, see [Silent (exe)](/docs/agentos/installation/silent).
+
+## Update an older installation
+
+Since 26.113, clients log in to AgentOS with a user name and a password, and a
+new installation needs a license. An installation older than 26.113 has no
+AgentOS user, so its update needs both, like a new installation:
+
+```powershell
+Start-Process .\AskUI-Agent-OS-<version>-Service-Installer-Win-AMD64.exe -Wait -ArgumentList '/exenoui /qn LICENSE_KEY=<key> SERVICE_USER_NAME=<name> SERVICE_USER_PASSWORD=<password> /l*v C:\Windows\Temp\askui-install.log'
+```
+
+- **Automatic updates of such an installation fail.** The updater passes no user,
+  so the installer stops before it changes anything, and the old version keeps
+  running. The updater writes its installer log to
+  `C:\Windows\Temp\AskUI-Updater.log`, search it for `validate-installation:`.
+- **Settings and license of 26.9 and older are not carried over.** Pass every
+  setting you changed again, see [Parameters](/docs/agentos/installation/silent#parameters).
+- **Clients need the user.** After the update, AgentOS refuses clients that do
+  not send the user name and the password.
 
 ## Check the installed version
 
@@ -300,13 +328,19 @@ managed rollout for it.
 ## Verify after an update
 
 - **Version** — increased, see [Check the installed version](#check-the-installed-version).
-- **Service** — **AskUI.AgentOS.Service** is running again, see
+- **Service** — **AskUI.AgentOS.Host** is running again, see
   [AgentOS service issues](/docs/troubleshooting/agentos-service#restart-the-agentos-service).
 - **Updater** — if you disabled automatic updates, **AskUI AgentOS Updater** is
   still disabled.
 - **Update feed** — if you use your own registry, `URL` in
   `AskUI AgentOS Updater.ini` still points at it.
-- **Firewall** — your inbound rule for the AgentOS port still exists, if you
-  added one.
-- **License** — your license is still active. An update keeps the configuration
-  written by the previous version instead of overwriting it, so the key survives.
+- **Firewall** — if AgentOS accepts connections from the network, the rule
+  **AskUI AgentOS Public Service** exists again. An update removes it with the
+  old version and creates it again.
+- **License** — your license is still active. Since 26.121 it is stored in
+  `C:\ProgramData\askui GmbH\AskUI AgentOS\License\`, outside the installation
+  folder. After an update from an older version, check it. If the
+  [AgentOS logs](/docs/troubleshooting#logs) report a missing license, set it
+  again: pass a [license parameter](/docs/agentos/installation/silent#licensing)
+  to the installer, or, on AMD64, use
+  [Modify](/docs/agentos/installation/service#change-the-installation).

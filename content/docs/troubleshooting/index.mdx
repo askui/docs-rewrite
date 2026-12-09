@@ -13,8 +13,8 @@ description: Step-by-step fixes for common AskUI issues, connection, agent behav
   <Card title="Performance & cost" href="/docs/troubleshooting/performance-cost">
     Unexpected cost increases and slow or crashing long runs.
   </Card>
-  <Card title="AgentOS service (Windows)" href="/docs/troubleshooting/agentos-service">
-    Restarting the service, CTRL+ALT+DEL, elevated apps, and port errors.
+  <Card title="AgentOS service" href="/docs/troubleshooting/agentos-service">
+    Failed installations, restarting the service, CTRL+ALT+DEL, elevated apps, and port errors.
   </Card>
   <Card title="Network proxy" href="/docs/troubleshooting/network-proxy">
     Configuring the proxy AskUI Desktop uses, and what to check when connections fail.
@@ -43,5 +43,8 @@ locations. For most issues, collect logs from **both**:
 **AgentOS Service** (runs as SYSTEM):
 
 ```
-C:\Windows\System32\config\systemprofile\.askui\logs
+C:\Windows\System32\config\systemprofile\AppData\Local\askui GmbH\AskUI AgentOS\Logs
 ```
+
+Older installations write to `C:\Windows\System32\config\systemprofile\.askui\logs`.
+On Linux and macOS, see [Where Things Are](/docs/agentos/installation/linux-macos#where-things-are).

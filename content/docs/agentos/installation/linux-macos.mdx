@@ -1,0 +1,213 @@
+---
+title: OS Service (Linux, macOS)
+description: "Install AgentOS as a system service on Linux and macOS with the console installer."
+---
+
+The console installer sets AgentOS up as a system service: systemd on Linux,
+launchd on macOS. The service starts at boot and runs on the login screen. It is
+the counterpart of the Windows [OS Service](/docs/agentos/installation/service)
+installer.
+
+<Callout title="Note">
+AgentOS is proprietary software, **free for non-commercial use**. For commercial
+deployments a license is required, see [pricing](https://www.askui.com/enterprise)
+for details.
+</Callout>
+
+## Prerequisites
+
+- **Linux** (AMD64 or ARM64) or **macOS** on Apple silicon, see
+  [System Requirements](/docs/agentos/reference/system-requirements).
+- **`sudo`** and the standard shell tools. No Python, jq or package manager is
+  needed, and nothing is downloaded during the installation.
+- **Linux only:** a login screen on **X11**. GDM uses Wayland unless you turn it
+  off, see [Login Screen Not Supported](/docs/troubleshooting/agentos-service#login-screen-not-supported-on-linux).
+  GDM 50 and later (e.g. Ubuntu 26.04) runs its login screen only on Wayland and
+  is not supported.
+
+## Download
+
+One self-extracting `.run` file per platform:
+
+<Cards>
+  <Card title="Linux AMD64 (x86_64)" href="https://files.askui.com/releases/Installer/26.122.368/AskUI-Agent-OS-26.122.368-Service-Installer-Linux-AMD64.run" description="64-bit Linux with an X11 login screen." />
+  <Card title="Linux ARM64" href="https://files.askui.com/releases/Installer/26.122.368/AskUI-Agent-OS-26.122.368-Service-Installer-Linux-ARM64.run" description="ARM-based Linux with an X11 login screen." />
+  <Card title="macOS ARM64" href="https://files.askui.com/releases/Installer/26.122.368/AskUI-Agent-OS-26.122.368-Service-Installer-MacOS-ARM64.run" description="Macs with Apple silicon (M1 or newer)." />
+</Cards>
+
+To look inside before installing, without `sudo`: `--help` lists all options,
+`--license` prints the Terms of Service and `--info` the version and platform.
+
+## Install
+
+A new installation needs a license and the user clients connect with:
+
+```bash
+sudo sh ./AskUI-Agent-OS-26.122.368-Service-Installer-Linux-AMD64.run --accept-license \
+    --license-key <key> --user <name> --password '<password>'
+```
+
+- **`--accept-license`** (`-a`) accepts the Terms of Service. Without it the
+  installer shows them and asks for `y`. Always pass it in scripts.
+- **License:** one of `--license-key`, `--license-file` or
+  `--license-relay-address` with `--license-relay-port`. The installer does not
+  check that the license is valid: with a wrong one AgentOS installs and starts,
+  but its execution engine stops right away.
+- **User:** see [Users](#users).
+
+The installer prints the **certificate fingerprint** of AgentOS at the end.
+Clients that verify the host compare it. It stays the same across upgrades and
+reinstalls.
+
+**macOS only:** macOS asks once to allow **Accessibility** and **Screen
+Recording** for the programs in `/opt/askui/AgentOS/Binaries`. Allow both under
+**System Settings → Privacy & Security**. Without them AgentOS runs but cannot
+see or control the screen. On managed Macs, grant them with an MDM Privacy
+Preferences Policy Control (PPPC) profile.
+
+**macOS only:** the service runs as root and cannot read Desktop, Documents or
+Downloads. The installer refuses an `--install-dir` or a `--license-file` there.
+Running the `.run` from `~/Downloads` is fine.
+
+Only one installation per machine is possible. A second one in another
+`--install-dir` is refused. To change the installed one, see
+[Change the Installation](#change-the-installation).
+
+## Options
+
+Write options as `--option value` or `--option=value`. Options you leave out keep
+their current value, on a new installation their default.
+
+| Option | Meaning |
+| --- | --- |
+| `-a`, `--accept-license` | Accept the Terms of Service without asking. |
+| `--install-dir <dir>` | Installation folder. Default: `/opt/askui/AgentOS`. |
+| `--license-key <key>` | Online license key. |
+| `--license-file <file>` | Offline license file, absolute path. An encrypted file also needs `--license-key`. |
+| `--license-relay-address <address>` `--license-relay-port <port>` | License relay on your network. |
+| `--user <name>` `--password <password>` | The user clients connect with, see [Users](#users). |
+| `--listen-address <ip>` | `127.0.0.1` (default): local connections only. `0.0.0.0`: from the network. |
+| `--listen-port <port>` | Port of the service. Default: `26000`. |
+| `--log-level <level>` | `Debug`, `Verbose`, `Info` (default), `Warning`, `Error`, `Critical` or `Always`. |
+| `--execution-engine-visible 0\|1` | Show the execution engine window. |
+| `--execution-engine-elevated 0\|1` | Run the execution engine with administrative rights. |
+| `--no-start` | Install and configure, but do not start. For preparing an image. |
+| `--uninstall [--purge]` | Remove AgentOS, see [Uninstall](#uninstall). |
+
+```bash
+# Reachable from the network, with debug logs
+sudo sh ./<installer>.run -a --license-key <key> --user <name> --password '<password>' \
+    --listen-address 0.0.0.0 --log-level Debug
+
+# Offline license file
+sudo sh ./<installer>.run -a --license-file /home/admin/agent-os.lic --user <name> --password '<password>'
+
+# License relay
+sudo sh ./<installer>.run -a --license-relay-address 10.0.0.5 --license-relay-port 8080 \
+    --user <name> --password '<password>'
+```
+
+With `--listen-address 0.0.0.0`, open the port in your firewall (ufw, firewalld)
+yourself. The installer does not change firewall rules.
+
+The Windows-only features, CTRL+ALT+DEL and session transfer on RDP disconnect,
+are not available.
+
+## Users
+
+Clients connect to AgentOS with a user name and a password. These are users of
+AgentOS, not accounts of the operating system.
+
+- **Name:** 1 to 64 characters out of `A-Z`, `a-z`, `0-9`, `.`, `_` and `-`.
+- **Password:** 16 to 64 characters, not the user name. Put it in single quotes
+  so the shell does not change it.
+- **Shell history:** a password on the command line ends up there. Start the
+  command with a space (bash with `HISTCONTROL=ignorespace`), or read it from a
+  file: `--password "$(cat /root/agent-os-password)"`.
+- **Upgrade or reinstall:** `--user` and `--password` can be left out when
+  AgentOS has users. Given again, they add a user or set a new password.
+
+AgentOS stores only a hash of the password. Manage the users after the
+installation with `agent-os-service`, no restart needed:
+
+```bash
+sudo agent-os-service config -ShowUsers System
+sudo agent-os-service config -AddUser System -User <name>    # type the password, then Enter
+sudo agent-os-service config -RemoveUser System -User <name>
+sudo agent-os-service config -ShowHostFingerprint System
+```
+
+`-AddUser` on an existing user sets a new password.
+
+## Change the Installation
+
+The installer puts `agent-os-service` into `/usr/local/bin`. Every change needs
+`sudo`.
+
+**Restart AgentOS.** It reads its settings when it starts:
+
+```bash
+sudo agent-os-service config -StopHost System
+sudo agent-os-service config -StartHost System
+```
+
+**Change a setting.** Run the `.run` again with only the options to change, for
+example `--log-level Debug`. Options you leave out keep their value.
+
+**Set the license**, then restart AgentOS:
+
+```bash
+sudo agent-os-service config -LicenseKey <key>
+```
+
+Or `-LicenseFile <file>`, or `-LicenseRelayAddress <address> -LicenseRelayPort <port>`.
+
+**Check the installation:**
+
+```bash
+cat /opt/askui/AgentOS/.install-info               # installed version
+systemctl status com.AskUI.AgentOS.Host.service    # Linux
+sudo launchctl list | grep -i askui                # macOS
+```
+
+## Upgrade
+
+There are no automatic updates. To upgrade, run the newer `.run` with `sudo`,
+with no options or with the options to change.
+
+- **Settings and users** are kept.
+- **License:** pass a license option to the upgrade, or set it afterwards, see
+  [Change the Installation](#change-the-installation).
+- **From a version without users** (before 26.113): `--user` and `--password` are
+  required, like on a new installation. Clients have to send them from then on.
+
+The new version is prepared next to the installed one. A wrong option stops the
+upgrade before anything changes. If the new version fails to register or start,
+the previous one is put back and started again.
+
+## Uninstall
+
+```bash
+sudo agent-os-service uninstall            # or: sudo sh ./<installer>.run --uninstall
+sudo agent-os-service uninstall --purge    # also removes the settings
+```
+
+Uninstalling stops and unregisters the service and removes the installation
+folder. The settings stay, so a reinstall gets them back. `--purge` removes them
+too. The logs, the users and the certificate always stay. Remove users with
+`-RemoveUser` before uninstalling.
+
+## Where Things Are
+
+| | Linux | macOS |
+| --- | --- | --- |
+| Installation | `/opt/askui/AgentOS` | `/opt/askui/AgentOS` |
+| Settings | `/var/lib/askui GmbH/AskUI AgentOS/Configuration/` | `/Library/Application Support/askui GmbH/AskUI AgentOS/Configuration/` |
+| Service | `com.AskUI.AgentOS.Host.service` (systemd) | `com.AskUI.AgentOS.Host` (launchd) |
+| AgentOS logs | `/root/.local/share/askui GmbH/AskUI AgentOS/Logs/` | `/var/root/Library/Application Support/askui GmbH/AskUI AgentOS/Logs/` |
+| Users and certificate | `/root/.local/share/askui GmbH/AskUI AgentOS/Authentication/` | `/var/root/Library/Application Support/askui GmbH/AskUI AgentOS/Authentication/` |
+| Installer logs | `/tmp/AskUI-AgentOS-Installer-<time>.log` | `/tmp/AskUI-AgentOS-Installer-<time>.log` |
+
+The installer exits with `0` when done, `1` when it failed and restored the
+previous state, and `2` on invalid options, with nothing changed. For errors,
+see [AgentOS service issues](/docs/troubleshooting/agentos-service#linux-and-macos).
