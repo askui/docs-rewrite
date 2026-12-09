@@ -125,7 +125,7 @@ no base URL field and no protocol to change.
 | Field | Required | Notes |
 | --- | --- | --- |
 | **API key** | Required | An Anthropic key from the [Anthropic console](https://console.anthropic.com/settings/keys), or an OpenAI key from the [OpenAI platform](https://platform.openai.com/api-keys). |
-| **Model** | Required | A Claude model id on Anthropic, e.g. `claude-sonnet-5-5`. A model id from OpenAI's [model list](https://platform.openai.com/docs/models) on OpenAI, e.g. `gpt-5.4`. |
+| **Model** | Required | A Claude model id on Anthropic, e.g. `claude-sonnet-5-5`. A model id from OpenAI's [model list](https://platform.openai.com/docs/models) on OpenAI, e.g. `gpt-6.1-terra`. |
 
 If you saved Anthropic's own API on **Other** with a blank base URL before, that
 setup now opens on the **Anthropic** provider and keeps working unchanged. An
@@ -140,7 +140,7 @@ Anthropic- or OpenAI-compatibly and use **Other**, or
 ## Name the model
 
 Enter the provider's **Model** id, e.g. `claude-sonnet-5-5` or
-`Qwen/Qwen3-VL-235B-A22B-Instruct`. It is required.
+`Qwen/Qwen4-35B-A3B`. It is required.
 
 The **protocol** is picked for you, and the form shows which one and why:
 
@@ -192,15 +192,15 @@ sections to keep them. They apply to every AskUI Inference model.
   model with vision works; ids come from Anthropic's
   [model list](https://docs.anthropic.com/en/docs/about-claude/models/overview).
   Newer Claude generations also use adaptive thinking automatically.
-- **GPT-5.4 models**: supported through the OpenAI-compatible protocol:
-  `gpt-5.4`, `gpt-5.4-mini` and `gpt-5.4-nano`, on the **OpenAI** provider or
+- **GPT-6 models**: supported through the OpenAI-compatible protocol:
+  `gpt-6.2-sol`, `gpt-6.1-terra` and `gpt-6-luna`, on the **OpenAI** provider or
   via OpenRouter on **Other**. They see screenshots and call tools, so they drive a UI,
   they're just not the path AskUI tests against.
 - **Gemini vision models**: `gemini-2.5-pro`, `gemini-3-pro-preview` and
   the Flash variants work the same way: on the **Vertex AI** tab
   (`google/gemini-2.5-flash`), or through any gateway that exposes them
   OpenAI-compatibly (OpenRouter, or your own proxy).
-- **Self-hosted VLMs**: a screen-capable model such as `Qwen/Qwen3-VL-…` on
+- **Self-hosted VLMs**: a screen-capable model such as `Qwen/Qwen4-35B-A3B` on
   AskUI AirGap Hosting, which keeps screenshots inside your own network.
 - **What won't work**: text-only models, and models without tool/function
   calling. Every action the agent takes is a tool call on a screenshot;
