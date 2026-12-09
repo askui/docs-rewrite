@@ -495,6 +495,7 @@ A test the run never finished is `BLOCKED`, with the reason.
 | `3` | Environment or configuration error: missing or rejected credentials; a project, target, or plan that cannot be read; a custom tool that does not compile; a device that cannot be reached; a test that declares several platforms; a profile the CLI cannot run; an unset `${VAR}`; a start URL that does not load; a provisioned device that AskUI Desktop holds. | the pipeline author |
 | `4` | No tests ran: the selection was empty, or the runner failed before any test counted. | the pipeline author |
 | `5` | No test failed, but at least one is `UNCLEAR`, `BROKEN`, or `BLOCKED` (a setup that did not pass blocks its tests), or the runner failed after tests were counted. | the bench or test owner |
+| `6` | The project reached the monthly [usage limit](/docs/extending/usage-limit) in effect on your own model, the project's or your personal one, so the run did not start. Raise `usageLimit.monthlyUsd` in the scope the message names, or wait for the next month. | the budget owner |
 | `130` | Canceled (Ctrl+C). The results written so far are kept. | whoever pressed Ctrl+C |
 
 A usage error or a configuration error ends the CLI before the first model

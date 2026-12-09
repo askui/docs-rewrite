@@ -165,6 +165,13 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
     "Dreaming for this project" section with its switch is shown, then call `save_screenshot[desktop-utils-dreaming]`. Do NOT turn
     Dreaming on, click "Analyze now", or change any field.
 
+15e2. Switch to the **Usage limit** section. Wait until the "Monthly limit for
+    this project" section (the checkbox "Enforce a monthly usage limit for
+    this project" with the amount field below it, and the line "This month on
+    this computer: …") is shown, then call
+    `save_screenshot[desktop-utils-usage]`. Do NOT tick the checkbox or enter
+    an amount: each change is saved at once.
+
 15f. Open the **Runs** page. In the page header, click **Generate Management
     Report**. The **Management report** editor opens as a page at "Step 1 of 2".
     Click the **90 days** preset so the range includes the demo run from step 1.
