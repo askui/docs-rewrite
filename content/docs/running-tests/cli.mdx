@@ -109,6 +109,7 @@ nothing ran, so the pipeline never shows green for nothing.
 | `--cache on\|off` | the Project's setting, else off | Trajectory caching for this run. See [Caching](#caching). |
 | `--cache-dir <dir>` | `<project>/.askui_cache` | Folder of the recorded trajectories. |
 | `--cache-set <name>=<value>` | the Project's setting | One caching setting for this run. Repeatable. |
+| `--prompt <text>` | none | A prompt for the agent in this run only, such as which build of the app to test. The Project's rules still take precedence. The run records it. |
 
 ## Choosing the device
 
@@ -294,6 +295,9 @@ what it runs or which exit code it returns.
 
 These options work before or after `run`. `--ci` with `--interactive`, and
 `--verbose` with `--quiet`, are usage errors. Errors always go to stderr.
+
+The first line of a run is `Run folder: <name> (<path>)`. A script reads the
+run's results from that folder.
 
 ## Signing in
 

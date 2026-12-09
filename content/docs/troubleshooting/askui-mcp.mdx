@@ -57,4 +57,8 @@ The agent names the reason. The usual ones:
 - **Not signed in**: run `askui login`, or set up a license or your own model
   in AskUI Desktop. The agent's runs use the CLI's sign-in.
 - **A device is busy**: a run that holds the device is named. Wait until it
-  ends, or stop it.
+  ends, or stop it. Or let the agent queue the run: it then starts when the
+  device is free.
+
+To see which run service answers, ask the agent. It names the run service's
+version, how many runs it holds, and what a new run would do there.
