@@ -22,7 +22,8 @@ open them.
 
 1. Open the **Runs** page.
 2. Pick the run in the sidebar, newest first, one entry per run with its
-   pass tally. Each entry is named after the plan it ran, or after its
+   tally: each outcome's icon with its count, for example ✓ 20 ⚠ 3 ✕ 4.
+   Hover over a count to read it in words ("20 passed"). Each entry is named after the plan it ran, or after its
    tests (`login_test +2 more`); a run that failed during setup still
    carries the names of the tests it was started for. A run in progress
    sits under **Running**, and moves into the history the moment it
@@ -40,6 +41,16 @@ open them.
 **Open in file manager** in the right-click menu of a test jumps to its
 files on disk, the run's folder is one level up.
 
+On a window 1440 px wide or more, the **Test file** column beside the report
+shows the test file behind the open report. **Hide details** (the button in its
+header) puts it away, and **Details** in the page header brings it back. On a
+narrower window, **Details** opens it as a drawer.
+
+Below 1024 px the sidebar closes. A run picker above the page header then picks
+the run, and for a past run what of it to read: its conversation log, summary
+report or a test. The arrow buttons beside it (**Newer run**, **Older run**)
+step through the runs.
+
 ## Results and execution reports
 
 Each test has two things:
@@ -53,18 +64,29 @@ Each test has two things:
   test's conversation. It explains the result and never changes it.
 
 The recorded results also decide whether the whole run passed. A run
-passes when every counted test passed (`PASSED` or `WARNING`) and the run
-reached every test it was started for. A test the run never reached fails
-the run, and its result line ends with `· N not executed`. An error in the
-conversation does not fail the run by itself, because the agent may have
-recovered from it, for example by retrying a model request. The result line
-then ends with `· error logged:` and the error's first line. A run without
-any recorded result fails, with the error's text or with
+passes when no test `FAILED` and every counted test is conclusive: `PASSED`,
+`WARNING`, or `SKIPPED`. A run where every test was `SKIPPED` passes, because
+"not available" is a result. A test that is `UNCLEAR`, `BROKEN`, or
+`BLOCKED` keeps the run from passing, so a setup that did not pass does
+too: it blocks its tests. What
+each status means: [Test statuses](/docs/results/test-statuses).
+
+The run's result line counts its tests, for example
+`6 passed · 1 failed · 0 broken · 1 unclear · 1 blocked · 21 skipped`.
+Passed, failed, and broken always appear, every other status only when a
+test ended with it. In a run from an earlier version, a test the run never
+reached still fails the run, and the line ends with `· N not executed`.
+
+An error in the conversation does not fail the run by itself, because the
+agent may have recovered from it, for example by retrying a model request.
+The result line then ends with `· error logged:` and the error's first line.
+A run without any counted test fails, with the error's text or with
 `No tests ran — …`.
 
 Whether a test gets a report depends on the **Create report** setting under
 [Extending → Reporting](/docs/extending/reporting#create-report): always,
-only for failed or broken tests, or never. A
+only for failed or broken tests (`FAILED`, `UNCLEAR`, or `BROKEN`), or
+never. A
 [test plan](/docs/writing-tests/plans#build-a-plan) can override it for its
 runs.
 
@@ -115,9 +137,7 @@ Each report costs model tokens. The costs are written into the reports:
 
 ## Management Report
 
-With no test selected, the report pane on the right shows **No test
-selected**, a small **or**, and a **Generate Management Report** button.
-The button creates a [Management Report](/docs/results/management-report):
+**Generate Management Report** in the page header creates a [Management Report](/docs/results/management-report):
 one PDF over the runs in a date range.
 
 You can keep several runs open at once, for example to compare two runs.
@@ -145,12 +165,15 @@ Once history grows past a screen, search it instead:
   - **Kind**: plan run, test run.
   - **Trigger**: only the triggers your history actually holds are offered.
     A project that has never had a scheduled run gets no Scheduled box.
-  - **Outcome**: passed, failures, broken, warnings. These are not
-    alternatives, a run is found by every box that is true of it: one that
-    passed *with* warnings answers to Passed and Warnings, and one holding
-    both a failed and a broken test answers to Failures and Broken.
-    Failures and Broken are apart because they are different problems: a
-    failed test made its check and lost, a broken one never got that far.
+  - **Outcome**: Passed, Failures, Broken, Warnings, Unclear,
+    Blocked, Skipped. These are not alternatives, a run is found by every
+    box that is true of it: one that passed *with* warnings answers to
+    Passed and Warnings, and one holding both a failed and a broken test
+    answers to Failures and Broken. Each status has its own box because
+    each leads to different work: a failed test found a defect, an
+    unclear, broken, or blocked one found nothing, each for its own
+    reason, and a skipped one found its feature not available
+    ([Test statuses](/docs/results/test-statuses)).
 
   Ticking several boxes in one group widens it, "any of these". Different
   groups narrow each other, and so does the search text.
@@ -174,7 +197,8 @@ Right-click a run in the sidebar:
   it repeats the run, not the plan. It appears in the history as
   `<plan> (Rerun)`.
 - **Rerun only failed** runs only the tests of that run whose result was
-  FAILED or BROKEN, as a single run on the device it used. For a test plan
+  `FAILED`, `UNCLEAR`, `BROKEN`, or `BLOCKED`, as a single run on the
+  device it used. For a test plan
   it appears as `<plan> (Rerun Failed)`. It is greyed out, with the reason,
   when nothing failed or when none of the failed tests' files can be found.
 

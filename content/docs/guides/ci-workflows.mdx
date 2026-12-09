@@ -164,8 +164,11 @@ jobs:
 ### macOS Runner Hosted by GitHub
 
 The same job on `macos-latest`. The job copies the app from the disk image
-and links `askui` into `~/.local/bin`, as **Settings → This machine →
-Command line → Add to PATH** does in the app.
+and links `askui` into `~/.local/bin`, as **Settings → General →
+AskUI CLI → Add to PATH** does in the app.
+
+`macos-latest` runs on Apple Silicon. On an Intel Mac runner, download
+`AskUI-Desktop-${ASKUI_DESKTOP_VERSION}-Installer-Mac-X64.dmg` instead.
 
 ```yaml title=".github/workflows/askui.yml"
 name: AskUI tests (macOS, GitHub-hosted)
@@ -468,10 +471,13 @@ steps:
 
 The exit code of `askui run` says who acts:
 
-- **`1`**: a test failed or broke, or a setup failed. The run report in the artifact shows why.
+- **`1`**: a test failed: a proven defect. The run report in the artifact shows why.
 - **`3`**: the runner or the project is wrong: missing or rejected
   credentials, an unset `${APP_URL}`, a device that cannot be reached. No
   test ran, so there is no `junit.xml`, and the publish step is skipped.
 - **`4`**: no test ran, for example an empty plan.
+- **`5`**: no test failed, but a test is unclear, broken, or blocked,
+  for example by a setup that did not pass. The bench or the test needs a look; the run
+  report shows which ([Test statuses](/docs/results/test-statuses)).
 
 All codes: [Exit codes](/docs/running-tests/cli#exit-codes).
