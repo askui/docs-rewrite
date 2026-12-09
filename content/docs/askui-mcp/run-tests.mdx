@@ -1,13 +1,13 @@
 ---
 icon: Play
-title: Run tests from an AI agent
+title: Run tests
 description: Ask an AI agent to run your AskUI tests, follow the run and read its result through AskUI MCP.
 ---
 
 An AI agent with [AskUI MCP](/docs/askui-mcp) can run your tests for you. You ask
 in your own words, for example "Run the smoke plan of my shop project". The agent
 starts the run, follows it and tells you the result. To test a feature you are
-building, see [Test as a developer](/docs/running-tests/as-a-developer).
+building, see [Test as a developer](/docs/cli/as-a-developer).
 
 ## Before you start
 
@@ -34,7 +34,7 @@ on the **Runs** page, where it shows **MCP** as its source and the client's name
 Some facts hold only for one run, for example which build of your app to test,
 or the process to attach to. Tell the agent, and it gives them to the AskUI agent
 of that run as a prompt. The project's rules still take precedence. The run
-records the prompt with its result. The [CLI](/docs/running-tests/cli) takes the
+records the prompt with its result. The [CLI](/docs/cli/reference) takes the
 same prompt with `--prompt`.
 
 ## When a device is busy

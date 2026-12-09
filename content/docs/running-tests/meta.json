@@ -1,1 +1,1 @@
-{ "title": "Running Tests", "icon": "CirclePlay", "pages": ["index", "as-a-developer", "scheduling", "install-cli", "cli", "cli-configuration"] }
+{ "title": "Running Tests", "icon": "CirclePlay", "pages": ["index", "scheduling"] }

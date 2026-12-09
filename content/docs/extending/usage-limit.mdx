@@ -123,7 +123,7 @@ user's settings on that machine:
 
 - **From 80 %** it prints a `Warning:` line before the run.
 - **At the limit** it does not start the run and exits with
-  [code 6](/docs/running-tests/cli#exit-codes). The message names the setting to
+  [code 6](/docs/cli/reference#exit-codes). The message names the setting to
   raise. At the project's limit:
 
   ```text
@@ -154,4 +154,4 @@ askui config set usageLimit.enabled false --scope project
 counts only while its `usageLimit.enabled` is `true`. So does a limit from
 environment variables: a pipeline sets both `ASKUI_USAGELIMIT__ENABLED=true` and
 `ASKUI_USAGELIMIT__MONTHLYUSD=<amount>`, and that limit counts as the project's. See
-[Configure the CLI](/docs/running-tests/cli-configuration#usage-limit).
+[Configure the CLI](/docs/cli/configure#usage-limit).

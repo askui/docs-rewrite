@@ -57,7 +57,7 @@ A setup whose act crashes did not pass either, even when it recorded
 Setups and teardowns are not counted as tests. A setup that did not pass
 still changes the run's result through the tests it blocks: they are
 `BLOCKED`, so the run does not pass, and the
-[CLI](/docs/running-tests/cli#exit-codes) exits with `5` unless a test
+[CLI](/docs/cli/reference#exit-codes) exits with `5` unless a test
 failed. A setup's
 `SKIPPED` or warning and every teardown result appear in the summary but
 never count, so they never change the pass rate. The
