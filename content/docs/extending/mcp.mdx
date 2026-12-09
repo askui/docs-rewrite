@@ -11,7 +11,8 @@ a custom tool. Register it; its tools join the agent's toolbox.
 ## Add a server
 
 1. Open **Extending → MCP Servers**.
-2. Click **Add MCP**. The dialog **Add MCP server** opens.
+2. Click **Add MCP**. **Add MCP server** opens as a page: on a wide window
+   beside the list, otherwise in its place.
 3. Enter **Name**, **URL** (SSE or HTTP), and optional **Headers**, one per
    line, e.g. `Authorization: Bearer ${MCP_TOKEN}`.
 4. Leave **Runs go on without this server when it cannot be connected** checked,
@@ -67,9 +68,9 @@ listed as not run, and the CLI exits with code `3`.
 
 ## Edit a server
 
-Click the pencil next to a registered server to change its **Name**, **URL**,
-**Headers**, or whether runs go on without it. The dialog opens with the current values; **Edit server**
-saves them and checks the connection again, **Cancel** leaves the server as
+Click a registered server's row, or the pencil next to it, to change its
+**Name**, **URL**, **Headers**, or whether runs go on without it. The editor opens with the current values;
+**Save server** saves them and checks the connection again, **Cancel** leaves the server as
 it was. Editing keeps the server's on/off state.
 
 ## Remove a server

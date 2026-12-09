@@ -19,10 +19,14 @@ describes how to reach one. Connected profiles appear in every test's
 | **Windows Desktop** | This machine's desktop via AgentOS, native applications |
 | **Chrome Browser** | A local Chrome window the app launches itself, web tests |
 | **Pixel 9** | An Android emulator, created and booted by the app |
-| **Connect / Start** | The green button on each card. Opens the session. Green dot = ready. Tests only run on connected devices |
-| **▾** (the arrow on the green button) | Opens every other action of the device: **Probe**, **Force Restart**, **Edit**, **Delete**, and the machine's own actions |
-| **Probe** (in the ▾ menu) | Checks reachability without connecting |
+| **Connect / Start** | The button on each row. Opens the session. The row's status then reads **connected**. Tests only run on connected devices |
+| **▾** (the arrow beside **Connect** or **Start**) | Opens every other action of the device: **Probe**, **Force Restart**, **Edit**, **Delete**, and the machine's own actions |
+| **Probe** (in the ▾ menu) | Checks reachability without connecting. Greyed out while the device shows **Set up** or **Not available**: there is nothing to reach yet, and hovering it says why |
 | **Force Restart** (in the ▾ menu, Local and AskUI Companion profiles only) | After a failed Connect: stops the standalone AgentOS controller on this PC and starts a fresh one, see [Remote computer](/docs/devices/remote-computer#restart-the-controller-on-this-pc) |
+
+Click a row to open the device's editor. A connected device opens only after you
+disconnect it; **Edit** in its **▾** menu says so. Drag a row by its handle to change
+the order of the list, while the search field is empty.
 
 A new project starts with a **Local** profile (this machine) and, where the
 machine supports it, a ready-made **Android Emulator** profile. Deleted
@@ -30,18 +34,27 @@ defaults stay deleted.
 
 ## Create a profile
 
-1. Click **Add device**.
-2. Pick the kind.
-3. Enter a name and the kind's fields. The optional **Prompt** field holds
-   what the agent gets told about this device on every run, quirks the
-   screen doesn't show ("always execute on display 1"). A
-   [Multiple devices](/docs/devices/multiple-devices) profile passes on each
-   device's prompt as well, under the device's name.
-4. Click **Add device**, then **Connect** the new card.
+1. Click **Add device**. The editor opens as a page: on a wide window beside
+   the device list, otherwise in its place.
+2. Under **What should the agent control?**, pick the kind.
+3. Fill in the editor's tabs:
+   - **General**: the **Name** and an optional **Description**.
+   - **Connection**: how the agent reaches the device, for example host and port.
+   - **Provisioning**: what AskUI creates for the device, such as an emulator.
+   - **Agent prompt**: the optional **Prompt**, what the agent gets told about
+     this device on every run, quirks the screen doesn't show ("always execute
+     on display 1"). A [Multiple devices](/docs/devices/multiple-devices) profile passes on
+     each device's prompt as well, under the device's name.
+   - **Timeouts**: how long each step may take before it counts as failed.
+4. Click **Add device**, then **Connect** the new row.
+
+**Device type** at the editor's bottom goes back to the kinds. **Cancel** closes
+the editor; with unsaved changes it asks first. Opening another device while the
+editor holds unsaved changes asks the same.
 
 <img
   src="/docs-rewrite/screenshots/desktop-add-profile.png"
-  alt="The Add device dialog with the device-kind picker"
+  alt="The Add device editor with the device-kind picker"
   className="mt-4 max-w-full rounded-md border border-fd-border shadow-sm"
 />
 
@@ -49,10 +62,10 @@ defaults stay deleted.
 | --- | --- | --- |
 | [**Remote computer**](/docs/devices/remote-computer) | Any machine running [AgentOS](/docs/agentos), host, port, display | Test on a dedicated machine instead of your own |
 | [**Web browser**](/docs/devices/web-browser) | Local browser session, Chromium, Firefox, or WebKit | Optional start URL, headless |
-| [**Android emulator**](/docs/devices/android-emulator) | Virtual device on this machine | **An Android emulator** in the dialog; device type + Android version, created on first Start |
+| [**Android emulator**](/docs/devices/android-emulator) | Virtual device on this machine | **An Android emulator** in the kind picker; device type + Android version, created on first Start |
 | [**iOS simulator**](/docs/devices/ios-simulator) | Apple simulator | macOS only, greyed out on Windows |
-| [**Multiple devices**](/docs/devices/multiple-devices) | Devices you already added, of any kind, under one agent | **Advanced setups** in the dialog; the test names the device per step ("on the server …, on the Android phone …"), the agent switches between them |
-| [**Android phone**](/docs/devices/android-phone) | A physical device via USB or wireless | **An Android device** in the dialog lists the phones `adb` sees, **Add as device** adds one; also from the **Android devices** list below |
+| [**Multiple devices**](/docs/devices/multiple-devices) | Devices you already added, of any kind, under one agent | **Advanced setups** in the kind picker; the test names the device per step ("on the server …, on the Android phone …"), the agent switches between them |
+| [**Android phone**](/docs/devices/android-phone) | A physical device via USB or wireless | **An Android device** in the kind picker lists the phones `adb` sees, **Add as device** adds one; also from **Discovered on this machine** below |
 | [**iPhone via AskUI Companion**](/docs/devices/askui-companion) | A physical iPhone behind an AskUI Companion | **Advanced setups** → **A device via Remote Companion Controller**; needs the AskUI Companion from AskUI and AssistiveTouch on the iPhone |
 
 Each kind has its own page with the exact fields and setup.
@@ -65,10 +78,10 @@ button where **Connect** or **Start** sits reads one of four things:
 **Checking…** — AskUI Desktop is still looking for the device's tools, for a
 moment after the page opens.
 
-**Set up** — something is missing. The dialog lists the device's setups in the
-order they install, installs the next one with one click, and shows the manual
-steps with the exact commands if you prefer to do it yourself. Nothing downloads
-before you click.
+**Set up** — something is missing. The device's setup opens. It lists the
+device's setups in the order they install, installs the next one with one click,
+and shows the manual steps with the exact commands if you prefer to do it
+yourself. Nothing downloads before you click.
 
 **A reason instead of a button** — the device cannot run on this computer, for
 example an iOS simulator in a Project opened on Windows.
@@ -80,7 +93,10 @@ What each kind needs on this computer:
 **Web browser** — the browser build of its engine (Chromium, Firefox or WebKit),
 downloaded once and shared by every Project.
 
-**This computer's desktop** — [AgentOS](/docs/agentos).
+**This computer's desktop** — [AgentOS](/docs/agentos). AgentOS is not yet
+available for Intel Macs, so on an Intel Mac **Get AgentOS** and **This
+computer** stay disabled, see
+[What works on an Intel Mac](/docs/get-started/install-desktop#what-works-on-an-intel-mac).
 
 **Android phone** — `adb`, from Google's Android platform-tools, see
 [Android phone](/docs/devices/android-phone#no-adb-on-this-computer).
@@ -91,22 +107,22 @@ downloaded once and shared by every Project.
 **iOS simulator** — Xcode and `idb_companion`, on a Mac, see
 [iOS simulator](/docs/devices/ios-simulator).
 
-The same setups have their own rows under **Settings → This machine**, one card
-per kind of device: **Web**, **Computer**, **Android** and **iOS Simulators**.
+The same setups have their own rows under **Settings → AgentOS**, one tab per
+kind of device: **Computer**, **Android**, **iOS** and **Web**.
 **Set up** there installs the same thing the device row does, and a setup
 started in one place shows its progress in the other. **Remove** appears only
 for what AskUI Desktop installed itself; a tool you installed yourself is never
 removed.
 
-## Android devices (discovery)
+## Discovered on this machine
 
-The **Android devices** section lists what `adb` sees: USB-connected phones
-(USB debugging enabled) and already-running emulators. **Add as profile**
-turns a discovered device into a regular profile, see
-[Android phone](/docs/devices/android-phone). For a wireless device, enter
-its `ip:port` and click **Connect wireless**. Without `adb` the list stays
-empty; the Add-device dialog's **An Android device** entry says so, and
-**Settings → This machine → Android** installs it.
+The **Discovered on this machine** section lists emulators, VMs and phones that
+are not a device in this project yet: USB-connected phones (USB debugging
+enabled) and Android emulators. **Adopt** adds one as a device, see
+[Android phone](/docs/devices/android-phone). AskUI Desktop can start and stop
+an adopted emulator, and never deletes it. The refresh button next to the
+heading looks again. Without `adb` no phone appears; **Add device** → **An Android
+device** says so, and **Settings → AgentOS → Android** installs it.
 
 ## How a test picks its device
 
@@ -127,3 +143,8 @@ keep working.
 (and, for a Multiple devices profile, each device's).
 Colleagues get the same device list and only connect. See
 [How a Project is organized](/docs/projects).
+
+Each profile needs its own `id`. When a hand edit or a merge gives two profiles
+the same one, the Devices page shows **Duplicated ID. Should we fix this for
+you?** and refuses to connect either until you click **Fix it**, see
+[Run stops with "has the same id as"](/docs/troubleshooting/run-failures#run-stops-with-has-the-same-id-as).

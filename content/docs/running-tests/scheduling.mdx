@@ -1,11 +1,11 @@
 ---
 title: Scheduling
-description: Run a test or plan automatically, daily at a time or every N minutes, while AskUI Desktop is open.
+description: Run a test or plan automatically, daily at a time, every N minutes or when watched files change, while AskUI Desktop is open.
 ---
 
 A schedule runs a test or [test plan](/docs/writing-tests/plans)
-without you pressing Run. A test runs on the device profile you pick in
-the dialog; a plan runs on the device recorded in the plan. A scheduled run
+without you pressing Run. A test runs on the device profile you pick for
+the schedule; a plan runs on the device recorded in the plan. A scheduled run
 whose device is busy [queues silently](/docs/running-tests#if-it-cant-start-right-away)
 and starts when the device is free.
 
@@ -33,33 +33,80 @@ to run**. The Dashboard shows the next few upcoming schedules at a glance.
 
 ## Create a schedule
 
-1. Open the test on the **Tests** page (or the plan on **Test Plans**).
-2. Click the alarm-clock button, the **Scheduled runs** dialog opens,
-   prefilled with this file.
+1. Open the test on the **Tests** page and click **Configure triggers** (the
+   lightning button). For a plan on **Test Plans**, open the **▾** menu beside
+   its **Run** button and click **Triggers**. **Triggers for** the file opens as
+   a page.
+2. Under **Add a trigger**, keep the **Trigger type** **Clock — on a
+   schedule**.
 3. Pick the **Device profile** (for a plan this step disappears, the
    plan's own devices are used).
 4. Pick the **Cadence**: **Daily at a time** (with weekdays) or
    **Every N minutes**.
-5. Click **Add schedule**.
+5. Click **Add trigger**. It is saved at once and shows in the list above.
+   Add more triggers the same way, then click **Done**.
 
 <img
   src="/docs-rewrite/screenshots/desktop-schedule-dialog.png"
-  alt="The Scheduled runs dialog with device profile, cadence, and the project's schedule list"
+  alt="The Triggers page with the file's schedule list and the Add a trigger form"
   className="mt-4 max-w-full rounded-md border border-fd-border shadow-sm"
 />
 
-The dialog lists every schedule in the project with its last outcome, the
+The page lists the file's schedules, each with its last outcome, the
 run's results, or why it was skipped (e.g. the device could not connect).
 Schedules live in the project's `schedules.json`. A due schedule never
 double-fires, even when a run outlasts its interval.
 
 ## Pause or delete a schedule
 
-The dialog lists every schedule in the project:
+The page lists the file's schedules:
 
 1. Untick the **on** checkbox to pause a schedule, it stays configured but
    stops firing (the row dims).
-2. Click the trash button (**Delete schedule**) to remove it.
+2. Click the pencil (**Edit trigger**). The trigger loads into the form,
+   now titled **Edit trigger**. Change its cadence or device and click
+   **Save changes**, or **Cancel**.
+3. Click the trash button (**Delete trigger**) and confirm to remove it.
 
-There is no edit: to change the cadence or device, delete the schedule and
-add it again.
+## Run When a File or Folder Changes
+
+A **File trigger** starts a test plan when files it watches change on disk,
+for example when an export or a build drops new files into a folder. Like a
+schedule, it fires only while AskUI Desktop is open.
+
+1. On **Test Plans**, open the **▾** menu beside the plan's **Run** button
+   and click **Triggers**.
+2. Under **Add a trigger**, set **Trigger type** to **Files — when a watched
+   file or folder changes**.
+3. Under **Watched files and folders**, click **Add folder…** or
+   **Add file…** and pick it in your system's dialog.
+   A folder counts as changed when any file inside it, at any depth, is added,
+   changed or deleted. Add as many entries as you need, one per line.
+4. Pick **Fire when**: **Any watched file or folder changes**, or **All
+   watched files and folders have changed**. With All, the plan starts once
+   every entry that is switched on has changed since the last run, in any
+   order.
+5. Click **Add trigger**. It is saved at once and shows in the list above.
+   The plan's row shows **File trigger**.
+
+Files that already exist when you add an entry never start a run. Only
+changes made after that count. The trigger checks for changes every 30
+seconds.
+
+### Manage the Watched Files and Folders
+
+Each line shows the file or folder's name, with its full path below it.
+
+- **Pencil**: picks another file or folder in its place. On Windows, the
+  dialog opens with the current entry selected.
+- **Switch**: pauses the entry without removing it. A change made while an
+  entry is paused never starts a run, even after you switch it back on.
+- **Trash**: removes the entry.
+
+When you edit a File trigger that already exists, each of these changes is
+saved at once, so **Done** keeps exactly what the list shows.
+
+A run started by a File trigger shows a folder icon in the **Runs** list. Its
+tooltip names the files or folders that changed. Watched paths are absolute,
+so a teammate who opens the project on another computer sees the entries,
+but they start nothing until those paths exist there.
