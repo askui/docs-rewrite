@@ -1,0 +1,76 @@
+---
+icon: Play
+title: Run tests
+description: Ask an AI agent to run your AskUI tests, follow the run and read its result through AskUI MCP.
+---
+
+An AI agent with [AskUI MCP](/docs/askui-mcp) can run your tests for you. You ask
+in your own words, for example "Run the smoke plan of my shop project". The agent
+starts the run, follows it and tells you the result. To test a feature you are
+building, see [Test as a developer](/docs/cli/as-a-developer).
+
+## Before you start
+
+- AskUI MCP is on, and your client is activated. See [AskUI MCP for AI agents](/docs/askui-mcp).
+- The project has the tests, and a test plan or a device to run them on. See
+  [Running tests](/docs/running-tests).
+
+## What the agent does
+
+1. The agent starts a test plan, or tests or folders. It names the devices to run
+   on, or lets a plan use its own devices. AskUI starts one run per device and
+   test or folder. Several tests or folders run in the order you name them, one
+   after the other on a device.
+2. The run goes to the run service. If the run service is not running, AskUI starts it.
+3. The agent follows the run step by step until it ends. It can also wait for the
+   end, up to a minute per question, instead of asking again and again.
+4. The agent reads the result and the report, and tells you what passed and what failed.
+
+The run goes on when the agent's session ends. You can follow it in AskUI Desktop
+on the **Runs** page, where it shows **MCP** as its source and the client's name.
+
+## Tell the run something it needs
+
+Some facts hold only for one run, for example which build of your app to test,
+or the process to attach to. Tell the agent, and it gives them to the AskUI agent
+of that run as a prompt. The project's rules still take precedence. The run
+records the prompt with its result. The [CLI](/docs/cli/reference) takes the
+same prompt with `--prompt`.
+
+## When a device is busy
+
+A device runs one run at a time. When another run holds the device, the agent is
+told which run that is. It can then wait in the run service's queue behind that
+run. The queued run shows **Pending** with the reason it waits, and starts when
+the device is free. Without the queue, the start is refused, and nothing runs.
+
+## How a run ended
+
+The agent tells you how the run ended:
+
+- **Completed**: the run went through. Its result says which tests passed and
+  which failed.
+- **Failed**: the run started, but stopped before its tests had a result. The
+  agent tells you what stopped it.
+- **Rejected**: the run never started, because something it needs was missing,
+  such as a sign-in or a connected device. The agent tells you what it was.
+- **Canceled**: someone stopped the run.
+
+A run whose folder records no end stopped before it ended, because the run
+service or its worker stopped. Start it again. If it happens again, see
+[AskUI MCP troubleshooting](/docs/troubleshooting/askui-mcp).
+
+## Stop a run
+
+Ask the agent to stop the run. It stops a queued or a running run, also one that
+someone else started. You can also stop the run on the **Runs** page.
+
+## Read the result later
+
+A finished run stays in the project. Ask the agent for the result of an earlier
+run, or open it on the **Runs** page. To keep a report as a file, ask the agent to
+[save the run's report](/docs/results/export) as PDF, JSON or JUnit XML.
+
+## If a run does not start
+
+See [AskUI MCP troubleshooting](/docs/troubleshooting/askui-mcp).

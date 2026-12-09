@@ -163,7 +163,7 @@ Example: a run of 30 tests on a head unit without navigation. 6 passed,
 
 ## Exit codes in CI
 
-The [CLI](/docs/running-tests/cli#exit-codes) turns the statuses into its
+The [CLI](/docs/cli/reference#exit-codes) turns the statuses into its
 exit code, so a pipeline can stop on defects only:
 
 | Exit code | When | What to do |
@@ -173,7 +173,7 @@ exit code, so a pipeline can stop on defects only:
 | `5` | No test failed, but at least one is `UNCLEAR`, `BROKEN`, or `BLOCKED` (a setup that did not pass blocks its tests), or the runner failed. | Fix the test environment, the device profile, or the test. |
 
 A run you cancel with Ctrl+C ends with `130`, whatever the statuses. The
-other exit codes are in the [CLI reference](/docs/running-tests/cli#exit-codes).
+other exit codes are in the [CLI reference](/docs/cli/reference#exit-codes).
 
 In [JUnit XML](/docs/results/export#junit-xml), `FAILED` is a `failure`.
 `UNCLEAR`, `BROKEN`, and `BLOCKED` are an `error`. `SKIPPED`,

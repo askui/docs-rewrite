@@ -10,7 +10,7 @@ publishes `junit.xml` so the CI system shows pass and fail per test. Copy the
 one that matches your CI system and runner into your repository.
 
 [AskUI in CI](/docs/guides/askui-in-ci) explains each step in depth. The
-[CLI reference](/docs/running-tests/cli) has every option.
+[CLI reference](/docs/cli/reference) has every option.
 
 ## Before You Start
 
@@ -36,7 +36,7 @@ Every workflow below expects:
   browser on a runner without a display, use a
   [web browser](/docs/devices/web-browser) profile with **Headless** on. Leave
   the start URL to the pipeline with `${APP_URL}`
-  ([Environment variables in a profile](/docs/running-tests/cli#environment-variables-in-a-profile)):
+  ([Environment variables in a profile](/docs/cli/reference#environment-variables-in-a-profile)):
 
   ```json title="devices.json"
   {
@@ -164,7 +164,7 @@ jobs:
 ### macOS Runner Hosted by GitHub
 
 The same job on `macos-latest`. The job copies the app from the disk image
-and links `askui` into `~/.local/bin`, as **Settings → General →
+and links `askui` into `~/.local/bin`, as **Settings → CLI & MCP →
 AskUI CLI → Add to PATH** does in the app.
 
 `macos-latest` runs on Apple Silicon. On an Intel Mac runner, download
@@ -480,4 +480,4 @@ The exit code of `askui run` says who acts:
   for example by a setup that did not pass. The bench or the test needs a look; the run
   report shows which ([Test statuses](/docs/results/test-statuses)).
 
-All codes: [Exit codes](/docs/running-tests/cli#exit-codes).
+All codes: [Exit codes](/docs/cli/reference#exit-codes).

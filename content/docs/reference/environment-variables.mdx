@@ -13,7 +13,7 @@ description: All environment variables recognised by AskUI Desktop, the CLI, and
 ## Model of a CLI run
 
 The CLI reads these for a run with
-[your own model](/docs/running-tests/cli#model-options). A flag wins over each
+[your own model](/docs/cli/reference#model-options). A flag wins over each
 of them, and so does a setting of AskUI Desktop. `askui run --help` lists them
 under **Environment**. AskUI Desktop reads the two API keys as well, for an
 Anthropic or OpenAI model whose settings hold no key.
@@ -30,7 +30,7 @@ from this variable.
 
 The longest edge of a screenshot sent to the model is no variable: it is the
 provider's setting `providers.<name>.tuning.image.maxEdge`, see
-[CLI configuration](/docs/running-tests/cli-configuration).
+[CLI configuration](/docs/cli/configure).
 
 ## AgentOS connection
 
@@ -47,7 +47,7 @@ ASKUI_GLOBALMODEL__MODELID=claude-opus-5-5 askui run --plan smoke
 
 Every setting has a variable: `ASKUI_` and the setting's key in capitals, with
 `__` between the levels. It wins over the stored value in AskUI Desktop and in
-the CLI. [Configure the CLI](/docs/running-tests/cli-configuration#settings)
+the CLI. [Configure the CLI](/docs/cli/configure#settings)
 lists every setting, and `askui run --help` every variable.
 
 Some settings also answer to an earlier name:
