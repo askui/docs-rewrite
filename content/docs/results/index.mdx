@@ -58,7 +58,8 @@ The recorded results also decide whether the whole run passed. A run
 passes when no test `FAILED` and every counted test is conclusive: `PASSED`,
 `WARNING`, or `SKIPPED`. A run where every test was `SKIPPED` passes, because
 "not available" is a result. A test that is `UNCLEAR`, `BROKEN`, or
-`BLOCKED`, or a setup that did not pass, keeps the run from passing. What
+`BLOCKED` keeps the run from passing, so a setup that did not pass does
+too: it blocks its tests. What
 each status means: [Test statuses](/docs/results/test-statuses).
 
 The run's result line counts its tests, for example

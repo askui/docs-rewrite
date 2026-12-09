@@ -107,12 +107,12 @@ counts object has the same fields:
 | --- | --- |
 | `passed` | Tests that passed, warnings included |
 | `failed` | Tests that failed |
-| `broken` | Tests that broke, and setups that did not pass |
+| `broken` | Tests that broke |
 | `warnings` | Tests that passed with a warning |
 | `skipped` | Tests whose feature is not available |
 | `unclear` | Tests the agent could not decide |
 | `blocked` | Tests the run never finished |
-| `notCounted` | Rows that do not count: discarded and deprecated tests, and setup and teardown rows that count as nothing |
+| `notCounted` | Rows that do not count: discarded and deprecated tests, and every setup and teardown row |
 | `conclusive` | Passed, failed, and skipped |
 | `notConclusive` | Unclear, broken, and blocked |
 | `total` | Every counted test: conclusive and not conclusive |

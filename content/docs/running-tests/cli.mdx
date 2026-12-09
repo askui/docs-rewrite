@@ -492,7 +492,7 @@ A test the run never finished is `BLOCKED`, with the reason.
 | `2` | Usage error: an unknown option, a missing or bad value, or two options that exclude each other. | the pipeline author |
 | `3` | Environment or configuration error: missing or rejected credentials; a project, target, or plan that cannot be read; a custom tool that does not compile; a device that cannot be reached; a test that declares several platforms; a profile the CLI cannot run; an unset `${VAR}`; a start URL that does not load; a provisioned device that AskUI Desktop holds. | the pipeline author |
 | `4` | No tests ran: the selection was empty, or the runner failed before any test counted. | the pipeline author |
-| `5` | No test failed, but at least one is `UNCLEAR`, `BROKEN`, or `BLOCKED`, a setup did not pass, or the runner failed after tests were counted. | the bench or test owner |
+| `5` | No test failed, but at least one is `UNCLEAR`, `BROKEN`, or `BLOCKED` (a setup that did not pass blocks its tests), or the runner failed after tests were counted. | the bench or test owner |
 | `130` | Canceled (Ctrl+C). The results written so far are kept. | whoever pressed Ctrl+C |
 
 A usage error or a configuration error ends the CLI before the first model
@@ -500,8 +500,8 @@ call, or at it when the provider rejects the credentials, so it costs nothing.
 A warning never changes the exit code.
 
 Of the [setups and teardowns](/docs/writing-tests/setup-teardown-rules#how-a-setup-or-teardown-ends),
-only a setup that did not pass counts: its tests are `BLOCKED`, the setup
-counts as broken, and exit code `5` follows, unless a test failed. A setup that records `SKIPPED`
+none counts as a test. A setup that did not pass blocks its tests: they are
+`BLOCKED`, and exit code `5` follows, unless a test failed. A setup that records `SKIPPED`
 makes its tests `SKIPPED` and changes nothing. A teardown's result and a setup's warning appear in
 `summary_report.md` but never change the exit code. A failed teardown never
 stops the run, it goes on with the next folder.

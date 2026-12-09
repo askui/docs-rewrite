@@ -131,9 +131,9 @@ of every counted test: [Test statuses](/docs/results/test-statuses).
 
 ### Failed setups and teardowns
 
-A setup that did not pass counts as one broken test, as on every other
-surface. It gets no row in the **Tests** table. A teardown counts as
-nothing. The report names every setup and teardown that ended `FAILED`,
+Setups and teardowns are not counted as tests, as on every other surface.
+A setup that did not pass blocks its tests, which count as `BLOCKED`. Neither
+gets a row in the **Tests** table. The report names every setup and teardown that ended `FAILED`,
 `UNCLEAR`, or `BROKEN`, so tests blocked by a setup never go
 unexplained:
 

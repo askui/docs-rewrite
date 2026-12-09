@@ -279,7 +279,8 @@ Every status has its own count. `WARNING` counts as passed, and also in its
 own warning count. The pass rate is passed ÷ (passed + failed). The
 conclusive share is the conclusive tests out of every counted test.
 `DISCARDED` and `DEPRECATED` tests show in the table but count as nothing.
-A setup that did not pass counts as one broken test. The Runs page, the
+Setups and teardowns are not counted as tests: a setup that did not pass
+shows through the tests it blocks. The Runs page, the
 Dashboard, the CLI, and the Management Report count with these rules, so
 their figures always agree. Details:
 [Test statuses](/docs/results/test-statuses#pass-rate-and-conclusive-share).

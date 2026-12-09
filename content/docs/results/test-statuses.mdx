@@ -170,7 +170,7 @@ exit code, so a pipeline can stop on defects only:
 | --- | --- | --- |
 | `0` | Nothing failed, and every test is conclusive. A run where every test was `SKIPPED` is `0`: "not available" is a result. | Nothing. |
 | `1` | At least one test is `FAILED`. This wins over everything else. | File the defect. |
-| `5` | No test failed, but at least one is `UNCLEAR`, `BROKEN`, or `BLOCKED`, a setup did not pass, or the runner failed. | Fix the test environment, the device profile, or the test. |
+| `5` | No test failed, but at least one is `UNCLEAR`, `BROKEN`, or `BLOCKED` (a setup that did not pass blocks its tests), or the runner failed. | Fix the test environment, the device profile, or the test. |
 
 A run you cancel with Ctrl+C ends with `130`, whatever the statuses. The
 other exit codes are in the [CLI reference](/docs/running-tests/cli#exit-codes).
@@ -195,7 +195,6 @@ The agent reads these rules from AskUI's
 ## Runs from earlier versions
 
 Runs recorded before AskUI knew `UNCLEAR` and `BLOCKED` keep their
-statuses. In those runs, `SKIPPED` can also mean "never started", and a
-setup that failed counts as broken. Their pass rate is now computed as
+statuses. In those runs, `SKIPPED` can also mean "never started". Their pass rate is now computed as
 passed ÷ (passed + failed), so a run with broken tests shows a higher pass
 rate than before.
