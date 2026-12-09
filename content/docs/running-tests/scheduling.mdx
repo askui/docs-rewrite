@@ -70,16 +70,20 @@ A **File trigger** starts a test plan when files it watches change on disk,
 for example when an export or a build drops new files into a folder. Like a
 schedule, it fires only while AskUI Desktop is open.
 
-1. On **Test Plans**, click the plan's trigger button (the lightning bolt).
-2. Click **Add trigger** and set **Trigger type** to **Files**.
-3. Click **Add folder…** or **Add file…** and pick it in your system's dialog.
+1. On **Test Plans**, open the **▾** menu beside the plan's **Run** button
+   and click **Triggers**.
+2. Under **Add a trigger**, set **Trigger type** to **Files — when a watched
+   file or folder changes**.
+3. Under **Watched files and folders**, click **Add folder…** or
+   **Add file…** and pick it in your system's dialog.
    A folder counts as changed when any file inside it, at any depth, is added,
    changed or deleted. Add as many entries as you need, one per line.
 4. Pick **Fire when**: **Any watched file or folder changes**, or **All
    watched files and folders have changed**. With All, the plan starts once
    every entry that is switched on has changed since the last run, in any
    order.
-5. Click **Add trigger**. The plan's row shows **File Trigger**.
+5. Click **Add trigger**. It is saved at once and shows in the list above.
+   The plan's row shows **File trigger**.
 
 Files that already exist when you add an entry never start a run. Only
 changes made after that count. The trigger checks for changes every 30
@@ -87,7 +91,7 @@ seconds.
 
 ### Manage the Watched Files and Folders
 
-Each line shows the file or folder's name. Hover it to see the full path.
+Each line shows the file or folder's name, with its full path below it.
 
 - **Pencil**: picks another file or folder in its place. On Windows, the
   dialog opens with the current entry selected.
