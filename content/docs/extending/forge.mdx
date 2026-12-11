@@ -46,8 +46,15 @@ not saved anywhere.
 
 `ui.md` tells the agent what your app looks like and how it behaves — see
 [UI information](/docs/writing-tests/agents-and-prompts#ui-information). Instead of
-writing it, open a `ui.md` in the Tests editor and click **Forge from
+writing it, open the app on the [Apps page](/docs/apps-under-test) and click
+**Open PromptForge** under **Let PromptForge draft it**. Save the app first. In a
+project without apps, open a `ui.md` in the Tests editor and click **Forge from
 screenshots**.
+
+In a project with several apps, or with variants, pick the app or variant under
+**App under test**. The sections are written into its UI information. For an app
+that is no UI, PromptForge drafts its commands, tools or endpoints instead, see
+[App types](/docs/apps-under-test#app-types).
 
 - Write a short **bullet-point description** of the screens (at least 160
   characters). Verify stays disabled until the description is long enough, unless
@@ -66,8 +73,8 @@ screenshots**.
   section** to describe another screen first — the finished sections wait until you
   accept them all together.
 
-All sections are appended to the `ui.md` you opened Forge from (a fresh, still
-empty scaffold is replaced), and the editor reopens on that file. Read the result
+All sections are appended to the app's `ui.md`, or to the `ui.md` you opened
+Forge from (a fresh, still empty scaffold is replaced). Read the result
 and refine it: `ui.md` steers every run.
 
 ## ToolForge — custom tools from a description
@@ -251,9 +258,12 @@ Open the **Tests** page with no test open and click **Forge a test**.
 be read, so one bad file never blocks the rest of a batch.
 
 TestForge writes tests that fit your project. The model sees your
-[procedures](/docs/writing-tests/procedures), your enabled tools, the `ui.md` at the
-root of your tests, and the [setup steps](/docs/writing-tests/setup-teardown-rules)
+[procedures](/docs/writing-tests/procedures), your enabled tools, the UI
+information of your [apps under test](/docs/apps-under-test), and the [setup steps](/docs/writing-tests/setup-teardown-rules)
 that already run before the test, so it does not repeat them.
+
+In a project with several apps, or with variants, **App under test** picks the
+app whose labels and procedures the draft uses. **Every app** uses all of them.
 
 A test that reaches the model's output limit is not written, because its end would
 be missing. Split a long recording into shorter ones, or choose a stronger
