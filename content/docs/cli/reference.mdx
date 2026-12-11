@@ -1,11 +1,12 @@
 ---
-title: CLI reference
+icon: BookOpen
+title: Reference
 description: The askui run command reference, targets, plans, devices, model selection, reports, exit codes, and CI usage.
 ---
 
 The CLI runs the exact Projects you build in AskUI Desktop. The same `tests/`,
 `plans/`, `procedures/`, `utils/`, and `devices.json` drive both, author in
-the app, run anywhere with the CLI. See [Install the CLI](/docs/running-tests/install-cli)
+the app, run anywhere with the CLI. See [Install the CLI](/docs/cli/install)
 for setup and authentication.
 
 ```bash
@@ -20,33 +21,33 @@ Run from your Project root, or pass `--project <dir>`. Without arguments,
 `askui --help` and `askui run --help` print every option, the environment
 variables, and the exit codes. `askui --version` prints the CLI version.
 `askui configure` and `askui config` set up the machine the CLI runs on, see
-[Configure the CLI](/docs/running-tests/cli-configuration).
+[Configure the CLI](/docs/cli/configure).
 
 ## On a machine with AskUI Desktop
 
 On a machine where AskUI Desktop is installed, `askui run` runs a Project the
 way a run started in the app does. AskUI Desktop and the CLI share one
 configuration per machine and user: what you set in the app, the CLI uses, and
-what you set with [`askui config`](/docs/running-tests/cli-configuration), the
+what you set with [`askui config`](/docs/cli/configure), the
 app shows.
 
 | Setting | From this machine | What overrides it |
 | --- | --- | --- |
-| Model | The model you chose in the app or with `askui config`: AskUI Inference with its hosted model, or, with a license, your own model (AskUI AirGap, AskUI ModelBridge), with its truncation settings | `--model-provider`, `--model-id`, the `ASKUI_GLOBALMODEL__*`, `ASKUI_RUNS__MODEL__*` and `ASKUI_PROVIDERS__*` variables |
+| Model | The model you chose in the app or with `askui config`: AskUI Inference with its hosted model, or, with a license, your own model (AskUI AirGap, AskUI ModelBridge), each with its image and truncation settings | `--model-provider`, `--model-id`, the `ASKUI_GLOBALMODEL__*`, `ASKUI_RUNS__MODEL__*` and `ASKUI_PROVIDERS__*` variables |
 | In-Flight Guidance model | The Project's In-Flight Guidance model, else the global model | the `ASKUI_INFLIGHTGUIDANCE__MODEL__*` variables |
 | Secrets | The Project's [secrets](/docs/extending/secrets) in the app, including the ones the agent may type | An environment variable of the same name |
 | Network proxy | The proxy of this machine | `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY`, `NO_PROXY`, the `ASKUI_NETWORK__PROXY__*` variables |
 | Reporting model | The Project's reporting model on **Extending → Reporting**, else the global model | the `ASKUI_REPORTING__MODEL__*` variables |
-| AgentOS controller | The controller path under **Settings → This machine → Computer** | `ASKUI_SETUP__AGENTOS__CONTROLLERPATH`, `ASKUI_CONTROLLER_PATH` |
+| AgentOS controller | The controller path under **Settings → AgentOS → Computer** | `ASKUI_SETUP__AGENTOS__CONTROLLERPATH`, `ASKUI_CONTROLLER_PATH` |
 
 A flag wins over the file `--config` names, which wins over an environment
 variable, which wins over the Project's `.env`, which wins over the Project's
 settings and this machine's value
-([Which value wins](/docs/running-tests/cli-configuration#which-value-wins)).
+([Which value wins](/docs/cli/configure#which-value-wins)).
 
 The credentials come from the CLI's own `askui login` or from the environment
 (`ASKUI_WORKSPACE_ID` and `ASKUI_TOKEN`), never from the app's sign-in (see
-[Install the CLI](/docs/running-tests/install-cli), step **Authenticate**).
+[Install the CLI](/docs/cli/install), step **Authenticate**).
 
 What the Project's device profile says, its display, user session and proxy
 setting, always applies, on every machine: a desktop connects the way the app
@@ -69,7 +70,7 @@ the test file, drives the UI, and records the test's result. When you
 target a nested folder tree, setups run top-down, teardowns bottom-up, and
 `rules.*` and `ui.*` accumulate per level, always starting at the tests
 root, so `tests/rules.md` and `tests/ui.md` apply to every run shape; a
-failing setup blocks the tests it guards, they show as `SKIPPED`.
+setup that does not pass blocks the tests it guards, they show as `BLOCKED`.
 
 ### The target
 
@@ -109,6 +110,7 @@ nothing ran, so the pipeline never shows green for nothing.
 | `--cache on\|off` | the Project's setting, else off | Trajectory caching for this run. See [Caching](#caching). |
 | `--cache-dir <dir>` | `<project>/.askui_cache` | Folder of the recorded trajectories. |
 | `--cache-set <name>=<value>` | the Project's setting | One caching setting for this run. Repeatable. |
+| `--prompt <text>` | none | A prompt for the agent in this run only, such as which build of the app to test. The Project's rules still take precedence. The run records it. |
 
 ## Choosing the device
 
@@ -186,7 +188,7 @@ iOS simulator gets it started for the run, and the CLI prints each phase
 setting decides whether the device stops or keeps running. A device that is
 already running is reused when the profile says so.
 
-[Multi computer](/docs/devices/multi-computer) profiles and phones driven
+[Multiple devices](/docs/devices/multiple-devices) profiles and phones driven
 through the AskUI Remote Companion run as in the app.
 
 A provisioned device that AskUI Desktop holds right now stops the run with
@@ -200,8 +202,9 @@ reason:
 
 - A profile that provisions a **remote VM**. Connect it in AskUI Desktop,
   then run on a profile that points at its host.
-- A **multi-surface** profile that combines several kinds of device.
 - A **managed iOS simulator without a udid**.
+- A profile whose **id another profile has too**. Give each its own id in
+  `devices.json`, see [Run stops with "has the same id as"](/docs/troubleshooting/run-failures#run-stops-with-has-the-same-id-as).
 
 A web profile's start URL opens once the browser connects. A start URL that
 does not load stops the run with exit code 3, and the message names the URL.
@@ -221,7 +224,7 @@ message names the provider and says where to fix them.
 | Option | Default | Description |
 | --- | --- | --- |
 | `--model-provider <p>` | `askui` | `askui` (AskUI Inference), `airgap` (AskUI AirGap), or your own `anthropic`, `openai`, `openai-compatible`, or `vertex`. |
-| `--model-id <id>` | provider default | The model to use. With `askui`, selects the hosted model: `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-haiku-5-5` or `gemini-3.8-flash`; default is the model chosen in AskUI Desktop, else `claude-sonnet-5-5`. |
+| `--model-id <id>` | provider default | The model to use. With `askui`, selects the hosted model: `claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`, `gemini-3.8-flash`, `gemini-4-hydrogen`, `gemini-4-neon` or `gemini-4-carbon`; default is the model chosen in AskUI Desktop, else `claude-haiku-5-5`. |
 | `--model-endpoint <url>` | none | Endpoint URL. Required for `openai-compatible`; a URL ending in `/chat/completions` is used as-is, a base URL gets the path appended. |
 | `--model-api-key <key>` | none | API key, sent as `x-api-key` or `Authorization`, per provider. |
 | `--model-token <token>` | none | Bearer token, e.g. an OAuth access token (Entra, gateways). |
@@ -242,8 +245,8 @@ options work with `vertex` only.
 
 ```bash
 # Hosted models on the AskUI hub
-askui run                                   # the app's model, else Claude Sonnet 5.5
-askui run --model-id gemini-3.8-flash       # hosted Gemini
+askui run                                   # the app's model, else Claude Haiku 5.5
+askui run --model-id gemini-4-hydrogen      # hosted Gemini
 
 # Bring your own model
 askui run --model-provider anthropic --model-api-key "$ANTHROPIC_API_KEY"
@@ -268,6 +271,12 @@ askui run --model-provider vertex --model-id claude-sonnet-5-5 \
 
 Pass keys and tokens from the environment, as above, so they never land in
 a pipeline file.
+
+Without a credential flag, `--model-provider anthropic` takes its key from
+`ANTHROPIC_API_KEY`, and `--model-provider openai` from `OPENAI_API_KEY`.
+Without `--model-id`, your own provider takes its model from
+`VLM_PROVIDER_MODEL_ID`. A flag always wins, see
+[Environment variables](/docs/reference/environment-variables#model-of-a-cli-run).
 
 <Callout type="warn">
 The agent drives the UI from **screenshots**, so BYOM models must be
@@ -294,6 +303,9 @@ what it runs or which exit code it returns.
 
 These options work before or after `run`. `--ci` with `--interactive`, and
 `--verbose` with `--quiet`, are usage errors. Errors always go to stderr.
+
+The first line of a run is `Run folder: <name> (<path>)`. A script reads the
+run's results from that folder.
 
 ## Signing in
 
@@ -342,7 +354,7 @@ Project's `.env`. A few settings also answer to an earlier name:
 `NO_PROXY` for the system proxy. `ASKUI_NUGET_TIMEOUT_SECONDS` is gone: set
 `ASKUI_CUSTOMTOOLS__NUGETTIMEOUTMS` in milliseconds. `askui run --help` lists
 every variable, and
-[Configure the CLI](/docs/running-tests/cli-configuration#settings) lists the
+[Configure the CLI](/docs/cli/configure#settings) lists the
 settings.
 
 ## Credentials and `.env`
@@ -428,7 +440,7 @@ names at the end, and adds JUnit:
 
 | Format | File |
 | --- | --- |
-| `html` | `report.html`, the Developer Report: the run with every step and screenshot. AskUI Desktop opens the same file from **Developer Report** on the Runs page. Always written. |
+| `html` | `report.html`, the Developer Report: the run with every step and screenshot. AskUI Desktop opens the same file from **Open Developer Report** in the run's right-click menu on the Runs page. Always written. |
 | `md` | `summary_report.md`: the run at a glance, totals with per-status counts and run duration, one table over all tests with status and duration each, and detail sections quoting the recorded reason of every warned, failed, or broken test. Always written. |
 | `junit` | `junit.xml`, for the test report view of your CI system. Written only with `junit`. |
 
@@ -461,30 +473,39 @@ AskUI has more outcomes than JUnit, so the mapping is fixed:
 | `PASSED` | passed |
 | `WARNING` | passed, with the warning in `system-out` |
 | `FAILED` | `failure` |
-| `BROKEN` | `error`, with the reason |
+| `UNCLEAR`, `BROKEN`, `BLOCKED` | `error`, with the reason |
 | `SKIPPED`, `DISCARDED`, `DEPRECATED` | `skipped` |
 
-A test that never started is `SKIPPED`, so it appears as `skipped`.
+A test the run never finished is `BLOCKED`, so it appears as `error`.
 
 `junit.xml` and `summary_report.md` count the same recorded results.
 
 ### The console
 
 The console shows each phase as it starts and finishes
-(`[test] tests/login.md -> passed`), with each test's recorded result, and ends with one summary line that counts
-the passed, failed, broken, and warned tests. A test the run never started
-is `SKIPPED`; when the run stopped before all its tests started, the line adds
-how many as `not executed`, and the run does not pass.
+(`[test] tests/login.md -> passed`), with each test's recorded result, and ends with one summary line. It always
+counts the passed, failed, and broken tests, then every other status that
+occurred (unclear, blocked, skipped, warned), then the pass rate and
+the conclusive share. The line is green when the run passed, red when a
+test failed, and yellow otherwise:
+
+```text
+6 passed · 1 failed · 0 broken · 1 unclear · 1 blocked · 21 skipped · pass rate 86 % · conclusive 28/30 (93 %)
+```
+
+A test the run never finished is `BLOCKED`, with the reason.
 
 ## Exit codes
 
 | Code | Meaning | Who acts |
 | --- | --- | --- |
-| `0` | All tests passed. Warnings are allowed. | nobody |
-| `1` | At least one test failed or broke, a setup failed, or the run stopped before all its tests started. Tests a failed setup kept from starting are `SKIPPED` and add nothing beyond the setup's failure. | the product team |
+| `0` | Nothing failed, and every test is conclusive. Warnings are allowed. A run where every test was `SKIPPED` is `0`. | nobody |
+| `1` | At least one test is `FAILED`: a proven defect. This wins over every other code from a finished run. | the product team |
 | `2` | Usage error: an unknown option, a missing or bad value, or two options that exclude each other. | the pipeline author |
-| `3` | Environment or configuration error: missing or rejected credentials; a project, target, or plan that cannot be read; a custom tool that does not compile; a device that cannot be reached; a test that declares several platforms; a profile the CLI cannot run; an unset `${VAR}`; a start URL that does not load; a provisioned device that AskUI Desktop holds. | the pipeline author |
-| `4` | No tests ran: the selection was empty, or no test result was produced. | the pipeline author |
+| `3` | Environment or configuration error: missing or rejected credentials; a project, target, or plan that cannot be read; a custom tool that does not compile; a [required MCP server](/docs/extending/mcp#require-an-mcp-server-for-a-run) that cannot be connected; a device that cannot be reached; a profile the CLI cannot run; an unset `${VAR}`; a start URL that does not load; a provisioned device that AskUI Desktop holds. | the pipeline author |
+| `4` | No tests ran: the selection was empty, or the runner failed before any test counted. | the pipeline author |
+| `5` | No test failed, but at least one is `UNCLEAR`, `BROKEN`, or `BLOCKED` (a setup that did not pass blocks its tests), or the runner failed after tests were counted. | the bench or test owner |
+| `6` | The project reached the monthly [usage limit](/docs/extending/usage-limit) in effect on your own model, the project's or your personal one, so the run did not start. Raise `usageLimit.monthlyUsd` in the scope the message names, or wait for the next month. | the budget owner |
 | `130` | Canceled (Ctrl+C). The results written so far are kept. | whoever pressed Ctrl+C |
 
 A usage error or a configuration error ends the CLI before the first model
@@ -492,10 +513,23 @@ call, or at it when the provider rejects the credentials, so it costs nothing.
 A warning never changes the exit code.
 
 Of the [setups and teardowns](/docs/writing-tests/setup-teardown-rules#how-a-setup-or-teardown-ends),
-only a failed or broken setup counts: it fails the run, and exit code `1`
-follows. A teardown's result and a setup's warning appear in
+none counts as a test. A setup that did not pass blocks its tests: they are
+`BLOCKED`, and exit code `5` follows, unless a test failed. A setup that records `SKIPPED`
+makes its tests `SKIPPED` and changes nothing. A teardown's result and a setup's warning appear in
 `summary_report.md` but never change the exit code. A failed teardown never
 stops the run, it goes on with the next folder.
+
+What each status means, and which are conclusive:
+[Test statuses](/docs/results/test-statuses).
+
+<Callout title="Exit codes 1 and 5">
+Exit code `1` used to cover broken tests and failed setups too. Those are
+exit code `5` now, so `1` always means a defect. A runner failure used to be
+`1` too; it is `5` now. A run where every test was `SKIPPED` used to be `4`,
+and an agent that ended without a result too; they are `0` and `5` now. A
+pipeline that only checks for a non-zero code behaves as before, except
+that a run where every test was `SKIPPED` now passes.
+</Callout>
 
 <Callout title="Upgrading from an earlier CLI">
 Exit code `2` used to cover configuration errors too; those are exit code `3`
@@ -542,7 +576,7 @@ Pin `--output` to a fixed path so the artifact upload finds the reports,
 and upload with `if: always()` so failing runs keep their evidence. Set
 other settings for the pipeline as environment variables too, such as
 `ASKUI_GLOBALMODEL__MODELID` or `HTTPS_PROXY`
-([In CI](/docs/running-tests/cli-configuration#in-ci)). For
+([In CI](/docs/cli/configure#in-ci)). For
 installing the CLI on a runner, publishing `junit.xml` as a test report, and
 what each device needs on the runner, see
 [AskUI in CI](/docs/guides/askui-in-ci).

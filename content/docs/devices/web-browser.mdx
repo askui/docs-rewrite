@@ -9,16 +9,20 @@ Desktop launches and controls itself. No AgentOS, no separate install.
 
 ## Create it
 
-1. **Add device** → **Web browser**.
-2. Fill in the fields:
+1. **Add device** → **A web browser**.
+2. Open the **Connection** tab and fill in the fields:
    - **Browser**: Chromium, Firefox, or WebKit *(select, default `Chromium`)*
    - **Start URL**: full URL every session opens with, e.g. `https://staging.example.com` *(text, optional)*
-   - **Headless**: no visible window; the agent still sees the page through screenshots *(toggle, default off)*
-3. **Add device**.
+   - **Headless**: no visible window; the agent still sees the page through screenshots *(checkbox, default off)*
+   - **Window size**: the size the browser window opens at. Pick a preset or type the width and height *(Chromium only, default `Default`)*. See [Window size](#window-size).
+   - **Save downloads with the run**: keeps the files the browser downloads
+     *(checkbox, default off)*. The folder defaults to one inside the run's own
+     folder; type another, or click **Browse…** and pick it.
+3. Click **Add device**.
 
 <img
   src="/docs-rewrite/screenshots/desktop-profile-web-browser.png"
-  alt="The Web browser profile editor with browser choice, start URL, and headless toggle"
+  alt="The web browser editor on its Connection tab, with browser, headless, start URL, window size and saved downloads"
   className="mt-4 max-w-full rounded-md border border-fd-border shadow-sm"
 />
 
@@ -27,13 +31,49 @@ Desktop launches and controls itself. No AgentOS, no separate install.
 1. **Connect**. Until this computer has the browser build of the profile's
    engine, the row reads **Set up** instead: it downloads the build once,
    about 170 MB for Chromium, and every Project on this computer uses it.
-   The same download is the engine's row under **Settings → This machine →
+   The same download is the engine's row under **Settings → AgentOS →
    Web**.
 2. Pick the profile in the test's **Run on** dropdown and press **Run**.
 
 Headless keeps your screen free; use a visible window when you want to
 watch. One profile per environment works well: `Staging web app`,
 `Prod smoke`, same tests, different start URL.
+
+## Window size
+
+Each browser opens its window at its own size. For Chromium, set **Window
+size** to choose the size it opens at:
+
+- **Pick a preset**: Laptop 13″ (1280 × 800), Laptop 15″ (1440 × 900),
+  Desktop Full HD (1920 × 1080) or Tablet (820 × 1180). The preset fills in
+  width and height.
+- **Type the width and height** for any other size. The selection then
+  shows **Custom**.
+- **Default** keeps the browser's own size.
+
+The page always fills the window. You can still make the window larger or
+smaller while a test runs, and the page follows. Some details:
+
+- A visible window includes the tab and address bars, so the page is a
+  little shorter than the window.
+- A visible Chromium window is at least 500 pixels wide. Headless, the page
+  has exactly the size you set.
+- Firefox and WebKit always open at their own size, so the field is only
+  there for Chromium.
+
+<Callout type="warn" title="A small window is not a phone">
+  This setting changes only the size of the window. The browser stays a
+  desktop browser: it says so to the website, and it uses a mouse, not
+  touch. Many websites choose their
+  mobile version by these signals, not by the width. Such a site can show
+  its desktop version at a phone's width, so you may not see the page that
+  a user sees on an iPhone or an Android phone.
+
+  To test the page that mobile users get, open it in the browser of a mobile
+  device: an [Android emulator](/docs/devices/android-emulator), an
+  [iOS simulator](/docs/devices/ios-simulator) or a real
+  [Android phone](/docs/devices/android-phone).
+</Callout>
 
 ## Upload files
 

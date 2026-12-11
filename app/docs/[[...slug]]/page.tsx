@@ -11,7 +11,8 @@ import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { gitConfig } from '@/lib/shared';
+import { basePath, gitConfig } from '@/lib/shared';
+import { redirectOf, redirectParams } from '@/lib/redirects';
 import { versionOf } from '@/lib/versions';
 
 // Where a page's source lives on GitHub. Pages of an older docs version link
@@ -27,7 +28,11 @@ function githubUrlOf(slugs: string[], path: string) {
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
   const page = source.getPage(params.slug);
-  if (!page) notFound();
+  if (!page) {
+    const target = redirectOf(params.slug);
+    if (target) return <MovedPage target={`${basePath}${target}`} />;
+    notFound();
+  }
 
   const MDX = page.data.body;
   const markdownUrl = getPageMarkdownUrl(page).url;
@@ -63,14 +68,44 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   );
 }
 
+// A page that moved (lib/redirects.ts). A static export can't emit an HTTP
+// redirect, so the old URL is a meta-refresh hop, as "/" is (app/page.tsx). The
+// script goes first and keeps the #section of the old link; the refresh is the
+// fallback without JavaScript.
+function MovedPage({ target }: { target: string }) {
+  return (
+    <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `location.replace(${JSON.stringify(target)} + location.search + location.hash);`,
+        }}
+      />
+      <meta httpEquiv="refresh" content={`0; url=${target}`} />
+      <p>
+        This page moved to <a href={target}>{target}</a>.
+      </p>
+    </>
+  );
+}
+
 export async function generateStaticParams() {
-  return source.generateParams();
+  return [...source.generateParams(), ...redirectParams()];
 }
 
 export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): Promise<Metadata> {
   const params = await props.params;
   const page = source.getPage(params.slug);
-  if (!page) notFound();
+  if (!page) {
+    const target = redirectOf(params.slug);
+    if (target) {
+      return {
+        title: 'Page moved',
+        robots: { index: false, follow: true },
+        alternates: { canonical: target },
+      };
+    }
+    notFound();
+  }
 
   // An older docs version must not compete with the newest one in search
   // engines: noindex, and a canonical to the same page in the newest version

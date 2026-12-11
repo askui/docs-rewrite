@@ -35,8 +35,8 @@ press Run and the run cannot start immediately, a dialog asks what to do:
   30 minutes of waiting, with the reason recorded in its result.
 - **Don't start**: nothing is queued, nothing runs.
 
-Queued runs appear at the top of the Runs sidebar under **Queued**, above
-the running ones, each with the reason it waits. Click a queued run to see
+Queued runs appear at the top of the runs list under **Queued**, above
+the running ones. Hover over one to read why it waits. Click a queued run to see
 the tests it will run. The ✕ in the row's corner cancels it, after you
 confirm. Runs started by a
 [schedule](/docs/running-tests/scheduling) skip the dialog and queue
@@ -56,8 +56,8 @@ entry criteria weren't met.
 
 ## Watch it live
 
-The conversation log follows a run live: each test as its checklist, and
-every device's screen as the agent acts. Use it to catch unexpected
+The conversation log follows a run live: each test's actions, one after
+another, and every device's screen as the agent acts. Use it to catch unexpected
 behaviour before the report exists.
 
 1. Open the **Runs** page.
@@ -76,8 +76,11 @@ behaviour before the report exists.
    you to confirm first, because a stopped run cannot be resumed.
 6. When the run finishes, the waiting tabs open. It is the same page you get
    by picking the run in the list, see [results](/docs/results#conversation-log).
+   If you are on another page when the run finishes, a message with the
+   run's name and **finished** appears; **View results** opens the run on its
+   Results tab.
 
-{/* TODO screenshot: desktop-runs-live is outdated. Capture a running run on its Conversation log tab: the waiting tabs, the checklist with a running item, and the device stage. */}
+{/* TODO screenshot: desktop-runs-live is outdated. Capture a running run on its Conversation log tab: the waiting tabs, the running test's actions, and the device stage. */}
 
 <img
   src="/docs-rewrite/screenshots/desktop-runs-live.png"
@@ -91,4 +94,4 @@ behaviour before the report exists.
 
 After the run: [read the execution report](/docs/results/run-report#execution-report). Recurring runs:
 [Scheduling](/docs/running-tests/scheduling). Headless / CI:
-[CLI](/docs/running-tests/cli).
+[CLI](/docs/cli/reference).

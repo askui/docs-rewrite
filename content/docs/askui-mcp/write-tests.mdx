@@ -1,0 +1,55 @@
+---
+icon: FilePen
+title: Write tests
+description: Let an AI agent write tests, procedures and test plans, and generate them with the Forges, through AskUI MCP.
+---
+
+An AI agent with [AskUI MCP](/docs/askui-mcp) writes tests the way you do in
+AskUI Desktop. You ask in your own words, for example "Write a test that logs in
+and checks the order list".
+
+## How the agent writes a test
+
+1. The agent reads the project's authoring guide first. It holds the test format,
+   the project's procedures and how to call them, the tools the agent of a run
+   has, and the project's rules and UI knowledge.
+2. It reads the tests and procedures that are already there, so a new test calls
+   a procedure instead of repeating its steps.
+3. It writes the test into the `tests` folder.
+4. It can [run the test](/docs/askui-mcp/run-tests) and change it until it does
+   what you asked.
+
+A new test shows in the file tree of the **Tests** page.
+
+## What the agent can change
+
+- **Tests and procedures**: create, change, move and rename them. Plans and
+  triggers that name the old path keep naming it, as in AskUI Desktop.
+- **Folder conventions**: a folder's setup, teardown, rules and UI knowledge.
+- **Report format**: the project's `utils/format.md`. See
+  [Reporting](/docs/extending/reporting#report-format).
+- **Test plans**: create a plan, choose its tests and folders and the devices
+  they run on, and rename it. A rename moves the plan's triggers along.
+- **Delete**: a test, a procedure, a folder, a plan or a custom tool, after you
+  agreed. It cannot be undone.
+
+## Generate with a Forge
+
+The agent can start the same Forges as AskUI Desktop. See
+[PromptForge, TestForge and ToolForge](/docs/extending/forge).
+
+- **TestForge** makes tests from a description, or from PDFs, CSVs and `.mp4`
+  videos.
+- **PromptForge** adds UI knowledge to a `ui.md` from a description and
+  screenshots.
+- **ToolForge** makes a [custom tool](/docs/extending/custom-tools).
+
+A Forge can ask questions. The agent answers them, or asks you. Nothing lands in
+the project until the agent saves the Forge's result.
+
+## Your edits stay yours
+
+The agent cannot write a file that has unsaved changes in AskUI Desktop. It asks
+you to save or discard them first. When the agent changed a file you have open,
+AskUI Desktop asks at your next save: **Overwrite** keeps your edit, **Reload**
+takes the agent's. See [What protects your work](/docs/askui-mcp#what-protects-your-work).

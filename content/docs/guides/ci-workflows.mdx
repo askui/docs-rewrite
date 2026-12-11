@@ -10,7 +10,7 @@ publishes `junit.xml` so the CI system shows pass and fail per test. Copy the
 one that matches your CI system and runner into your repository.
 
 [AskUI in CI](/docs/guides/askui-in-ci) explains each step in depth. The
-[CLI reference](/docs/running-tests/cli) has every option.
+[CLI reference](/docs/cli/reference) has every option.
 
 ## Before You Start
 
@@ -36,7 +36,7 @@ Every workflow below expects:
   browser on a runner without a display, use a
   [web browser](/docs/devices/web-browser) profile with **Headless** on. Leave
   the start URL to the pipeline with `${APP_URL}`
-  ([Environment variables in a profile](/docs/running-tests/cli#environment-variables-in-a-profile)):
+  ([Environment variables in a profile](/docs/cli/reference#environment-variables-in-a-profile)):
 
   ```json title="devices.json"
   {
@@ -113,7 +113,7 @@ jobs:
       contents: read
       checks: write
     env:
-      ASKUI_DESKTOP_VERSION: 0.11.0
+      ASKUI_DESKTOP_VERSION: 0.12.0
       ASKUI_WORKSPACE_ID: ${{ secrets.ASKUI_WORKSPACE_ID }}
       ASKUI_TOKEN: ${{ secrets.ASKUI_TOKEN }}
       APP_URL: ${{ vars.APP_URL }}
@@ -164,8 +164,11 @@ jobs:
 ### macOS Runner Hosted by GitHub
 
 The same job on `macos-latest`. The job copies the app from the disk image
-and links `askui` into `~/.local/bin`, as **Settings → This machine →
-Command line → Add to PATH** does in the app.
+and links `askui` into `~/.local/bin`, as **Settings → CLI & MCP →
+AskUI CLI → Add to PATH** does in the app.
+
+`macos-latest` runs on Apple Silicon. On an Intel Mac runner, download
+`AskUI-Desktop-${ASKUI_DESKTOP_VERSION}-Installer-Mac-X64.dmg` instead.
 
 ```yaml title=".github/workflows/askui.yml"
 name: AskUI tests (macOS, GitHub-hosted)
@@ -184,7 +187,7 @@ jobs:
       contents: read
       checks: write
     env:
-      ASKUI_DESKTOP_VERSION: 0.11.0
+      ASKUI_DESKTOP_VERSION: 0.12.0
       ASKUI_WORKSPACE_ID: ${{ secrets.ASKUI_WORKSPACE_ID }}
       ASKUI_TOKEN: ${{ secrets.ASKUI_TOKEN }}
       APP_URL: ${{ vars.APP_URL }}
@@ -319,7 +322,7 @@ jobs:
       contents: read
       checks: write
     env:
-      ASKUI_DESKTOP_VERSION: 0.11.0
+      ASKUI_DESKTOP_VERSION: 0.12.0
       ASKUI_WORKSPACE_ID: ${{ secrets.ASKUI_WORKSPACE_ID }}
       ASKUI_TOKEN: ${{ secrets.ASKUI_TOKEN }}
       APP_URL: ${{ vars.APP_URL }}
@@ -468,10 +471,13 @@ steps:
 
 The exit code of `askui run` says who acts:
 
-- **`1`**: a test failed or broke, or a setup failed. The run report in the artifact shows why.
+- **`1`**: a test failed: a proven defect. The run report in the artifact shows why.
 - **`3`**: the runner or the project is wrong: missing or rejected
   credentials, an unset `${APP_URL}`, a device that cannot be reached. No
   test ran, so there is no `junit.xml`, and the publish step is skipped.
 - **`4`**: no test ran, for example an empty plan.
+- **`5`**: no test failed, but a test is unclear, broken, or blocked,
+  for example by a setup that did not pass. The bench or the test needs a look; the run
+  report shows which ([Test statuses](/docs/results/test-statuses)).
 
-All codes: [Exit codes](/docs/running-tests/cli#exit-codes).
+All codes: [Exit codes](/docs/cli/reference#exit-codes).

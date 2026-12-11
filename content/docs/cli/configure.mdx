@@ -1,5 +1,6 @@
 ---
-title: Configure the CLI
+icon: SlidersHorizontal
+title: Configure
 description: Set up a machine or a Project from the terminal with askui configure and askui config, which settings exist, their environment variables, and which value wins.
 ---
 
@@ -39,7 +40,7 @@ git.
 Project setting, in `.askui/config.json` inside the Project. Git ignores it.
 
 An API key or a password is never stored in a Project. Signing in stays
-[`askui login`](/docs/running-tests/cli#signing-in). A Project's
+[`askui login`](/docs/cli/reference#signing-in). A Project's
 [secrets](/docs/extending/secrets) and its tools have their own pages.
 
 ### Settings from an earlier version
@@ -47,7 +48,7 @@ An API key or a password is never stored in a Project. Signing in stays
 The first start of AskUI Desktop or the CLI after the update carries the
 settings of the earlier version over, once. A value that cannot be carried
 over starts at its default. The CLI prints a warning once, and AskUI Desktop
-shows a card under **Settings → This machine** until you dismiss it. Set those
+shows a card under **Settings → AgentOS** until you dismiss it. Set those
 values again. An older AskUI version does not find the settings again after
 the update.
 
@@ -365,9 +366,10 @@ choose in kebab case, such as `azure-prod`.
 
 **`globalModel.provider`**, **`globalModel.modelId`** (`user`, `project`): the
 model every other model takes what it does not set from. Unset, it is AskUI
-Inference with `claude-sonnet-5-5`. On AskUI Inference the model ids are
-`claude-sonnet-5-5`, `claude-opus-5-5`, `claude-haiku-5-5` and
-`gemini-3.8-flash`. An empty model id takes the provider's default model.
+Inference with `claude-haiku-5-5`. On AskUI Inference the model ids are
+`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`,
+`gemini-3.8-flash`, `gemini-4-hydrogen`, `gemini-4-neon` and
+`gemini-4-carbon`. An empty model id takes the provider's default model.
 
 **`runs.model.provider`**, **`runs.model.modelId`** (`user`, `project`): the
 model the test runs use. Empty takes the global model's.
@@ -424,6 +426,10 @@ context window, from 0 to 1, at which the conversation is summarized.
 
 The tuning belongs to the provider, so every model on it is fed the same way.
 
+`providers.askui` is AskUI Inference. It holds only its tuning:
+`tuning.image.maxEdge`, `tuning.image.nativeScreenshot` and the two
+`tuning.context` values. The coordinate system does not apply to it.
+
 When you set up a model other than the global one in AskUI Desktop, the app
 saves its provider under that model's name and the kind, such as `runs-azure`
 or `forge-azure`. Changing it never touches the global model's provider or its
@@ -433,7 +439,7 @@ key.
 
 **`reporting.createReport`** (`project`, `user`, `project-local`): when a test
 gets an [Execution Report](/docs/extending/reporting): `always` (default),
-`failures` (failed or broken tests), `never`.
+`failures` (tests that ended `FAILED`, `UNCLEAR`, or `BROKEN`), `never`.
 
 **`reporting.model.provider`**, **`reporting.model.modelId`** (`project`,
 `user`, `project-local`): the report writer's model. Empty takes the global
@@ -452,6 +458,20 @@ global model's.
 
 Set only `reporting.model.modelId`, and the report writer uses that model at
 the global model's provider.
+
+### Usage limit
+
+**`usageLimit.enabled`** (`project`, `user`): `true` enforces the scope's limit.
+`false` (default) keeps the amount and limits nothing.
+
+**`usageLimit.monthlyUsd`** (`project`, `user`): the most the work on your own
+model may cost the Project in a calendar month, in USD, 0 or more. A stored amount
+counts only while `usageLimit.enabled` beside it is `true`. When `project` and
+`user` both enforce a limit, the lower one applies, whatever the order above. A
+limit from environment variables counts only when enabled, like the one of any
+other scope: a pipeline sets both `ASKUI_USAGELIMIT__ENABLED=true` and
+`ASKUI_USAGELIMIT__MONTHLYUSD=<amount>`, and that limit counts as the Project's.
+See [Usage limit](/docs/extending/usage-limit).
 
 ### Network
 

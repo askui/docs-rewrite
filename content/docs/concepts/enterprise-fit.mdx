@@ -54,7 +54,7 @@ their first weeks.
 
 When tests should run without a tester present, the same
 [project](/docs/projects) moves outward in three steps, each one optional and
-independent. The [AskUI CLI](/docs/running-tests/cli) runs it headless, the
+independent. The [AskUI CLI](/docs/cli/reference) runs it headless, the
 same way Desktop does interactively:
 
 ```mermaid
@@ -104,7 +104,7 @@ project, so a test written on a tester's PC runs unchanged in the pipeline.
   desktop and several tests can run at once.
 - **The project in Git**: the same folder for everyone, reviewed like code
   ([versioning](/docs/projects#git-versioning--sync)).
-- **CI pipeline**: the [CLI](/docs/running-tests/cli) runs the same project
+- **CI pipeline**: the [CLI](/docs/cli/reference) runs the same project
   headless on every merge or on a
   [schedule](/docs/running-tests/scheduling), against the same machines
   ([AskUI in CI](/docs/guides/askui-in-ci)).
@@ -122,7 +122,7 @@ you control:
 | Component | Role |
 | --- | --- |
 | **AskUI Desktop** | Where you author, run, and review, [projects](/docs/projects), [devices](/docs/devices), [reports](/docs/results#reports-at-a-glance) |
-| **AskUI CLI** | The same runs, headless, [CI and scheduled execution](/docs/running-tests/cli) |
+| **AskUI CLI** | The same runs, headless, [CI and scheduled execution](/docs/cli/reference) |
 | **AgentOS** | Gives the agent eyes and hands on a machine: screen, keyboard, mouse, [details](/docs/agentos) |
 | **AskUI Hub** | Workspace, members, tokens, billing, [account](/docs/account-billing/workspaces) |
 
@@ -164,9 +164,8 @@ content that travels at all. Where it travels is your choice:
   own instead, so it stays inside contracts and a cloud account you already
   hold. This is what most IT-security reviews approve. Your Anthropic
   account, [Azure AI Foundry](https://learn.microsoft.com/azure/ai-foundry/),
-  Google Cloud's **Vertex AI** (Claude and Gemini, in the location you pick)
-  and gateways behind
-  [Microsoft Entra](/docs/extending/model-providers) work out of the box.
+  and Google Cloud's **Vertex AI** (Claude and Gemini, in the location you
+  pick) work out of the box.
   **AWS Bedrock** is coming to the
   [AskUI ModelBridge](/docs/extending/model-providers); until then, and for
   internal gateways with their own authentication scheme,
@@ -281,7 +280,7 @@ What the team providing the machines needs to know:
 
 - **One run drives one device profile at a time.** Parallelism comes from
   starting more runs: several CI jobs, several machines, or a
-  [multi-computer profile](/docs/devices/multi-computer) when one agent
+  [multiple-devices profile](/docs/devices/multiple-devices) when one agent
   should hand over between machines inside a single test.
 - **Project files are versioned and migrate forward.** Device profiles and
   tool configuration carry a version and are migrated on first save by a
@@ -293,8 +292,8 @@ What the team providing the machines needs to know:
 
 | Question | Answer |
 | --- | --- |
-| **Operating systems** | AskUI Desktop: Windows and macOS. AgentOS on target machines: Windows 10+/Server 2019+, macOS 10.15+, Ubuntu 18.04+, [full matrix](/docs/agentos/reference/system-requirements) |
-| **Proxy** | A system/corporate proxy is supported app-wide (Settings → This machine → Network proxy), including NTLM/Kerberos authentication, covers sign-in, model provider, and MCP traffic. [Network proxy](/docs/troubleshooting/network-proxy) |
+| **Operating systems** | AskUI Desktop: Windows, and macOS 15 or newer on Apple Silicon and Intel Macs ([supported systems](/docs/get-started/install-desktop#supported-systems)). AgentOS on target machines: Windows 10+/Server 2019+, macOS 10.15+, Ubuntu 18.04+, [full matrix](/docs/agentos/reference/system-requirements); not yet available for Intel Macs |
+| **Proxy** | A system/corporate proxy is supported app-wide (Settings → Network → Proxy), including NTLM/Kerberos authentication, covers sign-in, model provider, and MCP traffic. [Network proxy](/docs/troubleshooting/network-proxy) |
 | **Air-gapped / no AskUI account** | [License-key mode](/docs/get-started/licensing) removes the hub from the picture entirely: activate locally, bring your own model endpoint. Runtime downloads (browsers, Android SDK) still need a reachable mirror or pre-provisioned tooling |
-| **CI runners** | The [CLI](/docs/running-tests/cli) authenticates via `ASKUI_WORKSPACE_ID` / `ASKUI_TOKEN`. Headless browser targets run on a bare runner; desktop targets need a machine with [AgentOS](/docs/agentos/deployment/ci) and a real session |
+| **CI runners** | The [CLI](/docs/cli/reference) authenticates via `ASKUI_WORKSPACE_ID` / `ASKUI_TOKEN`. Headless browser targets run on a bare runner; desktop targets need a machine with [AgentOS](/docs/agentos/deployment/ci) and a real session |
 | **Team rollout** | Which teams run what, and on whose machines: [Sharing the project](/docs/concepts/team-setups) |

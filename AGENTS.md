@@ -144,6 +144,9 @@ Every version therefore gets the same header, consent banner and tracking.
 - A fix to an older version is a commit on its `release/vX.Y` branch plus a
   patch tag (`v0.9.1`), followed by a manual run of the deploy workflow.
 - Release candidates get no tag and no docs version.
+- **A page that moves keeps its old URL.** Add the old and the new path to
+  `lib/redirects.ts` in the same PR. The old URL then serves a redirect stub,
+  but only once a release ships the move: until then the old page still exists.
 
 ## Base path and environment
 

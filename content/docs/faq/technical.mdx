@@ -7,7 +7,8 @@ description: CI/CD, model providers, virtual machines, proxy, and installation r
 
 Yes. CI execution runs through the AskUI CLI (`askui run`), which ships with
 AskUI Desktop. It fails the pipeline by its exit code, keeps a broken runner
-(exit code 3) apart from a failed test (exit code 1), and writes JUnit XML
+(exit code 3) apart from a failed test (exit code 1) and from a test that is
+not conclusive (exit code 5), and writes JUnit XML
 for your CI system's test report. See
 [AskUI in CI](/docs/guides/askui-in-ci) and
 [CI workflow files](/docs/guides/ci-workflows).
@@ -15,7 +16,9 @@ for your CI system's test report. See
 ### Which AI models does AskUI use?
 
 By default, AskUI routes through the AskUI Hub's inference service, which
-serves more than one hosted model (e.g. Claude and Gemini).
+serves several hosted models from Anthropic (Claude) and Google (Gemini); you
+pick one under **Settings → AI Settings**, see
+[Pick a hosted model](/docs/extending/model-providers#pick-a-hosted-model-on-askui-inference).
 
 ### Does AskUI work with virtual machines?
 
@@ -25,7 +28,7 @@ see [CI/CD integration](/docs/agentos/deployment/ci).
 
 ### Does AskUI work behind a corporate firewall or proxy?
 
-Yes. Configure it in the app under **Settings → This machine → Network proxy** (system
+Yes. Configure it in the app under **Settings → Network → Proxy** (system
 proxy, manual address, NTLM/Kerberos):
 [Network proxy](/docs/troubleshooting/network-proxy).
 For the list of domains to allowlist, see

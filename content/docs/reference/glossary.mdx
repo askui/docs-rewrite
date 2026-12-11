@@ -10,7 +10,7 @@ description: Definitions for key terms used across AskUI documentation.
 | **Annotation** | A marked region around a UI element with metadata including its name, text content, and bounding box coordinates. |
 | **Bounding box** | A rectangle defined by coordinates that describes the location and size of a UI element on screen. |
 | **Companion Mode** | An AgentOS control mode where AgentOS runs on an external device (e.g. Raspberry Pi) and controls the target through hardware interfaces. No software installation on the target is required. |
-| **Conversation log** | A run's tab that shows each test as its checklist, with every action of the agent and every device's screen at that moment, live and afterwards. Stored as `conversation.json`. See [Conversation log](/docs/results#conversation-log). |
+| **Conversation log** | A run's tab that shows each test's actions one after another, with every device's screen at each action, live and afterwards. Stored as `conversation.json`. See [Conversation log](/docs/results#conversation-log). |
 | **Credentials** | The combination of a **workspace ID** and an **access token** for the same workspace. |
 | **Developer Report** | The self-contained HTML file of one run, `report.html`, with every execution, its tokens, and its cost. Formerly the HTML report. For developers who debug a run. Open it from the run's right-click menu, **Open Developer Report**. See [Developer Report](/docs/results#developer-report). |
 | **Element** | A graphical user interface component: a button, text field, menu item, image, etc. |
@@ -21,6 +21,6 @@ description: Definitions for key terms used across AskUI documentation.
 | **Project** | A folder structure created by AskUI Desktop containing tests, context files (ui.md, rules.md), procedures, and plans. The unit of work for authoring and running tests. |
 | **Procedure** | A reusable multi-step sequence (e.g. "log in") stored in `procedures/` and invoked from test steps by name. |
 | **Results** | A run's tab with its figures and the status of every test, built from the recorded test results. Formerly the summary report. Stored as `summary_report.md`. See [Results](/docs/results#results). |
-| **Test result** | The status and short reason the agent records at the end of a test. It decides whether the test passed. Statuses are `PASSED`, `FAILED`, `WARNING`, `SKIPPED`, or `BROKEN`. |
+| **Test result** | The status and short reason the agent records at the end of a test. It decides whether the test passed. Statuses are `PASSED`, `WARNING`, `FAILED`, `SKIPPED`, `UNCLEAR`, `BROKEN`, or `BLOCKED` ([Test statuses](/docs/results/test-statuses)). |
 | **Workspace** | The account-level container in the AskUI Hub that owns access tokens, usage events, and billing. Every AskUI account belongs to one or more workspaces. |
 | **Workspace ID** | The unique identifier for a workspace. Used together with an access token to authenticate with the AskUI Hub. |

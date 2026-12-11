@@ -1,5 +1,6 @@
 ---
-title: Install the CLI
+icon: Download
+title: Install
 description: Set up the AskUI CLI to run Projects headless, from a terminal or in CI.
 ---
 
@@ -21,14 +22,14 @@ The CLI ships with [AskUI Desktop](/docs/get-started/install-desktop).
     The AskUI Desktop installer puts `askui` on your `PATH`, and the
     uninstaller removes it again. Open a new terminal after the install.
 
-    **Settings → This machine → AskUI CLI** shows whether that worked. If
+    **Settings → CLI & MCP → AskUI CLI** shows whether that worked. If
     a locked-down PowerShell stopped the installer from changing `PATH`, the
     card says so and shows where `askui.exe` is. Reinstall, or add its folder
     to your user `PATH` by hand.
   </Tab>
   <Tab value="macOS">
     Dragging the app into Applications runs no installer, so you add the
-    command once: open **Settings → This machine → AskUI CLI** and click
+    command once: open **Settings → CLI & MCP → AskUI CLI** and click
     **Add to PATH**. AskUI Desktop links `~/.local/bin/askui` to the CLI inside
     the app. It adds `~/.local/bin` to your `PATH` in `~/.zprofile` and
     `~/.zshrc` (for bash, `~/.bash_profile` and `~/.bashrc`), where it is not
@@ -69,7 +70,7 @@ exit codes.
 
 The CLI runs on the Project's [device profiles](/docs/devices) in
 `devices.json`, the same ones the app uses (see
-[Choosing the device](/docs/running-tests/cli#choosing-the-device)). The
+[Choosing the device](/docs/cli/reference#choosing-the-device)). The
 CLI starts an emulator or a simulator that a profile provisions, as the
 app does.
 
@@ -147,7 +148,7 @@ three characters, the entitlement, and the model.
 
 To set up the rest of the machine from the terminal, such as the model, the
 proxy, or the AgentOS controller, run `askui configure`; see
-[Configure the CLI](/docs/running-tests/cli-configuration).
+[Configure the CLI](/docs/cli/configure).
 </Step>
 
 <Step>
@@ -158,7 +159,7 @@ cd my-project
 askui run
 ```
 
-See [Running from the CLI](/docs/running-tests/cli) for the full
+See [Running from the CLI](/docs/cli/reference) for the full
 command reference, test plans, devices, model selection, reports, and exit
 codes.
 </Step>

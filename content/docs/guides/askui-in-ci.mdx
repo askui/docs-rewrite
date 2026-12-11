@@ -12,10 +12,10 @@ when a test fails.
 
 The CLI ships inside AskUI Desktop, so install AskUI Desktop on the runner
 machine once, as on any machine
-([Install the CLI](/docs/running-tests/install-cli)):
+([Install the CLI](/docs/cli/install)):
 
 - **Windows:** the installer puts `askui` on your `PATH`.
-- **macOS:** open **Settings → This machine → AskUI CLI** and click
+- **macOS:** open **Settings → CLI & MCP → AskUI CLI** and click
   **Add to PATH**.
 
 A runner service that was already running needs a restart to see the new
@@ -32,14 +32,14 @@ Provide credentials as environment variables from the CI secret store:
 `ASKUI_WORKSPACE_ID` and `ASKUI_TOKEN` (create the token in the
 [Hub](/docs/account-billing/workspaces)). The same goes for every value the
 project references: a `${VAR}` in a device profile, and every
-[secret](/docs/running-tests/cli#secrets), resolve from
+[secret](/docs/cli/reference#secrets), resolve from
 the environment variable of that name.
 
 Set the runner's other settings the same way, as environment variables, such
 as `ASKUI_GLOBALMODEL__MODELID` for the hosted model or `HTTPS_PROXY` for a proxy,
 rather than with `askui config set`: they apply to the pipeline only and win
 over what the runner machine stores
-([In CI](/docs/running-tests/cli-configuration#in-ci)).
+([In CI](/docs/cli/configure#in-ci)).
 
 ## 2: Give it a device
 
@@ -47,7 +47,7 @@ The CLI runs on the project's [device profiles](/docs/devices), picked with
 `--device` by id or name, or the plan's device. Leave the runner-specific
 parts to the runner: write `${AGENTOS_HOST}` or `${ANDROID_SERIAL}` into the
 profile's host or serial, and set the variable in the pipeline (see
-[Environment variables in a profile](/docs/running-tests/cli#environment-variables-in-a-profile)).
+[Environment variables in a profile](/docs/cli/reference#environment-variables-in-a-profile)).
 
 A [browser](/docs/devices/web-browser) runs on the bare runner; use a
 profile with **Headless** on when the runner has no display.
@@ -88,22 +88,27 @@ Gate the pipeline on the exit code:
 
 | Code | Meaning |
 | --- | --- |
-| `0` | All tests passed. |
-| `1` | A test failed or broke, or a setup failed: the product team acts. |
+| `0` | Nothing failed, and every test is conclusive. Warnings and skipped tests are allowed. |
+| `1` | A test failed: a proven defect. The product team acts. |
 | `2` | The command line is wrong. |
 | `3` | The runner or the project is wrong: missing or rejected credentials, the device, an unset `${VAR}`, a custom tool that does not compile. No test result was produced. |
 | `4` | No test ran, for example an empty plan. |
+| `5` | No test failed, but a test is unclear, broken, or blocked, for example by a setup that did not pass: the bench or test owner acts. |
 | `130` | Canceled. |
 
+Gate the build on `1` to stop on defects only, and alert the bench owner on
+`5`. A pipeline that only checks for a non-zero code fails on both. What
+each status means: [Test statuses](/docs/results/test-statuses).
+
 Archive the output folder as the build artifact, reports and screenshots
-included; the [CLI reference](/docs/running-tests/cli) has every option.
+included; the [CLI reference](/docs/cli/reference) has every option.
 
 ## 4: Publish the test report
 
 With `--reporter` including `junit`, the run writes `<output>/junit.xml`, and
-your CI system shows pass and fail per test. `FAILED` is a failure, `BROKEN` is an error,
-a test that never started is `SKIPPED`, and a `WARNING` passes with its
-notes in the test output ([JUnit mapping](/docs/running-tests/cli#junit-mapping)).
+your CI system shows pass and fail per test. `FAILED` is a failure; `UNCLEAR`,
+`BROKEN`, and `BLOCKED` are an error; `SKIPPED` is skipped; and a `WARNING` passes with its
+notes in the test output ([JUnit mapping](/docs/cli/reference#junit-mapping)).
 
 <Tabs items={['GitHub Actions', 'GitLab CI']}>
   <Tab value="GitHub Actions">

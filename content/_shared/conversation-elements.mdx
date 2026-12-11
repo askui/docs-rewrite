@@ -5,18 +5,12 @@
   `12 of 84 tests completed · ~18 min left`.
 - **The test**: its name, its file below, its status, and the agent's
   reason for it.
-- **Checklist**: the test's **Preconditions**, **Steps**, and
-  **Postconditions**, as the agent read them, with a step's Expect line
-  under it. The agent reports which item it starts and how the item ended,
-  so each item shows its state: **Waiting**, **Running**, **Passed**,
-  **Failed**, or **Not checked**. A failed item carries the agent's note.
-  An item the agent left running or never reported reads **Not reported**,
-  never the test's status. Click an item to open the actions the agent took
-  for it; a procedure call is one step with all its actions.
-- **Actions**: the actions that belong to no item, in time order, for
-  example those before the agent's first report. A test without the three
-  parts, or a run from an earlier version, shows its text and all its
-  actions here.
+- **Actions**: everything the agent did in the test, one action after
+  another, in time order. Each line names the action and the device it
+  acted on, for example a **click** or a **type**. A failed action carries
+  a marker ([Tool errors](/docs/results#tool-errors)). The log shows no
+  sections and no step numbers: the actions are not grouped by the steps of
+  your test.
 - **Device stage**: every device of the test, in its real shape, at the
   moment of the picked action. The device the agent acts on is ringed. The
   others are dimmed and say **earlier screenshot**: they show their last
@@ -24,10 +18,12 @@
   labelled **Connection lost**. With three devices or more, the acting one
   is large and the others sit in a row beside it.
 - **Drawn actions**: where the action happened, drawn over the screenshot.
-  A tap or click is a ring, a double click a double ring, a mouse move a
-  crosshair. A swipe or a drag is an arrow from start to end, a scroll an
-  arrow in its direction. The screenshot itself is never changed. A tool
-  that does not take a point has nothing to draw.
+  A tap or click is a ring with a dot in its centre, a double click a double
+  ring, a mouse move a mouse pointer. A swipe or a drag is an arrow from
+  start to end, a scroll an arrow in its direction. The marks look like the
+  macOS mouse pointer: black with a white border and a soft shadow, so you
+  see them on light and on dark screens. The screenshot itself is never
+  changed. A tool that does not take a point has nothing to draw.
 - **Moving through a test**: click an action, or press **↑** and **↓**
   (or the arrows below the stage) to step to the previous or next action.
   The line below the stage says where you are, for example

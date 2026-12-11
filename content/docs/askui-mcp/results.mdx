@@ -1,0 +1,46 @@
+---
+icon: ChartColumn
+title: Read results
+description: Let an AI agent read runs step by step, create reports, and work through Dreaming's proposals through AskUI MCP.
+---
+
+An AI agent with [AskUI MCP](/docs/askui-mcp) reads the results of your runs. You
+ask in your own words, for example "Why did the checkout test fail last night?"
+
+## Runs
+
+- **List the finished runs** of a project, newest first, with their results.
+- **Read a run**: while it runs, its status and its new steps; when it has
+  finished, its record and how it ended: completed, failed with its reason,
+  rejected or canceled. The agent can also wait up to a minute for a run to
+  end.
+- **Read the steps** of a run's conversation: what the AskUI agent saw, did and
+  concluded. Screenshots are left out unless the agent asks for them.
+- **Delete a run**, after you agreed. It cannot be undone.
+
+That way the agent can tell you which step failed and why. See
+[Run report](/docs/results/run-report).
+
+## Reports
+
+- **Management report**: the figures of a period per test and plan, as AskUI
+  Desktop creates it. AskUI writes it as PDF, HTML and JSON into the project's
+  `reports` folder. See [Management report](/docs/results/management-report).
+- **A run's report**: a test's Execution Report, or the run's summary, as PDF,
+  JSON or JUnit XML in the `reports` folder. See [Export](/docs/results/export).
+
+A report takes a moment. The agent waits for it, and can stop it.
+
+## Dreaming
+
+[Dreaming](/docs/extending/dreaming) studies a project's finished runs and
+proposes improvements. The agent can:
+
+- Read whether Dreaming is on and whether enough runs are there for a pass.
+- Start a pass, or stop it. The run service runs the pass, so it goes on when the
+  agent's session ends.
+- Read the proposals and advisories that wait for a decision.
+- Accept a proposal, which writes its edit into the project, or reject it, so
+  Dreaming does not offer it again.
+
+An accept onto a file with unsaved changes in AskUI Desktop is refused.

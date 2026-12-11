@@ -52,7 +52,7 @@ definitions, the tooling the agent may use: every artifact is a plain file.
 | `plans/` | Test plans: which cases make up the smoke set, the regression pack, and on which device they run | [`smoke.yaml`](/docs/writing-tests/plans) |
 | `procedures/` | Keywords, as in keyword-driven testing: write a sequence once, call it from any case with parameters | [`login_to_ui.md`](/docs/writing-tests/procedures) |
 | `utils/` | The permitted tooling and output conventions: [built-in tools](/docs/extending/tools), [MCP servers](/docs/extending/mcp), [custom C# tools](/docs/extending/custom-tools), the [report format](/docs/extending/reporting), and the [status definitions](/docs/extending/reporting#status-definitions) (written at the first run) | `format.md`, `status.md`, `custom_tools/query_admin_api.cs` |
-| `askui.json` | The Project's settings the team shares: the model, when a test gets an [Execution Report](/docs/extending/reporting), [In-Flight Guidance](/docs/extending/in-flight-guidance), see [Configure the CLI](/docs/running-tests/cli-configuration#settings) | `"reporting": { "createReport": "failures" }` |
+| `askui.json` | The Project's settings the team shares: the model, when a test gets an [Execution Report](/docs/extending/reporting), [In-Flight Guidance](/docs/extending/in-flight-guidance), see [Configure the CLI](/docs/cli/configure#settings) | `"reporting": { "createReport": "failures" }` |
 | `devices.json` | The test environments, each with its own [prompt text](/docs/writing-tests/agents-and-prompts#device-prompt), see [Devices](/docs/devices) |, |
 | `schedules.json` | The execution schedule, [recurring runs](/docs/running-tests/scheduling) |, |
 | `agent_workspace/` | Test evidence: [execution logs, results, reports, screenshots](/docs/results). Generated per run, not versioned |, |
@@ -76,9 +76,10 @@ project files that are missing and changes nothing else. The templates:
   website and its devices. Creating it starts the guided walkthrough (the tour and
   Getting started) for that project.
 
-Once you have opened a project, the Home page shows your **Recent projects** first,
-with both templates as cards below them; a template card asks straight away where to
-create the project.
+Once you have opened a project, the Home page reads **Welcome back**. Under the
+title sit **Open existing project**, **New from template** and **Clone from Git**.
+Below them come your **Recent projects**, then the templates as tiles under **Start
+from a template**. A template tile asks straight away where to create the project.
 
 **Open existing project** on a folder that is not an AskUI Project yet (it has
 no `tests` folder) asks first. **Yes, set it up** adds only what AskUI needs: the
@@ -100,21 +101,22 @@ Below the actions, **Switch to a recent project** lists the projects you opened
 before. A click closes the open project and opens the other one.
 
 To open another folder or clone a repository, close the project first. The
-Home page then offers **Open an existing project…** and **Clone from Git**.
+Home page then offers **Open existing project** and **Clone from Git**.
 
 ### Apply an update
 
 A teammate can send you changes to a project as a ZIP file. The update adds new
 files and replaces files that changed. It can also remove files.
 
-1. In the project menu, click **Apply update**.
-2. Paste the path of the ZIP file, or click **Browse…** and pick it.
+1. In the project menu, click **Apply update**. **Apply an update** opens as a page.
+2. Paste the path of the ZIP file under **Update file**, or click **Browse…** and
+   pick it.
 3. Check the line under the field. It counts the project files and the
    deletions in the update.
 4. Click **Review changes**.
 5. Read the lists **Added**, **Changed** and **Deleted**.
-6. Click **Apply**. The button shows the number of changes. The dialog closes
-   and the project shows the new files.
+6. Click **Apply**. The button shows the number of changes, for example
+   **Apply 3 changes**. The page closes and the project shows the new files.
 
 Nothing changes in the project before you click **Apply**. If the project is
 a Git repository with uncommitted changes, the review warns you. Commit them
@@ -150,13 +152,13 @@ the update. Check your devices after you apply an update that contains
 
 ### Export a project
 
-1. In the project menu, click **Export project**.
+1. In the project menu, click **Export project**. It opens as a page.
 2. To add runs, switch on **Include agent workspace**. Then choose **Runs from
    the last N days** or **All runs**.
 3. Click **Export…** and choose where to save the ZIP file.
 
 The project files are always in the export. Secrets, app settings and Git
-history are never in it. The dialog shows how many files and runs go in, and
+history are never in it. The page shows how many files and runs go in, and
 the approximate size.
 
 The ZIP holds the project inside a folder with the project's name. A teammate
@@ -219,8 +221,9 @@ setting belongs to you on this computer, not to the project.
 
 **Get an existing project**
 
-1. On the Home page, choose **Clone from Git** and paste the repository URL
-   (`https://…` or `git@…`).
+1. On the Home page, choose **Clone from Git**. It opens as a page.
+2. Paste the **Repository URL** (`https://…` or `git@…`) and click **Clone**.
+3. Choose the folder to clone into.
 
 **Keep run artifacts out**
 

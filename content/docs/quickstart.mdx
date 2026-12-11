@@ -10,7 +10,8 @@ download AskUI Desktop, sign in, walk the onboarding wizard, and run the
 demo project's test on your own machine.
 
 <Callout title="What you need">
-A Windows or macOS machine. No prior automation experience required.
+A Windows machine or a Mac with macOS 15 or newer, Apple Silicon or Intel. No
+prior automation experience required.
 </Callout>
 
 ---
@@ -35,6 +36,14 @@ extra runtimes needed.
     description="Notarized, Apple Silicon."
     source="docs_desktop_download"
     label="mac-arm64"
+    os="macOS"
+  />
+  <DownloadLink
+    title="macOS (Intel)"
+    href="https://files.askui.com/releases/AskUIDesktop/latest/AskUI-Desktop-latest-Installer-Mac-X64.dmg"
+    description="Notarized, Intel."
+    source="docs_desktop_download"
+    label="mac-x64"
     os="macOS"
   />
 </Cards>
@@ -91,7 +100,8 @@ On first launch, AskUI Desktop opens a short setup wizard.
 <Step>
 **Grant system permissions** *(macOS only).* Allow **Screen Recording** and
 **Accessibility** so the agent can see the screen and control input. The status
-flips green automatically once granted.
+flips green automatically once granted. Later, both show under **Settings → AgentOS →
+Computer → Access to this Mac**, as **See the screen** and **Use the mouse and keyboard**.
 </Step>
 <Step>
 **Where do you want to test?** Tick **Web**, **Desktop** and/or **Android**.
@@ -102,13 +112,16 @@ browser for Web (about 170 MB), AgentOS for Desktop, and, once you accept Google
 licenses, the Android SDK and an emulator (about 1–1.5 GB). You can go on with the
 next steps while it downloads.
 
+On an Intel Mac, **Desktop** stays disabled: AgentOS is not yet available for
+Intel Macs, see [What works on an Intel Mac](/docs/get-started/install-desktop#what-works-on-an-intel-mac).
+
 On a Mac you can also tick **iOS**. An iOS simulator needs Xcode and idb_companion,
 which you install yourself: the card lists the steps, with the command to copy, and
 **Check again** turns it ready once both are there.
 </Step>
 <Step>
 **Which model runs your tests?** Signed in with an AskUI account, pick one of the
-AskUI models. We recommend starting with **Claude Haiku**: it is fast, costs the
+AskUI models. We recommend starting with **Claude Haiku 5.5**: it is fast, costs the
 least and runs the demo test well. With a license, check the model you connected
 during license setup, or connect another one. The
 [AskUI model guide](https://www.askui.com/downloads/askui-ai-models-inference-guide.pdf)
@@ -134,11 +147,13 @@ you want to do it later.
 **How should AskUI Desktop update?** Keep **Install updates automatically** to get
 new versions as they come out, or choose **Only tell me when an update is
 available** to decide yourself when the app changes. Change it any time under
-**Settings → This machine → App updates**.
+**Settings → General → App updates**.
 </Step>
 <Step>
 **You're ready to test.** Watch the short quick start video, or open the tutorial
-series. Then click **Start with the demo project**: AskUI creates it in
+series. **Open in browser**, next to Full screen, plays the video in your browser
+from where you are, so you can watch it beside the app. Then click **Start with
+the demo project**: AskUI creates it in
 `Documents/AskUI demo project` (or **Choose another folder**) and opens it.
 **Skip the demo** opens the app without a project.
 </Step>
@@ -163,10 +178,10 @@ The dashboard walks you to your first passing test:
   reports, the conversation log, and Export (**Next**, or **Skip tour**).
 - **Setting up your devices** on the dashboard shows the downloads still running,
   with the time left, and **Retry** or **Resume** when one stopped. The same
-  downloads show under **Settings → This machine**.
+  downloads show under **Settings → AgentOS**.
 
-To walk the wizard and Getting started again, open **Settings → About →
-Setup assistant**.
+To walk the wizard and Getting started again, open **Settings → General** and click
+**Run setup assistant again**. The open project closes.
 
 <Callout title="Make it yours">
 Once the demo test passes, open `tests/ui.md` on the Tests page and describe your own
@@ -178,7 +193,7 @@ single most important file for reliable runs. See
 <Callout title="Automating another computer?">
 For the computer AskUI Desktop runs on, the onboarding sets up **AgentOS**, the
 runtime that controls the screen, keyboard and mouse, when you tick **Desktop**
-(later: **Settings → This machine → Computer**). Install AgentOS yourself only to
+(later: **Settings → AgentOS → Computer**). Install AgentOS yourself only to
 automate a remote computer, a VM or a CI runner, to run with elevated rights, or to
 keep the session running on a machine that boots to the login screen. The
 [OS Service installer](/docs/agentos/installation/service) covers these on Windows.
@@ -199,7 +214,7 @@ You have a working project. Here is where to go from here:
     Understand what each folder in a Project does and how the runner picks up
     setup, teardown, and shared procedures automatically.
   </Card>
-  <Card title="Run from the CLI" href="/docs/running-tests/install-cli">
+  <Card title="Run from the CLI" href="/docs/cli/install">
     Once your project runs locally, move it to CI in minutes with `askui run`.
     Works with GitHub Actions, GitLab CI, and any headless environment.
   </Card>

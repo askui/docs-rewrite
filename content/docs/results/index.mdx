@@ -15,30 +15,35 @@ reports**, **Conversation log**, and **Downloads**.
 | --- | --- | --- | --- | --- |
 | [Results](#results) | The figures and the status of every test of one run | The run, from the recorded results | The run's **Results** tab. On disk: `summary_report.md` | Testers and test leads |
 | [Execution report](/docs/results/run-report#execution-report) | One test, step by step, with screenshots | A separate agent, after the test, per the project's [report format](/docs/extending/reporting#report-format) | The run's **Execution reports** tab. On disk: `<test>/<test>_report.md` | Testers and anyone who reviews a test |
-| [Conversation log](#conversation-log) | Each test as its checklist, with every action of the agent and every device's screen at that moment | The run, live while it runs, kept afterwards | The run's **Conversation log** tab. On disk: `conversation.json` | Anyone who needs to see what the agent did |
+| [Conversation log](#conversation-log) | Each test's actions, one after another, with every device's screen at each action | The run, live while it runs, kept afterwards | The run's **Conversation log** tab. On disk: `conversation.json` | Anyone who needs to see what the agent did |
 | [Developer Report](#developer-report) | The self-contained HTML file of one run, formerly the HTML report, with every execution, its tokens, and its cost | The run, when it ends | Right-click the run, **Open Developer Report**. Opens in your browser. On disk: `report.html` | Developers who debug a run |
 | [Management Report](/docs/results/management-report) | One report over many runs in a date range | You, on demand. Built without an AI model | **Create management report** at the foot of the runs list. Exported as PDF, JSON, or JUnit XML | Test managers and release sign-off |
 
 ## Pick a run
 
-The runs list on the left of the **Runs** page shows one line per run. Runs
-that are queued or running sit on top under **Queued** and **Running**. Past
-runs follow, grouped by when they ran: **Today**, **Yesterday**, and so on.
+The runs list on the left of the **Runs** page shows each run in two lines.
+Runs that are queued or running sit on top under **Queued** and **Running**.
+Past runs follow, newest first, grouped by when they ran: **Today**,
+**Yesterday**, and so on.
 
-{/* TODO screenshot: the Runs page with the runs list (one line per run, a worst-status marker with its count) and a finished run open on its Results tab. Capture as desktop-runs-results. */}
+{/* TODO screenshot: the Runs page with the runs list (two lines per run: name and number of tests, then a count per status) and a finished run open on its Results tab. Capture as desktop-runs-results. */}
 
-Each line reads, from left to right:
+The first line of a run reads, from left to right:
 
 - **Trigger icon**: what started the run, for example a schedule, the CLI,
   or an AI agent. Hover over it for its name.
 - **Name**: the plan the run executed, or its tests (`login_test +2 more`).
   A run that failed during setup still carries the names of the tests it
-  was started for.
-- **Plan variant**: the variant of the plan the run used, when it has one.
-  When another run of the same name ran that day, the start time follows.
-- **Worst status**: the most severe status among the run's tests, with how
-  many tests ended with it. The order is Failed, Broken, Unclear, Blocked,
-  Warning, Skipped, Passed. Hover over it to read it in words.
+  was started for. When another run of the same name ran that day, the
+  start time follows.
+- **Number of tests**, at the right: how many tests the run has. A run that
+  failed before any test ended shows a **Run failed** marker there instead;
+  hover over it to read why.
+
+The second line counts the run's tests per status: each status that a test
+ended with, with its count and its icon, worst first. The order is Failed,
+Broken, Unclear, Blocked, Warning, Skipped, Passed. Hover over a count to
+read it in words.
 
 A running run shows a spinner and how many of its tests are done, for
 example `34/84`. A queued run shows its reason when you hover over it, and
@@ -74,7 +79,7 @@ The four tabs:
 - **Results**: the figures and every test's status ([below](#results)).
 - **Execution reports**: the report of each test, with their count
   ([below](#execution-reports)).
-- **Conversation log**: each test as its checklist beside the devices
+- **Conversation log**: each test's actions beside the devices
   ([below](#conversation-log)).
 - **Downloads**: the files the browser of the run downloaded, with their
   count. Click a file to open it in its default app. **Open folder** opens
@@ -127,9 +132,24 @@ Each test has two things:
   with screenshots. A separate agent writes it after the test, from the
   test's conversation. It explains the result and never changes it.
 
+The page shows no status for the run itself. The CLI needs one, for its
+exit code and its summary line, and the recorded results decide it. A run
+passes when no test `FAILED` and every counted test is conclusive: `PASSED`,
+`WARNING`, or `SKIPPED`. A run where every test was `SKIPPED` passes, because
+"not available" is a result. A test that is `UNCLEAR`, `BROKEN`, or
+`BLOCKED` keeps the run from passing, so a setup that did not pass does
+too: it blocks its tests. What each status means:
+[Test statuses](/docs/results/test-statuses).
+
+An error in the conversation does not fail the run by itself, because the
+agent may have recovered from it, for example by retrying a model request.
+A run without any counted test fails, with the error's text or with
+`No tests ran — …`.
+
 Whether a test gets a report depends on the **Create report** setting under
 [Extending → Reporting](/docs/extending/reporting#create-report): always,
-only for failed or broken tests, or never. A
+only for failed or broken tests (`FAILED`, `UNCLEAR`, or `BROKEN`), or
+never. A
 [test plan](/docs/writing-tests/plans#build-a-plan) can override it for its
 runs.
 
@@ -154,6 +174,11 @@ scrolls:
 - The arrows step to the **Previous report** and the **Next report**.
 - **Show in conversation log** opens the test in the conversation log.
 - **Export** saves the report as PDF, JSON, or JUnit XML.
+
+On a window 1440 px wide or more, the **Test file** column beside the report
+shows the test file behind the open report. **Hide details** (the button in its
+header) puts it away, and **Details** in the page header brings it back. On a
+narrower window, **Details** opens it as a drawer.
 
 ### Report states
 
@@ -217,6 +242,7 @@ Once history grows past a screen, search it instead:
 
   {/* TODO screenshot: the open Filter runs panel with When, Outcome, Kind and Started by. Capture as desktop-runs-filter. */}
 
+
   - **When**: **Any**, **Today**, **7 days**, **30 days**, or **Custom**.
     **7 days** and **30 days** count today as one of them. **Custom** shows
     **From** and **To** dates, both days included.
@@ -247,7 +273,8 @@ Each project keeps its own, and it is forgotten when you quit the app.
   it repeats the run, not the plan. It appears in the history as
   `<plan> (Rerun)`.
 - **Rerun only failed** runs only the tests of that run whose result was
-  FAILED or BROKEN, as a single run on the device it used. For a test plan
+  `FAILED`, `UNCLEAR`, `BROKEN`, or `BLOCKED`, as a single run on the
+  device it used. For a test plan
   it appears as `<plan> (Rerun Failed)`. It is greyed out, with the reason,
   when nothing failed or when none of the failed tests' files can be found.
 
@@ -286,7 +313,7 @@ The **Conversation log** tab shows what the agent did in each test. Where
 the report gives the result, the log is the execution record: open it when
 a status alone doesn't explain what happened.
 
-{/* TODO screenshot: desktop-conversation-log is outdated. Capture the Conversation log tab of a finished run: the tile strip, a test's checklist with one item open, and the device stage with a drawn action. */}
+{/* TODO screenshot: desktop-conversation-log is outdated. Capture the Conversation log tab of a finished run: the tile strip, a test's actions with one picked, and the device stage with a drawn action. */}
 
 <img
   src="/docs-rewrite/screenshots/desktop-conversation-log.png"
@@ -295,6 +322,24 @@ a status alone doesn't explain what happened.
 />
 
 <include>../../_shared/conversation-elements.mdx</include>
+
+### Before the first test
+
+Some things happen outside the tests: the devices start, tools load, and
+the run can leave notices, for example a custom tool that was skipped or an
+MCP server that did not connect. When a run has something to say about
+this, a banner sits below the tile strip: amber for notices, red when an
+error stopped the run. **Details**, at its right, opens the **Run** entry:
+
+- **Devices**: one line per device, with its kind, whether it got ready,
+  and how long it took.
+- **Tools**: each tool load that took time.
+- **Notices**: each notice once, with its details and its remedy.
+- **Errors**: the run's errors, or **Why the run stopped**.
+
+A run without notices shows no banner. A run that stopped before its first
+test opens on the Run entry, with the reason and what to fix; the tiles of
+its planned tests read **not started**.
 
 During a run the same view follows the run live,
 [Watch it live](/docs/running-tests#watch-it-live).
@@ -391,4 +436,4 @@ Run folders are independent of each other, archive or delete old ones as
 your evidence-retention policy requires; the Runs list and
 [Dashboard](/docs/results/dashboard) reflect whatever folders exist. The
 folder is [gitignored](/docs/projects#git-versioning--sync) by design. From
-the [CLI](/docs/running-tests/cli), `--output` overrides the location.
+the [CLI](/docs/cli/reference), `--output` overrides the location.

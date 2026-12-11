@@ -59,25 +59,24 @@ finishes.
 ### Conversation log
 
 The **conversation log** is the run's detailed **test execution log**: it shows
-how the agent worked through your test case, item by item, like watching a
-tester do it. Open the run's **Conversation log** tab. While a run goes on,
-the page opens there and follows the agent.
+how the agent worked through your test case, action after action, like
+watching a tester do it. Open the run's **Conversation log** tab. While a run
+goes on, the page opens there and follows the agent.
 
-{/* TODO screenshot: the Conversation log tab of the hello_world run: the checklist with its ticked items and the device stage with a drawn click. */}
+{/* TODO screenshot: the Conversation log tab of the hello_world run: the list of actions and the device stage with a drawn click. */}
 
-Read it from left to right:
+Read it from top to bottom, then left to right:
 
-- **The checklist**: your test as you wrote it, its **Preconditions**,
-  **Steps**, and **Postconditions**. The agent reports each item it starts
-  and how it ended, so the items tick one after another: **Running**, then
-  **Passed** or **Failed**. In our run, step 1 "Open the Notes app."
-  passed, then the steps that create the note and type the text.
-- **The actions**: click an item to open what the agent did for it, for
-  example a **click** and a **type** action. These are its *tool calls*.
+- **The test**: its title, its file, and its status with the agent's reason,
+  for example **Passed** and "The note shows Hello World."
+- **The actions**: what the agent did, one after another, in the order it did
+  it, for example a **click** and a **type** action. These are its *tool
+  calls*.
 - **The device stage**: the device's screen at the action you picked. The
   agent works in screen coordinates, like a human aiming the mouse, and the
-  stage draws where it clicked as a ring over the screenshot. That
-  screenshot is your proof the pass is real.
+  stage draws where it clicked as a ring over the screenshot, black with a
+  white border like the mouse pointer. That screenshot is your proof the
+  pass is real.
 
 Press **↑** and **↓** to step through the actions and watch the screen
 change. A failed tool call shows red only when the test ended on it; the
@@ -211,12 +210,18 @@ status is the result the agent recorded at the end of the test:
 a test to reach a pass.\
 **`WARNING`**: passed, but with a caveat worth your attention (slow response, minor
 visual deviation).\
-**`FAILED`**: the step executed, but the actual result didn't match the
-expected one.\
-**`SKIPPED`**: intentionally not executed, e.g. a precondition wasn't met.\
-**`BROKEN`**: the test ran but couldn't finish: a crash or an
-infrastructure problem, not a functional result. A test that never started
-is `SKIPPED`, not `BROKEN`.
+**`FAILED`**: a proven defect: the agent's action reached the right
+target, and the application answered wrongly or not at all.\
+**`SKIPPED`**: what the test needs is not available on this system.\
+**`UNCLEAR`**: the agent could not tell whether the application behaved
+as expected. The reason names what was missing and where it looked.\
+**`BROKEN`**: the test system failed: a crash or an infrastructure problem,
+not a functional result.\
+**`BLOCKED`**: the run never finished the test, for example after a failed
+setup or because you stopped the run.
+
+What each status means in detail, and which ones are conclusive:
+[Test statuses](/docs/results/test-statuses).
 
 For details and the run summary, see
 [Test results and reports](/docs/results/run-report).
