@@ -24,7 +24,8 @@ building, see [Test as a developer](/docs/cli/as-a-developer).
    [plan variants](/docs/writing-tests/plans#plan-variants) starts one run per
    variant, or only the variant the agent names. The agent can also name the
    [apps under test](/docs/apps-under-test) the runs get instead of the plan's,
-   as `--app` does in the CLI.
+   as `--app` does in the CLI. A run that chooses no app gets every app of the
+   project.
 2. The run goes to the run service. If the run service is not running, AskUI starts it.
 3. The agent follows the run step by step until it ends. It can also wait for the
    end, up to a minute per question, instead of asking again and again.

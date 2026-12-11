@@ -8,7 +8,9 @@ description: Definitions for key terms used across AskUI documentation.
 | **Access token** | A credential that authenticates the CLI or an external integration with the AskUI Hub. Every token belongs to exactly one workspace and has an expiry date. See [Workspaces](/docs/account-billing/workspaces). |
 | **AgentOS** | The runtime layer that gives the AI agent direct OS-level control: keyboard, mouse, screen capture, and system functions. Runs on Windows, macOS, and Linux. |
 | **Annotation** | A marked region around a UI element with metadata including its name, text content, and bounding box coordinates. |
-| **App under test** | What the agent tests, such as an HMI, a web shop or a CLI. It lives in `apps/<app>/` with its UI information (`ui.md`), its procedures and its variants. See [Apps under test](/docs/apps-under-test). |
+| **App knowledge** | What the agent should know about an app under test: its screens for a UI, its commands for a CLI, its tools for an MCP server, its endpoints for an API. Saved in the app's `ui.md`. See [App knowledge](/docs/writing-tests/agents-and-prompts#app-knowledge). |
+| **App under test** | What the agent tests, such as an HMI, a web shop or a CLI. It lives in `apps/<app>/` with its app knowledge (`ui.md`), its procedures and its variants. See [Apps under test](/docs/apps-under-test). |
+| **App variant** | The same app under test with small differences, such as a market or a customer. It states only what differs from its app. See [Variants](/docs/apps-under-test#variants). |
 | **Bounding box** | A rectangle defined by coordinates that describes the location and size of a UI element on screen. |
 | **Companion Mode** | An AgentOS control mode where AgentOS runs on an external device (e.g. Raspberry Pi) and controls the target through hardware interfaces. No software installation on the target is required. |
 | **Conversation log** | Every message of a run, one after another, live and afterwards. The raw record of the run, not a report. Stored as `conversation.json`. See [Conversation log](/docs/results#conversation-log). |

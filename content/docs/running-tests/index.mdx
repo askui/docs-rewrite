@@ -24,12 +24,24 @@ description: Start a run from the Tests page and watch the agent execute it live
   className="mt-4 max-w-full rounded-md border border-fd-border shadow-sm"
 />
 
-## Pick the app under test
+## Pick the apps under test
 
 In a project with several [apps under test](/docs/apps-under-test), or with one
-app that has variants, a picker sits beside the **Run** button. It sets the app
-or variant whose UI knowledge a test or folder run gets. The picker is hidden in a
-project with one app and no variants: every run gets that app.
+app that has variants, a picker sits beside the **Run** button. It sets the apps
+whose app knowledge a test or folder run gets.
+
+- By default the picker reads **All apps**: the run gets every app of the
+  project, each app itself, without its variants.
+- Tick one or more apps to run with only those. For an app with variants, pick
+  the app itself or one of its variants, at most one per app.
+- The button then names the apps you picked. Untick all of them to go back to
+  **All apps**.
+
+AskUI Desktop remembers your choice for each project while it runs. After a
+restart, the picker reads **All apps** again.
+
+The picker is hidden in a project with one app and no variants: every run gets
+that app.
 
 A [test plan](/docs/writing-tests/plans#choose-the-apps) chooses its apps
 itself.

@@ -13,7 +13,7 @@ belongs, versioned with your testware:
 | Capabilities and error discipline | Built into the app | No, it keeps runs honest |
 | Device knowledge | Built into the app, plus what the connected device reports | No, it comes with every device |
 | Device prompt | Each device profile (`devices.json`) | Only when the machine has quirks |
-| UI information | `apps/<app>/ui.md`, one per [app under test](/docs/apps-under-test) | Yes, the file you invest the most in |
+| App knowledge | `apps/<app>/ui.md`, one per [app under test](/docs/apps-under-test) | Yes, the file you invest the most in |
 | Status definitions | `utils/status.md`, written at the first run | No, every project uses AskUI's definitions |
 | Report format | `utils/format.md` (read by the report writer, not the testing agent) | When your reporting needs differ |
 | Rules | `tests/rules.md` (and per suite) | Yes, your rules override everything above |
@@ -114,13 +114,13 @@ An Android device that is a car's head unit but doesn't report itself as
 Android Automotive is treated like a phone. Say what it is in its prompt, for
 example which system-bar buttons replace Back and Home.
 
-## UI information
+## App knowledge
 
 `apps/<app>/ui.md`, where the agent learns your application, the domain
 knowledge that lets a
 [colleague without domain knowledge](/docs/writing-tests/step-constructs)
 execute your tests. Each [app under test](/docs/apps-under-test) has one. You
-edit it on the **Apps** page. The blank template's app ships with placeholders:
+edit it on the app's **App knowledge** tab on the **Apps** page. The blank template's app ships with placeholders:
 
 ```markdown
 ## Navigation
@@ -139,9 +139,10 @@ This is also where you steer **how** the agent operates your UI, "enter
 numbers via the on-screen numpad, never the keyboard"
 ([more](/docs/writing-tests/step-constructs#beyond-steps)).
 
-A run gets the UI information of the apps it chose, each under its own
+A run gets the app knowledge of its apps, each under its own
 heading. A [variant](/docs/apps-under-test#variants) adds its own text after its
-app's, and wins where the two disagree. Which apps a run gets:
+app's, and wins where the two disagree. A run that chose no app gets every app
+of the project. See
 [Which apps a run gets](/docs/apps-under-test#which-apps-a-run-gets).
 
 For an app that is no UI, such as a CLI, an MCP server or an API, the same file
@@ -149,21 +150,22 @@ describes its commands, tools or endpoints. See
 [App types](/docs/apps-under-test#app-types).
 
 <Callout type="info" title="Or let PromptForge draft it">
-You don't have to write `ui.md` by hand: open the app on the **Apps** page and
-click **Open PromptForge** to have the model draft it from a description and
+You don't have to write `ui.md` by hand: open the app on the **Apps** page, go to
+its **App knowledge** tab and click **Open PromptForge** to have the model draft it from a description and
 screenshots of your app. See [Forge](/docs/extending/forge).
 </Callout>
 
-### UI information in the tests folder
+### UI descriptions in the tests folder
 
-Projects made with an earlier AskUI Desktop keep their UI information in
+Projects made with an earlier AskUI Desktop keep their UI descriptions in
 `tests/ui.md` and in the `ui.md` of each folder. A project without an `apps/`
 folder runs exactly as before: the files accumulate top-down, `tests/ui.md`
 first, then each folder's on the way to the test. A run then shows a notice that
 asks you to move them into an app. AskUI Desktop offers the move when you open
 the project, see
 [Move UI descriptions out of the tests folder](/docs/apps-under-test#move-ui-descriptions-out-of-the-tests-folder).
-In a project with apps, runs ignore the `ui.md` files of the tests folder.
+In a project with apps, runs ignore the `ui.md` files of the tests folder, and
+a notice in the run says so.
 
 ## Report format
 

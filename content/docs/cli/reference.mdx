@@ -108,7 +108,7 @@ nothing ran, so the pipeline never shows green for nothing.
 | `--project <dir>` | current directory | The AskUI Project root (`tests/`, `procedures/`, `plans/`, `utils/`, `devices.json`). |
 | `--output <dir>` | `<project>/agent_workspace/<timestamp>` | Results directory for the Developer Report, the summary, the recorded results, and screenshots. Named in local time, as AskUI Desktop names its runs. |
 | `--reporter <list>` | `html,md` | Reports the console names, comma-separated: `html`, `md`, `junit`. `junit` also writes `junit.xml`. See [Reports](#reports). |
-| `--app <app>` | the plan's apps, or the project's only app | [App under test](/docs/apps-under-test) the run gets, as `app` or `app/variant`. Repeat it for several apps. Not with `--variant`. See [Apps under test](#apps-under-test). |
+| `--app <app>` | the plan's apps, or every app of the project | [App under test](/docs/apps-under-test) the run gets, as `app` or `app/variant`. Repeat it for several apps. Not with `--variant`. See [Apps under test](#apps-under-test). |
 | `--variant <name>` | none | [Plan variant](/docs/writing-tests/plans#plan-variants) of `--plan` to run, with its device and apps. Not with `--app`. |
 | `--device <profile>` | the plan's device, or the only profile | Device profile from `devices.json`, by id or by a name only one profile has. |
 | `--surface <kind>` | none | Ad-hoc run without a profile: `agent-os`, `web`, `android`, or `ios`. Excludes `--device`. |
@@ -218,13 +218,14 @@ does not load stops the run with exit code 3, and the message names the URL.
 
 ## Apps under test
 
-A run gets the UI information and procedures of its
+A run gets the app knowledge and procedures of its
 [apps under test](/docs/apps-under-test), the same way as a run in AskUI
 Desktop:
 
-1. **`--app`**, or the plan's apps: the run gets those apps.
-2. **The project's only app**: when the project has exactly one app.
-3. **Otherwise** the run gets no UI knowledge, and a notice says so.
+1. **`--app`**, or the apps of the plan or plan variant: the run gets those
+   apps.
+2. **Otherwise** the run gets every app of the project, each app itself,
+   without its variants.
 
 ```bash
 # One test against the US variant of the infotainment app
@@ -262,6 +263,7 @@ askui apps set-type <app> <type> [--project <dir>]
   `ui.md` describes: screens, commands, tools or endpoints. A variant takes the
   type of its app, so name the app, not the variant.
 
+A `--project` folder that does not exist stops both commands with exit code 3.
 Both work as the Apps page of AskUI Desktop does. Create and edit apps there, or
 through [AskUI MCP](/docs/askui-mcp/write-tests#apps-under-test).
 

@@ -14,7 +14,7 @@ draft to read and refine — not a finished product.
 There are three Forges:
 
 - **[PromptForge](#promptforge--ui-prompts-from-screenshots)** drafts your
-  [UI information](/docs/writing-tests/agents-and-prompts#ui-information) (`ui.md`)
+  [app knowledge](/docs/writing-tests/agents-and-prompts#app-knowledge) (`ui.md`)
   from screenshots of the app under test, from a recording in which you show and
   explain it, or from a description alone.
 - **[ToolForge](#toolforge--custom-tools-from-a-description)** drafts a
@@ -45,14 +45,15 @@ not saved anywhere.
 ## PromptForge — UI prompts from screenshots
 
 `ui.md` tells the agent what your app looks like and how it behaves — see
-[UI information](/docs/writing-tests/agents-and-prompts#ui-information). Instead of
-writing it, open the app on the [Apps page](/docs/apps-under-test) and click
-**Open PromptForge** under **Let PromptForge draft it**. Save the app first. In a
+[app knowledge](/docs/writing-tests/agents-and-prompts#app-knowledge). Instead of
+writing it, open the app on the [Apps page](/docs/apps-under-test), go to its
+**App knowledge** tab and click **Open PromptForge** under **Let PromptForge
+draft it**. Save the app first. In a
 project without apps, open a `ui.md` in the Tests editor and click **Forge from
 screenshots**.
 
 In a project with several apps, or with variants, pick the app or variant under
-**App under test**. The sections are written into its UI information. For an app
+**App under test**. The sections are written into its app knowledge. For an app
 that is no UI, PromptForge drafts its commands, tools or endpoints instead, see
 [App types](/docs/apps-under-test#app-types).
 

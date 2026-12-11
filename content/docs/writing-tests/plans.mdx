@@ -5,7 +5,7 @@ description: A test plan is a saved selection of tests, the device they run on a
 ---
 
 A test plan is a saved selection of tests, the device they run on, and the
-[apps under test](/docs/apps-under-test) whose UI knowledge the runs get. You
+[apps under test](/docs/apps-under-test) whose app knowledge the runs get. You
 build it once by checking tests and picking a device, then run the whole
 selection with one click, again and again, or on a schedule. Nothing infers
 what runs: a plan contains exactly the tests you checked.
@@ -29,7 +29,7 @@ hand: you check tests, pick a device, and the plan is saved for you.
 4. On the **Device** tab, pick the device the plan runs on. Every profile from the
    [Devices page](/docs/devices) is offered, connected or not: a device only
    has to be reachable when the plan runs, not while you build it.
-5. On the **Apps** tab, tick the apps whose UI knowledge the runs get. See
+5. On the **Apps** tab, tick the apps whose app knowledge the runs get. See
    [Choose the apps](#choose-the-apps).
 6. Optional: on the **Reports** tab, under **Execution reports**, pick which tests of this plan get
    an [execution report](/docs/results/run-report#execution-report):
@@ -54,13 +54,13 @@ to discard them.
 ## Choose the apps
 
 The **Apps** tab lists the project's [apps under test](/docs/apps-under-test).
-Tick the apps whose UI knowledge the plan's runs get. For an app with
+Tick the apps whose app knowledge the plan's runs get. For an app with
 [variants](/docs/apps-under-test#variants), pick the app itself or one of its
 variants. A plan takes at most one variant per app.
 
-With no app ticked, the runs get the project's only app. In a project with
-several apps, they then get no UI knowledge, and the line above the list says
-so.
+With no app ticked, the runs get every app of the project, each app itself,
+without its variants. The line above the list names them. An app that you
+create later is part of those runs too.
 
 An app the plan names that the project no longer has stays in the list, marked
 as missing, with a button to remove it from the plan.
@@ -85,8 +85,9 @@ point to the **Variants** tab.
 
 On the **Test Plans** page, each variant is a row below its plan:
 
-- **Run** on the plan starts every variant, one run each.
-- **Run** on a variant's row starts only that variant.
+- **Run** on the plan starts every plan variant, one run each.
+- **Run** on a plan variant's own row starts only that plan variant. The arrow
+  (▾) beside the plan's **Run** does not list the plan variants.
 
 In the CLI, `askui run --plan <plan> --variant <name>` runs one variant. See
 [the CLI reference](/docs/cli/reference#apps-under-test).
@@ -259,8 +260,8 @@ variants:
   subfolders, still as folder entries).
 - **`device`**: the device the plan runs on, by profile id from
   `devices.json`.
-- **`apps`**: the apps whose UI knowledge the runs get, as `app` or
-  `app/variant`. Absent means none was chosen (see
+- **`apps`**: the apps whose app knowledge the runs get, as `app` or
+  `app/variant`. Absent means none was chosen: the runs get every app (see
   [Which apps a run gets](/docs/apps-under-test#which-apps-a-run-gets)).
 - **`variants`**: the plan variants, each with its `name`, `device` and
   `apps`. A plan with variants has no `device` or `apps` of its own.

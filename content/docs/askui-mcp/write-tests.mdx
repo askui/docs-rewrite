@@ -12,7 +12,7 @@ and checks the order list".
 
 1. The agent reads the project's authoring guide first. It holds the test format,
    the project's procedures and how to call them, the tools the agent of a run
-   has, and the project's rules and UI knowledge.
+   has, and the project's rules and app knowledge.
 2. It reads the tests and procedures that are already there, so a new test calls
    a procedure instead of repeating its steps.
 3. It writes the test into the `tests` folder.
@@ -26,7 +26,7 @@ A new test shows in the file tree of the **Tests** page.
 - **Tests and procedures**: create, change, move and rename them. Plans and
   triggers that name the old path keep naming it, as in AskUI Desktop.
 - **Folder conventions**: a folder's setup, teardown and rules, and in a project
-  without apps, its UI knowledge.
+  without apps, its UI descriptions.
 - **Report format**: the project's `utils/format.md`. See
   [Reporting](/docs/extending/reporting#report-format).
 - **Test plans**: create a plan, choose its tests and folders, the devices
@@ -35,7 +35,9 @@ A new test shows in the file tree of the **Tests** page.
   [plan variants](/docs/writing-tests/plans#plan-variants), each a named device
   with its apps.
 - **Delete**: a test, a procedure, a folder, a plan, a plan variant, a custom
-  tool, an app or a variant, after you agreed. It cannot be undone.
+  tool, an app or a variant, after you agreed. It cannot be undone. When test
+  plans still choose a deleted app, the answer names them, for example
+  `(still chosen by smoke, regression/bench-us)`.
 
 ## Apps under test
 
@@ -49,6 +51,10 @@ The agent works with [apps under test](/docs/apps-under-test) as you do on the
   names another type. A variant takes its app's type.
 - **Rename** an app or a variant. The plans that choose it follow the rename.
 
+Creating an app changes no test plan. A run that chooses no app gets every app
+of the project, see
+[Which apps a run gets](/docs/apps-under-test#which-apps-a-run-gets).
+
 The project's authoring guide names the apps, so a test the agent writes leaves
 UI details to the app's `ui.md`.
 
@@ -59,7 +65,7 @@ The agent can start the same Forges as AskUI Desktop. See
 
 - **TestForge** makes tests from a description, or from PDFs, CSVs and `.mp4`
   videos.
-- **PromptForge** adds UI knowledge to an app's `ui.md` from a description and
+- **PromptForge** adds app knowledge to an app's `ui.md` from a description and
   screenshots. The agent names the app or variant to write to; in a project with
   one app, PromptForge writes to that app.
 - **ToolForge** makes a [custom tool](/docs/extending/custom-tools).

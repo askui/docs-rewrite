@@ -55,7 +55,7 @@ agent may use: every artifact is a plain file.
 
 | Folder / file | In tester terms | Example |
 | --- | --- | --- |
-| `apps/` | The [apps under test](/docs/apps-under-test): per app, its [`ui.md`](/docs/writing-tests/agents-and-prompts#ui-information) (how the application works), its own procedures and its variants | `my-shop/ui.md` |
+| `apps/` | The [apps under test](/docs/apps-under-test): per app, its [`ui.md`](/docs/writing-tests/agents-and-prompts#app-knowledge) (how the application works), its own procedures and its variants | `my-shop/ui.md` |
 | `tests/` | Test suites and test cases. A file is a case (steps, expected results); a sub-folder is a suite with its own `setup.md` / `teardown.md` (entry criteria and cleanup); `rules.md` = standing test instructions | `checkout/pay_with_card.md` |
 | `plans/` | Test plans: which cases make up the smoke set, the regression pack, on which device they run and which apps they test | [`smoke.yaml`](/docs/writing-tests/plans) |
 | `procedures/` | Keywords, as in keyword-driven testing: write a sequence once, call it from any case with parameters | [`login_to_ui.md`](/docs/writing-tests/procedures) |

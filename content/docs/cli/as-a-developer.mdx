@@ -51,7 +51,7 @@ sees both sides:
 - **Your change**: the diff tells it which screens, routes, labels and flows you
   touched.
 - **Your QA project**: through AskUI MCP it reads the tests, the procedures, the
-  UI knowledge of the apps under test and the test plans.
+  app knowledge of the apps under test and the test plans.
 
 It matches the two and answers with a list: each affected test with the reason,
 and the plans that contain it. It also names what the change adds that no test
@@ -78,7 +78,7 @@ MCP.
 ## Add test cases for the feature
 
 1. The agent reads the QA project's authoring guide: the test format, the
-   procedures, the rules and the UI knowledge.
+   procedures, the rules and the app knowledge.
 2. It writes a test for each case of the feature, the happy path and the cases
    that must be refused, and calls the project's procedures instead of repeating
    their steps. From a specification, a PDF or a screen recording, it can use

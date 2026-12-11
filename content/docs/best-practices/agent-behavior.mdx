@@ -1,11 +1,11 @@
 ---
 icon: ScrollText
 title: Agent behavior
-description: How to shape the way the agent acts, the built-in error discipline, the device prompt, UI knowledge, the report contract, and rules that win.
+description: How to shape the way the agent acts, the built-in error discipline, the device prompt, app knowledge, the report contract, and rules that win.
 ---
 
 The system prompt is assembled at run start from the project's files: the
-device profile's prompt, the UI information of the run's apps under test
+device profile's prompt, the app knowledge of the run's apps under test
 (`apps/<app>/ui.md`), AskUI's status definitions (`utils/status.md`), and each
 folder's `rules.md`.
 `utils/format.md` is not part of it: it instructs the report writer. It applies to every test in the project.
@@ -55,9 +55,9 @@ report its operating system: name it here when your tests depend on it.
 The text lives with the profile in `devices.json`, so retargeting a project
 at a different machine means picking a different profile, no file editing.
 
-## UI information: your biggest lever
+## App knowledge: your biggest lever
 
-`apps/<app>/ui.md`, the UI information of an
+`apps/<app>/ui.md`, the app knowledge of an
 [app under test](/docs/apps-under-test), is where the agent learns your
 application. The agent has no
 built-in knowledge of your app, everything it must recognise has to be
