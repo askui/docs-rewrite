@@ -1,0 +1,220 @@
+---
+icon: AppWindow
+title: Apps under test
+description: Keep what the agent knows about each app you test in one place, with variants for markets, customers and versions. One test base then serves every app, bench and variant.
+---
+
+An **app under test** is what the agent tests: an HMI, a web shop, SAP, a
+command-line program. Each app keeps what the agent should know about it, its
+UI information, and its own procedures. Your tests stay free of UI details, so
+the same tests run against every app and variant.
+
+Apps live in the project's `apps/` folder and travel through Git with your tests.
+
+## The Apps page
+
+Open **Apps** in the sidebar. The page lists every app of the project, each with
+its variants indented below it. A row shows the app's name, how many variants it
+has and its type.
+
+- **New app** creates an app.
+- **Edit** on a row opens the app or variant in the editor.
+- The arrow (▾) beside **Edit** holds **New variant** and **Delete**.
+
+At the top of the page, **Apps, variants and plan variants — when to use which**
+explains the four building blocks. See also [When to use which](#when-to-use-which).
+
+## Create an app
+
+1. Open **Apps** and click **New app**.
+2. Enter the **App name**, for example `infotainment`. Use lowercase letters,
+   digits, `-` and `_`, starting with a letter or a digit. The app is saved in
+   `apps/<name>/`.
+3. Choose the **Type**: **UI**, **CLI**, **MCP server** or **API**. See
+   [App types](#app-types).
+4. Describe the app in the field below. For a UI app, write what the agent
+   should know about its screens, menus and labels. See
+   [UI information](/docs/writing-tests/agents-and-prompts#ui-information).
+5. Optional: add the app's own procedures on the **Procedures** tab.
+6. Click **Create app**.
+
+Every test on every device that runs this app reads its UI information.
+
+### Let PromptForge draft it
+
+Instead of writing the UI information by hand, let
+[PromptForge](/docs/extending/forge#promptforge--ui-prompts-from-screenshots)
+draft it from a description of the app, ideally with screenshots, help output or
+docs. You review what it proposes.
+
+1. Save the app first, so PromptForge knows where to write.
+2. Under **Let PromptForge draft it**, click **Open PromptForge**.
+
+PromptForge drafts the knowledge of every type of app: screens for a UI app,
+commands for a CLI, tools for an MCP server, endpoints for an API.
+
+### Procedures of an app
+
+A procedure on an app's **Procedures** tab only makes sense for this app, for
+example `open_settings` on one HMI. Tests call it by name, as any
+[procedure](/docs/writing-tests/procedures). For a run of this app, the app's
+procedure wins over a project procedure of the same name in `procedures/`.
+
+The test editor's slash menu (`/`) offers the procedures of every app and
+variant too, each noted with its app.
+
+## Variants
+
+A **variant** is the same app with small differences: a market, a customer, a
+skin or an app version such as `us-v3`. A variant states only what differs from
+its app.
+
+1. On the **Apps** page, open the arrow (▾) beside the app's **Edit** and click
+   **New variant**.
+2. Enter the **Variant name**, for example `us-v3`.
+3. Under **What differs in this variant**, write only the differences, for
+   example "The settings menu has no Navigation entry".
+4. Click **Create variant**.
+
+**Inherited from** in the editor shows the app's text, read-only. A run of the
+variant gets the app's text first, then the variant's. Where the two disagree,
+the variant wins. A variant's procedure wins over its app's procedure of the
+same name. A variant has the type of its app.
+
+## App types
+
+An app has a type. The type tells the agent what the app's knowledge describes:
+
+| Type | The knowledge is called | It describes |
+| --- | --- | --- |
+| **UI** | UI information | screens, menus and labels |
+| **CLI** | Commands | commands, options, outputs and exit codes |
+| **MCP server** | Tools | tools, their inputs and expected answers |
+| **API** | Endpoints | endpoints, requests, responses and error codes |
+
+The editor labels the knowledge field by the type. For an app that is not a UI,
+the run's prompt says what the app is, for example "The app under test hmi-cli
+is a CLI. Its commands, options, outputs and exit codes:".
+
+<Callout type="warn" title="A CLI, MCP or API app needs access from its device">
+AskUI does not give the agent access to a CLI, an MCP server or an API yet. The
+run's device must provide it: a way to run the commands, MCP access to the
+server, or HTTP access to the base URL. Add that access through a
+[custom tool](/docs/extending/custom-tools) or an
+[MCP server](/docs/extending/mcp). A run of such an app shows a notice that
+says so.
+</Callout>
+
+Change the type on the app in the editor, or with
+[`askui apps set-type`](/docs/cli/reference#apps-under-test). A variant takes
+the type of its app.
+
+## Which apps a run gets
+
+The same rules apply in AskUI Desktop, in the CLI and through AskUI MCP:
+
+1. **Apps were chosen**: the run gets those apps. A
+   [test plan](/docs/writing-tests/plans#choose-the-apps), a
+   [plan variant](/docs/writing-tests/plans#plan-variants), the
+   [app picker](/docs/running-tests#pick-the-app-under-test) beside the **Run**
+   button, or [`--app`](/docs/cli/reference#apps-under-test) chooses them.
+2. **The project has exactly one app**: the run gets that app.
+3. **Otherwise**: the run gets no UI knowledge, and a notice says so.
+
+The device plays no part in this choice. A device's
+[prompt](/docs/devices#create-a-profile) holds only facts about the device and
+its bench.
+
+## When to use which
+
+- **App under test**: one for each UI your tests run against, such as an HMI, a
+  web shop or SAP.
+- **App variant**: the same app with small differences, such as a market, a
+  customer, a skin or a version.
+- **Test plan**: which tests run, on which device, and which apps' UI knowledge
+  the runs get.
+- **Plan variant**: the same tests on another device or with other apps, such as
+  one per bench or HMI.
+
+Rule of thumb: other tests need another plan. The same tests elsewhere need a
+plan variant. Another UI needs another app. The same UI with small changes needs
+an app variant.
+
+## The apps folder
+
+<Files>
+  <Folder name="my-project" defaultOpen>
+    <Folder name="apps" defaultOpen>
+      <Folder name="infotainment" defaultOpen>
+        <File name="ui.md" />
+        <Folder name="procedures" defaultOpen>
+          <File name="open_settings.md" />
+        </Folder>
+        <Folder name="variants" defaultOpen>
+          <Folder name="us-v3" defaultOpen>
+            <File name="ui.md" />
+          </Folder>
+        </Folder>
+      </Folder>
+      <Folder name="hmi-cli" defaultOpen>
+        <File name="app.json" />
+        <File name="ui.md" />
+      </Folder>
+    </Folder>
+    <Folder name="tests" />
+    <Folder name="plans" />
+  </Folder>
+</Files>
+
+- **`ui.md`**: the app's or variant's knowledge.
+- **`procedures/`**: the app's or variant's own procedures.
+- **`variants/<variant>/`**: one folder per variant, one level deep.
+- **`app.json`**: the app's type. Without the file, the app is a UI app:
+
+  ```json title="apps/hmi-cli/app.json"
+  {
+    "version": 1,
+    "type": "cli"
+  }
+  ```
+
+  An `app.json` that names no type AskUI knows shows **Unknown type** on the
+  Apps page. Runs leave that app's knowledge out, with a notice, until you
+  choose the type on the Apps page.
+
+A folder in `apps/` whose name is not a valid name is no app. The Apps page
+names it and asks you to rename it.
+
+## Rename and delete
+
+- **Rename**: change the name in the editor and click **Save**. Test plans that
+  choose the app follow the rename.
+- **Delete**: open the arrow (▾) beside **Edit** and click **Delete**. The
+  folder is removed with everything in it. Test plans that name the app keep
+  the name and show it as missing.
+
+When you create a second app, every test plan and plan variant that chose no app
+gets the first app. A run of those plans keeps its UI knowledge. A message names
+the plans that changed.
+
+## Move UI descriptions out of the tests folder
+
+Projects made with an earlier AskUI Desktop keep their UI descriptions in
+`ui.md` files of the `tests` folder. When you open such a project, AskUI Desktop
+asks **Move your UI descriptions into an app under test?** and lists the files.
+
+- **Move**: every `ui.*` file of the tests folder moves into one app, named after
+  the project. The top-level text comes first, each nested one under a heading
+  that names its folder. You can split it into several apps on the Apps page
+  later.
+- **Later**: the project keeps working as before, and runs warn that the files
+  should move. The question comes back the next time you open the project.
+
+<Callout type="warn">
+An older AskUI Desktop still opens the project after the move, but its runs no
+longer find the UI descriptions. Update together with your team.
+</Callout>
+
+In a project with apps, runs ignore any `ui.md` left in the tests folder. The
+Tests page marks such a file **No longer read — move it to Apps**. Copy what is
+still true into an app, then delete the file.
