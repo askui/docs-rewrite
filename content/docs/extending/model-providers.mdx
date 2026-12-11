@@ -181,11 +181,11 @@ The **protocol** is picked for you, and the form shows which one and why:
 - every other model uses the **OpenAI-compatible** Chat Completions API,
 - on **Azure AI Foundry** the endpoint decides, whatever your deployment is
   called: one ending in `/anthropic` is the Anthropic API, anything else
-  OpenAI-compatible,
+  OpenAI's Responses API,
 - on **Vertex AI** a Claude model uses Vertex's Anthropic API and every other
   model (Gemini) its OpenAI-compatible endpoint; there is nothing to change,
-- on **Anthropic** and **OpenAI** the protocol is the provider's own API; there
-  is nothing to change either.
+- on **Anthropic** and **OpenAI** the protocol is the provider's own API, on
+  OpenAI its Responses API; there is nothing to change either.
 
 If the form can't tell, e.g. a Claude model behind a gateway whose URL doesn't
 end in `/v1`, select **Change** under the model and pick the protocol yourself.
@@ -222,10 +222,13 @@ sections to keep them. They apply to every AskUI Inference model.
   model with vision works; ids come from Anthropic's
   [model list](https://docs.anthropic.com/en/docs/about-claude/models/overview).
   Newer Claude generations also use adaptive thinking automatically.
-- **GPT-6 models**: supported through the OpenAI-compatible protocol:
-  `gpt-6.2-sol`, `gpt-6.1-terra` and `gpt-6-luna`, on the **OpenAI** provider or
-  via OpenRouter on **Other**. They see screenshots and call tools, so they drive a UI,
-  they're just not the path AskUI tests against.
+- **GPT-6 and GPT-5.6 models**: `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna` and
+  `gpt-5.6-sol`, on the **OpenAI** provider or on **Azure AI Foundry**. AskUI
+  reaches them there over OpenAI's Responses API, the only API on which they call
+  tools while they reason. Through a gateway on **Other** they get the Chat
+  Completions API, which refuses their tool calls: the run stops with "Function
+  tools with reasoning_effort are not supported". They see screenshots and call
+  tools, so they drive a UI, they're just not the path AskUI tests against.
 - **Gemini vision models**: `gemini-2.5-pro`, `gemini-3-pro-preview` and
   the Flash variants work the same way: on the **Vertex AI** tab
   (`google/gemini-2.5-flash`), or through any gateway that exposes them
