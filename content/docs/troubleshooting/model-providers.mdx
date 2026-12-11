@@ -60,6 +60,18 @@ incorrectly. Model IDs are case-sensitive and must match exactly.
    - Anthropic: [docs.anthropic.com/models](https://docs.anthropic.com/en/docs/about-claude/models/overview)
    - OpenAI: [platform.openai.com/docs/models](https://platform.openai.com/docs/models)
 
+### 400 Function tools with reasoning_effort are not supported
+
+**What it means:** A reasoning model of OpenAI's (GPT-6, GPT-5.6) was reached over
+the Chat Completions API. That API refuses tool calls while these models reason,
+and the agent needs tools in every step, so the run stops before its first step.
+
+**What to do:**
+1. Update AskUI Desktop: it reaches OpenAI models on the **OpenAI** provider and on
+   **Azure AI Foundry** over OpenAI's Responses API, where they call tools.
+2. Use one of these two providers for the model, not a gateway on **Other**.
+3. Or pick a model without this limit, e.g. a Claude model.
+
 ### Vertex AI: model not enabled or not served in this location
 
 **What it means:** Vertex AI answered 404 for the model. Either the model is not
