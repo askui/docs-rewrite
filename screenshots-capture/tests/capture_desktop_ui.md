@@ -21,20 +21,26 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
       Caution: Use the **Pixel 9 (for Mac)** profile if you are operating a Mac!
    2. Open the **Tests** page and select `enable_airplane_mode_android.md`. Run it
       on the **Pixel 9** device (Run-on picker or right-click → Run on).
-   3. Open the **Runs** page and select the run that just started. Wait until
-      the conversation is visibly streaming — at least one agent message and
-      one Android screenshot in the log, run still in progress.
+   3. Open the **Runs** page and click the run that just started in the runs
+      list. Its page opens on the **Conversation log** tab; the tabs
+      **Results**, **Execution reports** and **Downloads** wait while it
+      runs. Wait until the log shows the running test with its first actions
+      in the list and an Android screen on the device stage beside it.
    4. Call `save_screenshot[desktop-runs-live]` while the run is still
       executing.
-   5. Let the run finish — do NOT stop it. When it is done, open the finished
-      run's conversation log and scroll to a stretch that shows **both** an
-      inline screenshot image **and** at least one tool call (the collapsible
-      rows naming a tool, e.g. `move_mouse` / `mouse_click` / `screenshot`) —
-      that pairing is the point of the shot: it shows what the agent looked at
-      next to what it did. Expand a tool call if they render collapsed. With both
-      visible in the same frame, call `save_screenshot[desktop-conversation-log]`.
-      If no single frame can show both, capture the frame containing the image
-      plus the nearest tool calls rather than a log of plain text.
+   5. Let the run finish — do NOT stop it. When it is done, stay on the
+      **Conversation log** tab. In the test's list of actions, click an action
+      that taps the screen, so the stage shows the screenshot with the tap
+      drawn as a ring. With the list of actions, the picked action and the
+      drawn ring visible in the same frame, call
+      `save_screenshot[desktop-conversation-log]`.
+   6. Click the **Results** tab of the same run. Wait until the figures (Pass
+      rate, Conclusive, Duration, Cost), the status counts and **All tests**
+      are shown, then call `save_screenshot[desktop-runs-results]`.
+   7. In the runs list, click the funnel button (**Filter runs**) so the
+      filter panel opens with its groups **When**, **Outcome**, **Kind** and
+      **Started by**. Call `save_screenshot[desktop-runs-filter]`, then click
+      **Done** — do NOT change a filter.
 
 2. Open the **Dashboard** page. Wait until its tiles (Latest run, Test suite,
    Pass rate over time, Recent runs) have loaded, then call
@@ -172,13 +178,14 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
     `save_screenshot[desktop-utils-usage]`. Do NOT tick the checkbox or enter
     an amount: each change is saved at once.
 
-15f. Open the **Runs** page. In the page header, click **Generate Management
-    Report**. The **Management report** editor opens as a page at "Step 1 of 2".
-    Click the **90 days** preset so the range includes the demo run from step 1.
-    Wait until the list of runs (each with a ticked checkbox) is shown — or, if
-    there are no runs in the range, the "No runs in this range." message. Then
-    call `save_screenshot[desktop-management-report]`. Do NOT untick a run or
-    click **Next**. Close the editor with **Cancel** afterwards.
+15f. Open the **Runs** page. At the foot of the runs list, click **Create
+    management report**. The **Management report** editor opens as a page at
+    "Step 1 of 2". Click the **90 days** preset so the range includes the demo
+    run from step 1. Wait until the list of runs (each with a ticked checkbox)
+    is shown — or, if there are no runs in the range, the "No runs in this
+    range." message. Then call `save_screenshot[desktop-management-report]`.
+    Do NOT untick a run or click **Next**. Close the editor with **Cancel**
+    afterwards.
 
 16. With the demo project open, click the git branch chip in the top bar so
     the source-control flyout opens (changes list, commit field, sync row).

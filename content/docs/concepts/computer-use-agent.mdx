@@ -34,10 +34,9 @@ flowchart LR
    [attempt limit](/docs/best-practices/agent-behavior#error-discipline-built-in)).
    Either way it lands in the [execution report](/docs/results/run-report#execution-report).
 
-## One cycle in the conversation log
+## One cycle in the run's record
 
-The same cycle as the app records it,
-[the log](/docs/results#conversation-log) is where you watch it happen:
+The same cycle as the app records it:
 
 <div className="not-prose my-6 overflow-hidden rounded-lg border bg-fd-card text-sm">
   <div className="flex flex-wrap items-center gap-2 border-b px-4 py-2 text-xs text-fd-muted-foreground">
@@ -120,12 +119,14 @@ The same cycle as the app records it,
   </div>
 </div>
 
-The stage labels on the left are this page's four stages; the app itself
-shows the narration, the screenshots inline, and the tool-call chips with
-their results (plus tokens and latency per step). The cycle is the same whether
+The stage labels on the left are this page's four stages. The run's
+[Developer Report](/docs/results#developer-report) shows the narration, the
+screenshots inline, and the tool calls with their results (plus tokens and
+latency per step). The [conversation log](/docs/results#conversation-log)
+shows the same cycle as the test's actions, one after another, with each
+device's screen at every action. The cycle is the same whether
 the agent acts on the screen or calls a
 [tool](/docs/extending/tools) like the HTTP client. Only the "act" differs.
-Every element of the log: [Runs](/docs/results#conversation-log).
 
 ## Why not a script?
 

@@ -1,9 +1,30 @@
-- **Numbered circle + TEST header**: one phase (setup, a test case,
-  teardown) with its file path, status badge (PASS/FAIL), and how many tool
-  calls it took, this is where you see each test. Expanding a phase reveals
-  a collapsed **System prompt** section, the exact standing instructions
-  the agent received for that phase.
-- **Text lines**: the agent's narration, what it sees on screen and what it
-  decides to do next.
-- **Chips**: tool calls, a screenshot, a keystroke, a click, or a named
-  tool like *Save screenshot* / *Write file*, with the result behind it.
+- **Tile strip**: one tile per test of the run, coloured by its status.
+  Hover over a tile to read the test's name in the strip's head line, click
+  it to open that test. The head line also counts the tests per status.
+  While the run goes on it says how far it got, for example
+  `12 of 84 tests completed · ~18 min left`.
+- **The test**: its name, its file below, its status, and the agent's
+  reason for it.
+- **Actions**: everything the agent did in the test, one action after
+  another, in time order. Each line names the action and the device it
+  acted on, for example a **click** or a **type**. A failed action carries
+  a marker ([Tool errors](/docs/results#tool-errors)). The log shows no
+  sections and no step numbers: the actions are not grouped by the steps of
+  your test.
+- **Device stage**: every device of the test, in its real shape, at the
+  moment of the picked action. The device the agent acts on is ringed. The
+  others are dimmed and say **earlier screenshot**: they show their last
+  screen. A device whose connection broke keeps its last screen, greyed,
+  labelled **Connection lost**. With three devices or more, the acting one
+  is large and the others sit in a row beside it.
+- **Drawn actions**: where the action happened, drawn over the screenshot.
+  A tap or click is a ring with a dot in its centre, a double click a double
+  ring, a mouse move a mouse pointer. A swipe or a drag is an arrow from
+  start to end, a scroll an arrow in its direction. The marks look like the
+  macOS mouse pointer: black with a white border and a soft shadow, so you
+  see them on light and on dark screens. The screenshot itself is never
+  changed. A tool that does not take a point has nothing to draw.
+- **Moving through a test**: click an action, or press **↑** and **↓**
+  (or the arrows below the stage) to step to the previous or next action.
+  The line below the stage says where you are, for example
+  `Action 12 of 40 · Pixel 8`.

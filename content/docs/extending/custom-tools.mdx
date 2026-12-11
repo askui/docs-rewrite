@@ -279,6 +279,36 @@ that says so, and the run goes on. A tool that takes longer by design sets
 `CallTimeout` in its constructor, for example `CallTimeout = TimeSpan.FromMinutes(5);`.
 `Timeout.InfiniteTimeSpan` never stops it.
 
+## Report a failure
+
+Return `ToolResult.Error(...)` when the tool cannot do its job. Only an
+error result tells the agent the call failed; a `ToolResult.FromText` that
+merely reads like an error does not.
+
+When the failure is in the setup, not in what the agent asked for, mark it
+as an infrastructure error:
+
+```csharp
+return ToolResult.Error(
+    "The connection to the admin API could not be established: " +
+    "admin.example.com did not answer. " +
+    "Check that the admin API is running and reachable from this machine.",
+    ToolErrorKind.Infrastructure);
+```
+
+- **The message is what the agent reads.** Say what could not be
+  established, name what is missing, and end with the remedy, the sentence
+  that tells the operator what to do. The agent retries such an error once,
+  then stops and reports the test as `BROKEN`.
+- **The kind is for the run's record**, never sent to the model. With
+  `ToolErrorKind.Infrastructure`, the conversation log and the Developer
+  Report show the error in amber with its remedy, also when the agent
+  recovered from it ([Tool errors](/docs/results#tool-errors)).
+- **`ToolErrorKind.Usage`** marks input the agent got wrong, such as a
+  missing argument. It shows as a recovered slip unless the test ended on it.
+- **`ToolResult.Error(message)`** without a kind still works. The reports
+  then judge the error by its words.
+
 ## Keep results small
 
 Everything a tool returns goes into the agent's conversation and is sent to
