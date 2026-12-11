@@ -1,17 +1,24 @@
 ---
 icon: Folder
 title: Projects
-description: One folder holds your complete testware, suites, cases, plans, keywords, environments. Plain files, designed to live in Git.
+description: One folder holds your complete testware, suites, cases, plans, keywords, apps under test, environments. Plain files, designed to live in Git.
 ---
 
 A **Project** is your testware in one folder, it lives on your device and
 syncs via Git. Test cases, test plans, reusable keywords, environment
-definitions, the tooling the agent may use: every artifact is a plain file.
+definitions, what the agent knows about each app you test, the tooling the
+agent may use: every artifact is a plain file.
 
 <Files>
   <Folder name="my-project" defaultOpen>
+    <Folder name="apps" defaultOpen>
+      <Folder name="my-shop" defaultOpen>
+        <File name="ui.md" />
+        <Folder name="procedures" />
+        <Folder name="variants" />
+      </Folder>
+    </Folder>
     <Folder name="tests" defaultOpen>
-      <File name="ui.md" />
       <File name="rules.md" />
       <File name="setup.md" />
       <File name="teardown.md" />
@@ -48,8 +55,9 @@ definitions, the tooling the agent may use: every artifact is a plain file.
 
 | Folder / file | In tester terms | Example |
 | --- | --- | --- |
-| `tests/` | Test suites and test cases. A file is a case (steps, expected results); a sub-folder is a suite with its own `setup.md` / `teardown.md` (entry criteria and cleanup); `rules.md` = standing test instructions; [`ui.md`](/docs/writing-tests/agents-and-prompts#ui-information) = how the application under test works | `checkout/pay_with_card.md` |
-| `plans/` | Test plans: which cases make up the smoke set, the regression pack, and on which device they run | [`smoke.yaml`](/docs/writing-tests/plans) |
+| `apps/` | The [apps under test](/docs/apps-under-test): per app, its [`ui.md`](/docs/writing-tests/agents-and-prompts#ui-information) (how the application works), its own procedures and its variants | `my-shop/ui.md` |
+| `tests/` | Test suites and test cases. A file is a case (steps, expected results); a sub-folder is a suite with its own `setup.md` / `teardown.md` (entry criteria and cleanup); `rules.md` = standing test instructions | `checkout/pay_with_card.md` |
+| `plans/` | Test plans: which cases make up the smoke set, the regression pack, on which device they run and which apps they test | [`smoke.yaml`](/docs/writing-tests/plans) |
 | `procedures/` | Keywords, as in keyword-driven testing: write a sequence once, call it from any case with parameters | [`login_to_ui.md`](/docs/writing-tests/procedures) |
 | `utils/` | The permitted tooling and output conventions: [built-in tools](/docs/extending/tools), [MCP servers](/docs/extending/mcp), [custom C# tools](/docs/extending/custom-tools), the [report format](/docs/extending/reporting), and the [status definitions](/docs/extending/reporting#status-definitions) (written at the first run) | `format.md`, `status.md`, `custom_tools/query_admin_api.cs` |
 | `askui.json` | The Project's settings the team shares: the model, when a test gets an [Execution Report](/docs/extending/reporting), [In-Flight Guidance](/docs/extending/in-flight-guidance), see [Configure the CLI](/docs/cli/configure#settings) | `"reporting": { "createReport": "failures" }` |
@@ -68,9 +76,10 @@ pick the folder with **Browse…**). **Create project** makes a new folder with 
 in that location. If the folder already exists and has files, AskUI adds only the
 project files that are missing and changes nothing else. The templates:
 
-- **Blank project**: `tests/` with `ui.md`, `rules.md`, `setup.md`, `teardown.md` and
-  `my_first_test.md`, each a template with **FILL IN** placeholders for your
-  application, plus the report format in `utils/` and a `.gitignore`. Fill in the
+- **Blank project**: `tests/` with `rules.md`, `setup.md`, `teardown.md` and
+  `my_first_test.md`, and one app under test named after the project folder,
+  `apps/<project>/ui.md`. Each is a template with **FILL IN** placeholders for
+  your application, plus the report format in `utils/` and a `.gitignore`. Fill in the
   placeholders instead of starting blank.
 - **First steps** (Guided tour): a tutorial project with a ready test of the AskUI
   website and its devices. Creating it starts the guided walkthrough (the tour and
