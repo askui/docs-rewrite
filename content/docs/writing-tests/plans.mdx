@@ -1,10 +1,11 @@
 ---
 icon: ListChecks
 title: Test plans
-description: A test plan is a saved selection of tests and the device they run on. Build it with checkboxes, run it with one click, or put it on a schedule.
+description: A test plan is a saved selection of tests, the device they run on and the apps they test. Build it with checkboxes, run it with one click, or put it on a schedule.
 ---
 
-A test plan is a saved selection of tests and the device they run on. You
+A test plan is a saved selection of tests, the device they run on, and the
+[apps under test](/docs/apps-under-test) whose app knowledge the runs get. You
 build it once by checking tests and picking a device, then run the whole
 selection with one click, again and again, or on a schedule. Nothing infers
 what runs: a plan contains exactly the tests you checked.
@@ -28,17 +29,20 @@ hand: you check tests, pick a device, and the plan is saved for you.
 4. On the **Device** tab, pick the device the plan runs on. Every profile from the
    [Devices page](/docs/devices) is offered, connected or not: a device only
    has to be reachable when the plan runs, not while you build it.
-5. Optional: on the **Reports** tab, under **Execution reports**, pick which tests of this plan get
+5. On the **Apps** tab, tick the apps whose app knowledge the runs get. See
+   [Choose the apps](#choose-the-apps).
+6. Optional: on the **Reports** tab, under **Execution reports**, pick which tests of this plan get
    an [execution report](/docs/results/run-report#execution-report):
    **Always**, **Only for failed or broken tests**, or **Never**. The
    default, **Project default**, follows the
    [project's setting](/docs/extending/reporting#create-report) and names
    it, for example **Project default (Always)**.
-6. Click **Create plan**.
+7. Click **Create plan**.
 
 A checked folder stays live: a test added to that folder later is part of the
 plan automatically, with nothing to re-check. The **Test Plans** page lists
-each plan with its test count and device. Click a row to open the plan in the
+each plan with its test count and device. A plan's
+[variants](#plan-variants) are rows below it. Click a row to open the plan in the
 editor. Each row has a **Run** button with an arrow (▾) beside it: the arrow
 opens **Edit**, which reopens the plan for editing, **Triggers**, and **Delete**,
 which asks for a confirmation before it removes the plan. The menu works even
@@ -46,6 +50,47 @@ when **Run** is unavailable, for example for a plan with no tests selected.
 
 Opening another plan while the editor holds unsaved changes asks first whether
 to discard them.
+
+## Choose the apps
+
+The **Apps** tab lists the project's [apps under test](/docs/apps-under-test).
+Tick the apps whose app knowledge the plan's runs get. For an app with
+[variants](/docs/apps-under-test#variants), pick the app itself or one of its
+variants. A plan takes at most one variant per app.
+
+With no app ticked, the runs get every app of the project, each app itself,
+without its variants. The line above the list names them. An app that you
+create later is part of those runs too.
+
+An app the plan names that the project no longer has stays in the list, marked
+as missing, with a button to remove it from the plan.
+
+## Plan variants
+
+A **plan variant** runs the same tests on another device or with other apps, for
+example one per bench or per HMI. Each variant has a name, a device and its
+apps.
+
+1. Open the plan and go to the **Variants** tab.
+2. Click **Add plan variant**. The first variant takes the plan's device and apps
+   along.
+3. Enter the variant's **Name**, for example `ferrari-hil-eu`. Use lowercase
+   letters, digits, `-` and `_`.
+4. Pick its **Device** and tick its apps.
+5. Add further variants the same way, then save the plan.
+
+A plan with variants holds the tests, the reports and the triggers for all of
+them. It has no device or apps of its own: the **Device** and **Apps** tabs then
+point to the **Variants** tab.
+
+On the **Test Plans** page, each variant is a row below its plan:
+
+- **Run** on the plan starts every plan variant, one run each.
+- **Run** on a plan variant's own row starts only that plan variant. The arrow
+  (▾) beside the plan's **Run** does not list the plan variants.
+
+In the CLI, `askui run --plan <plan> --variant <name>` runs one variant. See
+[the CLI reference](/docs/cli/reference#apps-under-test).
 
 ## Pick many tests at once
 
@@ -113,7 +158,8 @@ in the plan file, so it travels with your project.
 ## Run it with one click
 
 Press **Run** on the plan. Every selected test runs on the plan's device, in
-the order listed, with no further input. The run appears on the
+the order listed, with no further input. A plan with variants starts one run
+per variant. The run appears on the
 [Runs page](/docs/running-tests), and another run on the same device queues
 behind it.
 
@@ -134,6 +180,22 @@ You can also run a plan without the app, with
 [`askui run --plan smoke`](/docs/cli/reference). The CLI runs the
 selection on the plan's device, unless `--device` or `--surface` names
 another one.
+
+## When a plan misses a procedure or a secret
+
+When you save a plan, AskUI checks whether its runs would miss something the
+tests ask for:
+
+- a [procedure](/docs/writing-tests/procedures) that is neither in
+  `procedures/` nor in the apps the plan or one of its variants chose;
+- a [secret](/docs/extending/secrets) that is not stored on this computer.
+
+A warning then names each missing procedure or secret, the runs that miss it,
+and the files that ask for it. The plan is saved anyway.
+
+AskUI finds a procedure or secret the way the slash menu writes it: a procedure
+as `` `name[…]` `` or "procedure `name`", a secret as `${NAME}`. A name in plain
+prose is not found.
 
 ## Put it on a schedule
 
@@ -161,13 +223,31 @@ You never edit it directly, but a plan is just yaml, which is what lets it
 diff so cleanly:
 
 ```yaml title="plans/smoke.yaml"
-version: 1
+version: 2
 tests:
   - tests/login/
   - tests/checkout/happy_path.md
-devices:
-  - id: a1b2c3
+device: a1b2c3
+apps:
+  - infotainment/us-v3
 createReport: failures
+```
+
+A plan with variants names its device and apps per variant:
+
+```yaml title="plans/regression.yaml"
+version: 2
+tests:
+  - tests/
+variants:
+  - name: bench-eu
+    device: a1b2c3
+    apps:
+      - infotainment
+  - name: bench-us
+    device: d4e5f6
+    apps:
+      - infotainment/us-v3
 ```
 
 - **`tests`**: your selection, in run order. An entry ending in `/` is a
@@ -178,14 +258,20 @@ createReport: failures
   When you [leave a test out of a checked folder](#leave-a-test-out-of-a-checked-folder),
   the folder entry is replaced by the remaining files (and by the untouched
   subfolders, still as folder entries).
-- **`devices`**: the device the plan runs on, by profile id from
-  `devices.json`. The file holds a list for forward compatibility; the app
-  sets exactly one.
+- **`device`**: the device the plan runs on, by profile id from
+  `devices.json`.
+- **`apps`**: the apps whose app knowledge the runs get, as `app` or
+  `app/variant`. Absent means none was chosen: the runs get every app (see
+  [Which apps a run gets](/docs/apps-under-test#which-apps-a-run-gets)).
+- **`variants`**: the plan variants, each with its `name`, `device` and
+  `apps`. A plan with variants has no `device` or `apps` of its own.
 - **`createReport`**: which tests get an execution report when this plan
   runs: `always`, `failures`, or `never`. Absent means the project's
   setting.
 
-The `plans/` folder is created with your first plan.
+The `plans/` folder is created with your first plan. A plan file of version 1,
+with a `devices` list, still opens. AskUI Desktop writes it as version 2 at the
+next save.
 
 ## Older prose plans
 

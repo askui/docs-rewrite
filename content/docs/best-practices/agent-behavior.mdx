@@ -1,12 +1,13 @@
 ---
 icon: ScrollText
 title: Agent behavior
-description: How to shape the way the agent acts, the built-in error discipline, the device prompt, UI knowledge, the report contract, and rules that win.
+description: How to shape the way the agent acts, the built-in error discipline, the device prompt, app knowledge, the report contract, and rules that win.
 ---
 
 The system prompt is assembled at run start from the project's files: the
-device profile's prompt, `tests/ui.md`, AskUI's status definitions
-(`utils/status.md`), and each folder's `rules.md` and `ui.md`.
+device profile's prompt, the app knowledge of the run's apps under test
+(`apps/<app>/ui.md`), AskUI's status definitions (`utils/status.md`), and each
+folder's `rules.md`.
 `utils/format.md` is not part of it: it instructs the report writer. It applies to every test in the project.
 When tests fail consistently, this is often the fix, which file holds what:
 [What goes where](/docs/best-practices/prompting-best-practices).
@@ -54,15 +55,17 @@ report its operating system: name it here when your tests depend on it.
 The text lives with the profile in `devices.json`, so retargeting a project
 at a different machine means picking a different profile, no file editing.
 
-## UI information: your biggest lever
+## App knowledge: your biggest lever
 
-`tests/ui.md` is where the agent learns your application. The agent has no
+`apps/<app>/ui.md`, the app knowledge of an
+[app under test](/docs/apps-under-test), is where the agent learns your
+application. The agent has no
 built-in knowledge of your app, everything it must recognise has to be
 written down. This is the file you invest the most in, and the first place
 to look when the agent
 [wanders](/docs/best-practices/analyzing-failures#the-agent-takes-a-lot-of-steps).
 
-```md title="tests/ui.md"
+```md title="apps/contoso-orders/ui.md"
 You are operating: Contoso Orders — order entry for the sales back office.
 
 ## Navigation
@@ -93,9 +96,9 @@ What belongs here:
   reference them by name.
 - **What not to do**: destructive actions that are easy to trigger.
 
-A suite that exercises a different part of the system can add its own
-`ui.md` in its folder, it accumulates after the top-level file, closest to
-the test last.
+A different application, or a different part of the system with its own UI,
+gets its own app. A market, customer or version of the same app gets a
+[variant](/docs/apps-under-test#variants) that states only what differs.
 
 ## Status definitions: what passed means
 
