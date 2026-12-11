@@ -1,7 +1,7 @@
 ---
 icon: FilePen
 title: Write tests
-description: Let an AI agent write tests, procedures and test plans, and generate them with the Forges, through AskUI MCP.
+description: Let an AI agent write tests, procedures, apps under test and test plans, and generate them with the Forges, through AskUI MCP.
 ---
 
 An AI agent with [AskUI MCP](/docs/askui-mcp) writes tests the way you do in
@@ -25,13 +25,32 @@ A new test shows in the file tree of the **Tests** page.
 
 - **Tests and procedures**: create, change, move and rename them. Plans and
   triggers that name the old path keep naming it, as in AskUI Desktop.
-- **Folder conventions**: a folder's setup, teardown, rules and UI knowledge.
+- **Folder conventions**: a folder's setup, teardown and rules, and in a project
+  without apps, its UI knowledge.
 - **Report format**: the project's `utils/format.md`. See
   [Reporting](/docs/extending/reporting#report-format).
-- **Test plans**: create a plan, choose its tests and folders and the devices
-  they run on, and rename it. A rename moves the plan's triggers along.
-- **Delete**: a test, a procedure, a folder, a plan or a custom tool, after you
-  agreed. It cannot be undone.
+- **Test plans**: create a plan, choose its tests and folders, the devices
+  they run on and the apps its runs get, and rename it. A rename moves the
+  plan's triggers along. The agent also adds, changes and renames
+  [plan variants](/docs/writing-tests/plans#plan-variants), each a named device
+  with its apps.
+- **Delete**: a test, a procedure, a folder, a plan, a plan variant, a custom
+  tool, an app or a variant, after you agreed. It cannot be undone.
+
+## Apps under test
+
+The agent works with [apps under test](/docs/apps-under-test) as you do on the
+**Apps** page:
+
+- **List and read** the apps and variants, with their type, their `ui.md`, their
+  procedures and the plans that choose them.
+- **Create and change** an app or a variant: its type (`ui`, `cli`, `mcp` or
+  `api`), its `ui.md` and its procedures. A new app is a UI app unless the agent
+  names another type. A variant takes its app's type.
+- **Rename** an app or a variant. The plans that choose it follow the rename.
+
+The project's authoring guide names the apps, so a test the agent writes leaves
+UI details to the app's `ui.md`.
 
 ## Generate with a Forge
 
@@ -40,8 +59,9 @@ The agent can start the same Forges as AskUI Desktop. See
 
 - **TestForge** makes tests from a description, or from PDFs, CSVs and `.mp4`
   videos.
-- **PromptForge** adds UI knowledge to a `ui.md` from a description and
-  screenshots.
+- **PromptForge** adds UI knowledge to an app's `ui.md` from a description and
+  screenshots. The agent names the app or variant to write to; in a project with
+  one app, PromptForge writes to that app.
 - **ToolForge** makes a [custom tool](/docs/extending/custom-tools).
 
 A Forge can ask questions. The agent answers them, or asks you. Nothing lands in
