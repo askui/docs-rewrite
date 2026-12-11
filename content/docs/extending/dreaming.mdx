@@ -17,24 +17,25 @@ suite gets more reliable the more you run it. You stay in control: Dreaming only
 <Steps>
 <Step>
 ### A prompt appears on the Dashboard
-Once **three runs have finished** since you turned Dreaming on, you'll see
-**"N test runs to analyze"** with **Analyze now** and **Remind me later** (which
+Once **one run has finished** since you turned Dreaming on, you'll see
+**"N runs to analyze"** with **Analyze now** and **Remind me later** (which
 hides the prompt until you next open the Dashboard). You can also start a pass from
 **Extending → Dreaming**, which shows a dot whenever Dreaming has something for you.
 
 Until then the Dashboard shows nothing for Dreaming. The **Extending → Dreaming**
-tab tells you how far along you are — for example *"2 of 3 runs — Dreaming session
-can be started after the next completed run."* — and its **Analyze now** stays
-disabled (hover it for the reason). One run is an anecdote and two can still share
-a one-off cause; three is the least Dreaming needs to tell a recurring problem from
-noise.
+tab says *"No finished run to analyze yet — a Dreaming session can start after
+the next completed run."*, and its **Analyze now** stays disabled (hover it for
+the reason).
 </Step>
 <Step>
 ### Analyze
-Click **Analyze now**. Dreaming studies each run's conversation together with
-whether it passed or failed — the outcome is what makes the suggestions
-trustworthy rather than guesswork. A progress bar shows it working, with an
-estimated time remaining. No device is needed.
+Click **Analyze now**. Dreaming reads each test of each run on its own: that
+test's part of the conversation, every tool call with its input, how long each
+step took, the test's goal, its status with the reason, its execution report and
+its screenshots. The outcome is what makes the suggestions trustworthy rather
+than guesswork. A progress bar shows it working through **Reading runs**,
+**Analyzing**, **Finding patterns** and **Consolidating**, with an estimated time
+remaining. No device is needed.
 </Step>
 <Step>
 ### Review
@@ -45,9 +46,9 @@ now** to open the proposals.
 <Step>
 ### Accept or reject
 Each proposal is shown as a diff — the exact line it would add to a `rules.md` or
-change in a test — with a short reason, how many of the analyzed runs back it and
-which tests it came from. Proposals are grouped by folder, in the same order as
-your test files.
+change in a test — with its cause, a short reason, how many of the analyzed runs
+back it and which tests it came from. Proposals are grouped by folder, in the same
+order as your test files, then under **Apps under test** and **Device prompts**.
 
 Accept the ones you like and reject the rest, one by one or with **Accept all** or
 **Reject all** above the list. **Reset** clears your choices for all proposals.
@@ -72,34 +73,85 @@ Dreaming won't start another pass, so review them before you analyze again.
   Most proposals are here: a new rule learned from a failure, or a small
   refinement to an existing one. See [agent behavior](/docs/best-practices/agent-behavior)
   for how rules shape a run.
-- **App knowledge** (`ui.md`) — facts about the app under test.
+- **App knowledge** (`ui.md`) — facts about the
+  [app under test](/docs/apps-under-test), in the app's `ui.md`. A difference of
+  one market, customer or version goes to that
+  [variant's](/docs/apps-under-test#variants) `ui.md`.
+- **Device prompts** — facts about a device and its bench, in the device's
+  [prompt](/docs/devices#create-a-profile). When you accept, AskUI saves the
+  change into `devices.json`.
 - **Setup / teardown** (`setup.md`, `teardown.md`) — steps run before and after a test.
 - **Procedures** (`procedures/*`) — your reusable, shared steps.
 - **Test definitions** — occasionally, a proposed tweak to a test's own steps.
 
 Dreaming only ever **appends** a line or **refines** an existing one — it never
-rewrites your files wholesale, and it never bakes in brittle pixel coordinates. It
-proposes at most **one** edit per file, combining everything it learned.
+rewrites your files wholesale, and it never bakes in brittle pixel coordinates.
+Coordinates, resolutions, selectors and element ids already in a file are
+proposed for deletion. It proposes at most **one** edit per file, combining
+everything it learned.
+
+In a project with apps under test, Dreaming keeps each fact where it belongs:
+tests free of UI details, rules for what holds for every app, app facts in the
+app, only the differences in a variant, and bench facts in the device's prompt.
 
 Tests in the same folder share a `rules.md`, so several tests often learn the same
 lesson. Before you see the review, Dreaming merges their proposals: each
 recommendation appears once, and a merged proposal names every test it came from.
 Proposals that contradict each other, or contradict what your file already says,
 are not shown side by side. Dreaming keeps the recommendation that more runs back,
-or replaces the outdated line of your file. It
-does **not** change your device information — that lives with your
-[device profiles](/docs/devices), not in a prose file.
+or replaces the outdated line of your file.
+
+### Patterns across tests
+
+When two or more tests ran into the same thing on the same app or the same
+device, Dreaming looks at them together. It then proposes one change to the files
+they all read: the app's `ui.md` and procedures, the rules, or the device's
+prompt. One fix in the right place settles all of those tests.
+
+## Why runs failed
+
+For every test that did not pass, Dreaming names a cause:
+
+- **Defect candidate**: the app did not do what the test expects.
+- **Not on this variant**: the function does not exist on this app or variant.
+  The app's or variant's UI information should say so.
+- **Test too narrow**: the test expects more than it needs to, such as one label
+  or one path.
+- **Device**: the device or its hardware, such as missing hardware, no reception
+  or a slow device.
+- **Gap in the knowledge**: the UI information or the device prompt lacks what
+  the agent needed.
+- **Automation**: the agent or a tool worked badly, such as a wrong target.
+
+Every proposal and advisory names its cause. The **Activity** tab of
+**Extending → Dreaming** lists the last session's reading under **Why runs
+failed**: each test that did not pass, with its run, its status, a short summary
+and the cause.
+
+A clear failure is never edited away. Dreaming reports it as a **Defect
+candidate** and never proposes a change that lets the test pass around it.
 
 ## When it's not your test — advisories
 
-Sometimes the trouble isn't your test at all. A tool (including your own
-[custom tools](/docs/extending/custom-tools)), the AskUI SDK, or the environment
-around the run can be at fault — and no change to your rules or tests would fix
-that. When Dreaming spots something like that, it doesn't invent a change. Instead
-it adds a short **advisory** to your review: a plain-language description of what
-looked wrong. Above the advisories, a single highlighted note asks you to email an
-AskUI solution engineer at **support@askui.com**. If several tests ran into the same
-problem, you see it as one advisory.
+Sometimes the trouble isn't your test at all, and no change to your rules or
+tests would fix it. When Dreaming spots something like that, it doesn't invent a
+change. Instead it adds a short **advisory** to your review: a plain-language
+description of what looked wrong. If several tests ran into the same problem, you
+see it as one advisory. The review groups them:
+
+- **Defect candidates — check the app, not the test**: the app did not do what
+  the test expects.
+- **Device facts — the device profile should state them**: something about the
+  device or its bench that the device's prompt should say.
+- **Possible tooling problems — not a test change**: a tool (including your own
+  [custom tools](/docs/extending/custom-tools)), the AskUI SDK, or the
+  environment around the run. A highlighted note asks you to email an AskUI
+  solution engineer at **support@askui.com**.
+
+Dreaming also notices when runs used another device prompt than the device has
+now. The advisory names the device and the runs: either the prompt changed after
+these runs, or a change did not reach them. Check the device's prompt, then run
+the tests again.
 
 You **acknowledge** an advisory — nothing is edited.
 It's simply Dreaming telling you "this one needs a human, not a test change."
@@ -132,9 +184,8 @@ Everything about Dreaming lives on one tab — **Extending → Dreaming**:
   appears on the review banner and at the top of the review page, so you always
   know what a round of Dreaming cost you.
 - **Run it on demand.** If there are new runs to analyze, an **Analyze now** button
-  starts a pass right there — the same one the Dashboard offers. Until three new
-  runs have finished, the button is disabled and the tab shows how many more runs
-  it needs.
+  starts a pass right there — the same one the Dashboard offers. Until a new run
+  has finished, the button is disabled.
 
 ## Good to know
 
@@ -147,10 +198,13 @@ every applied change is an ordinary edit to your project files that you can undo
   make *after* enabling it — turning it on never trawls your entire history, so you
   won't come back to hundreds of old runs waiting to be analyzed. Turning it off
   and on again starts fresh once more.
-- **It waits for three finished runs — every time.** Only runs made after you
-  turned it on count, a run still in progress doesn't count until it ends, and runs
-  an earlier pass already analyzed don't count again. So after each pass, Dreaming
-  waits for three new runs before the next one.
+- **One finished run is enough.** Only runs made after you turned it on count, a
+  run still in progress doesn't count until it ends, and runs an earlier pass
+  already analyzed don't count again. So after each pass, Dreaming waits for a new
+  run before the next one.
+- **It does not run anything itself.** Dreaming neither explores your app nor
+  reruns tests to check its own proposals. You accept, run the tests again, and
+  start the next pass.
 - **It respects edits you make yourself.** If you changed a test or rule after a
   run and only then run Dreaming, it works from your *current* version — it won't
   undo your change or re-suggest something you've already fixed.
