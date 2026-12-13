@@ -31,14 +31,17 @@ app that has variants, a picker sits beside the **Run** button. It sets the apps
 whose app knowledge a test or folder run gets.
 
 - By default the picker reads **All apps**: the run gets every app of the
-  project, each app itself, without its variants. In the list, **All apps** and
-  every app below it are ticked.
+  project, each app itself, without its variants. The line above the list
+  reads **All apps**, and every app in the list is ticked.
 - Untick an app to run without it. To run with one app of two, untick the
   other one. For an app with variants, pick the app itself or one of its
-  variants, at most one per app.
-- The button then names the apps you picked. Tick **All apps**, or tick every
-  app again, to go back to **All apps**.
-- Click anywhere on an app's row to tick or untick it.
+  variants, at most one per app. One app always stays ticked: the last ticked
+  app cannot be unticked.
+- The button then names the apps you picked, in the order of the list. To go
+  back to **All apps**, click **Use all apps** above the list, or tick every
+  app again.
+- Click anywhere on an app's row to tick or untick it. With the keyboard,
+  move to the row and press Space or Enter.
 
 In a narrow window, the picker's label gets shorter. The **Run** button stays
 in view.

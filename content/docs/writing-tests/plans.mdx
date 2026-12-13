@@ -58,19 +58,21 @@ The **Apps** tab lists the project's [apps under test](/docs/apps-under-test).
 Tick the apps whose app knowledge the plan's runs get. For an app with
 [variants](/docs/apps-under-test#variants), pick the app itself or one of its
 variants. A plan takes at most one variant per app. Click anywhere on an app's
-row to tick or untick it.
+row to tick or untick it. With the keyboard, move to the row and press Space or
+Enter.
 
-In a project with two or more apps, the first row is **All apps**. The line above
-the list says what it means: every app of the project, also apps you add later.
-It is ticked by default, and every
-app below it is ticked too. The runs then get every app of the project, each
-app itself, without its variants. An app that you create later is part of
-those runs too.
+In a project with two or more apps, a line above the list shows the choice. By
+default it reads **All apps**: every app of the project, also apps you add
+later. Every app in the list is ticked then. The runs get every app of the
+project, each app itself, without its variants. An app that you create later is
+part of those runs too.
 
 - To leave an app out, untick it. The other apps stay ticked, and the plan
-  names only them. To run with one app of two, untick the other one.
-- To go back, tick **All apps**. If you tick every app again, each app itself, the list shows
-  **All apps** too.
+  names only them, in the order of the list. To run with one app of two, untick
+  the other one. The line above the list then reads "Only the ticked apps."
+- One app always stays ticked: the last ticked app cannot be unticked.
+- To go back, click **Use all apps** above the list. If you tick every app
+  again, each app itself, the line reads **All apps** too.
 
 An app the plan names that the project no longer has stays in the list, marked
 as missing, with a button to remove it from the plan.
