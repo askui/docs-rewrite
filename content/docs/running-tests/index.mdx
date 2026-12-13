@@ -31,11 +31,17 @@ app that has variants, a picker sits beside the **Run** button. It sets the apps
 whose app knowledge a test or folder run gets.
 
 - By default the picker reads **All apps**: the run gets every app of the
-  project, each app itself, without its variants.
-- Tick one or more apps to run with only those. For an app with variants, pick
-  the app itself or one of its variants, at most one per app.
-- The button then names the apps you picked. Untick all of them to go back to
-  **All apps**.
+  project, each app itself, without its variants. In the list, **All apps** and
+  every app below it are ticked.
+- Untick an app to run without it. To run with one app of two, untick the
+  other one. For an app with variants, pick the app itself or one of its
+  variants, at most one per app.
+- The button then names the apps you picked. Tick **All apps**, or tick every
+  app again, to go back to **All apps**.
+- Click anywhere on an app's row to tick or untick it.
+
+In a narrow window, the picker's label gets shorter. The **Run** button stays
+in view.
 
 AskUI Desktop remembers your choice for each project while it runs. After a
 restart, the picker reads **All apps** again.

@@ -29,7 +29,8 @@ hand: you check tests, pick a device, and the plan is saved for you.
 4. On the **Device** tab, pick the device the plan runs on. Every profile from the
    [Devices page](/docs/devices) is offered, connected or not: a device only
    has to be reachable when the plan runs, not while you build it.
-5. On the **Apps** tab, tick the apps whose app knowledge the runs get. See
+5. On the **Apps** tab, keep **All apps**, or untick the apps whose app
+   knowledge the runs do not need. See
    [Choose the apps](#choose-the-apps).
 6. Optional: on the **Reports** tab, under **Execution reports**, pick which tests of this plan get
    an [execution report](/docs/results/run-report#execution-report):
@@ -56,11 +57,19 @@ to discard them.
 The **Apps** tab lists the project's [apps under test](/docs/apps-under-test).
 Tick the apps whose app knowledge the plan's runs get. For an app with
 [variants](/docs/apps-under-test#variants), pick the app itself or one of its
-variants. A plan takes at most one variant per app.
+variants. A plan takes at most one variant per app. Click anywhere on an app's
+row to tick or untick it.
 
-With no app ticked, the runs get every app of the project, each app itself,
-without its variants. The line above the list names them. An app that you
-create later is part of those runs too.
+In a project with two or more apps, the first row is **All apps**: "Every app
+of the project, also apps you add later." It is ticked by default, and every
+app below it is ticked too. The runs then get every app of the project, each
+app itself, without its variants. An app that you create later is part of
+those runs too.
+
+- To leave an app out, untick it. The other apps stay ticked, and the plan
+  names only them. To run with one app of two, untick the other one.
+- To go back, tick **All apps**. If you tick every app again, each app itself, the list shows
+  **All apps** too.
 
 An app the plan names that the project no longer has stays in the list, marked
 as missing, with a button to remove it from the plan.
@@ -76,7 +85,7 @@ apps.
    along.
 3. Enter the variant's **Name**, for example `ferrari-hil-eu`. Use lowercase
    letters, digits, `-` and `_`.
-4. Pick its **Device** and tick its apps.
+4. Pick its **Device** and choose its apps, as on the **Apps** tab.
 5. Add further variants the same way, then save the plan.
 
 A plan with variants holds the tests, the reports and the triggers for all of
