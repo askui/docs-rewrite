@@ -225,13 +225,16 @@ the type of its app.
 
 The same rules apply in AskUI Desktop, in the CLI and through AskUI MCP:
 
-1. **Apps were chosen**: the run gets those apps. A
+1. **Some apps were chosen**: the run gets those apps. A
    [test plan](/docs/writing-tests/plans#choose-the-apps), a
    [plan variant](/docs/writing-tests/plans#plan-variants), the
    [app picker](/docs/running-tests#pick-the-apps-under-test) beside the **Run**
    button, or [`--app`](/docs/cli/reference#apps-under-test) chooses them.
-2. **Nothing was chosen** (**All apps**): the run gets every app of the
-   project, each app itself, without its variants.
+2. **All apps**: the run gets every app of the project, also an app created
+   later. Each app comes as itself, or as the variant picked in its row. Every
+   app ticked is **All apps**, with or without variants. A plan saves **All
+   apps** without an `apps` key, and with variants as
+   `"apps": ["*", "infotainment/us-v3"]`.
 3. **No app**: every app is unticked in the picker. The run gets no app and no
    app knowledge. A plan saves this as `"apps": []`.
 

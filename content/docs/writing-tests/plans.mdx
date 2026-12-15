@@ -45,7 +45,8 @@ plan automatically, with nothing to re-check. The **Test Plans** page lists
 each plan with its test count and device. A plan's
 [variants](#plan-variants) are rows below it. Click a row to open the plan in the
 editor. Each row has a **Run** button with an arrow (▾) beside it: the arrow
-opens **Edit**, which reopens the plan for editing, **Triggers**, and **Delete**,
+opens **Edit**, which reopens the plan for editing, **New variant**, which adds a
+[plan variant](#plan-variants), **Triggers**, and **Delete**,
 which asks for a confirmation before it removes the plan. The menu works even
 when **Run** is unavailable, for example for a plan with no tests selected.
 
@@ -65,19 +66,31 @@ In a project with two or more apps, a line above the list shows the choice. By
 default it reads **All apps**: every app of the project, also apps you add
 later. Every app in the list is ticked then. The runs get every app of the
 project, each app itself, without its variants. An app that you create later is
-part of those runs too.
+part of those runs too. The **Apps** tab shows no count for **All apps**.
+
+- To use a variant of an app, pick it in the app's row. The line still reads
+  **All apps**: the runs get every app, that app as the variant you picked.
+  Every app ticked is **All apps**, with or without variants.
 
 - To leave an app out, untick it. The other apps stay ticked, and the plan
   names only them, in the order of the list. To run with one app of two, untick
-  the other one. The line above the list then reads "Only the ticked apps."
+  the other one. The line above the list then reads "Only the ticked apps.",
+  and the **Apps** tab shows the number of apps the plan names.
 - To run without any app, untick every app. The line above the list then reads
-  "No app: the runs get no app knowledge." The runs get no app knowledge, and
-  the plan saves `"apps": []`.
+  "No app: the runs get no app knowledge." The runs get no app knowledge, the
+  **Apps** tab shows 0, and the plan saves `"apps": []`.
 - To go back, click **Use all apps** above the list. If you tick every app
-  again, each app itself, the line reads **All apps** too.
+  again, the line reads **All apps** too.
+
+While the list is open, it remembers the variant you picked for each app. If you
+untick an app and tick it again, or click **Use all apps**, the app comes back
+with that variant.
 
 An app the plan names that the project no longer has stays in the list, marked
-as missing, with a button to remove it from the plan.
+as missing, with a button to remove it from the plan. If every app of the
+project is ticked beside it, the plan is **All apps**, and the missing app is
+dropped. A plan that names only missing apps ticks no box and reads "No app":
+a missing app gives no app knowledge.
 
 ## Plan variants
 
@@ -85,13 +98,14 @@ A **plan variant** runs the same tests on another device or with other apps, for
 example one per bench or per HMI. Each variant has a name, a device and its
 apps.
 
-1. Open the plan and go to the **Variants** tab.
-2. Click **Add plan variant**. The first variant takes the plan's device and apps
-   along.
-3. Enter the variant's **Name**, for example `ferrari-hil-eu`. Use lowercase
+1. Open the plan, go to the **Variants** tab and click **Add plan variant**.
+   Or, on the **Test Plans** page, open the arrow (▾) beside the plan's **Run**
+   and click **New variant**: the plan opens on its **Variants** tab with a new
+   variant added. The first variant takes the plan's device and apps along.
+2. Enter the variant's **Name**, for example `ferrari-hil-eu`. Use lowercase
    letters, digits, `-` and `_`.
-4. Pick its **Device** and choose its apps, as on the **Apps** tab.
-5. Add further variants the same way, then save the plan.
+3. Pick its **Device** and choose its apps, as on the **Apps** tab.
+4. Add further variants the same way, then save the plan.
 
 A plan with variants holds the tests, the reports and the triggers for all of
 them. It has no device or apps of its own: the **Device** and **Apps** tabs then
@@ -275,7 +289,9 @@ variants:
 - **`device`**: the device the plan runs on, by profile id from
   `devices.json`.
 - **`apps`**: the apps whose app knowledge the runs get, as `app` or
-  `app/variant`. Absent means none was chosen: the runs get every app (see
+  `app/variant`. Absent means **All apps**: the runs get every app, each app
+  itself. `"*"` first, followed by variants, is **All apps** with these variants,
+  for example `["*", "infotainment/us-v3"]`. `[]` is no app (see
   [Which apps a run gets](/docs/apps-under-test#which-apps-a-run-gets)).
 - **`variants`**: the plan variants, each with its `name`, `device` and
   `apps`. A plan with variants has no `device` or `apps` of its own.
