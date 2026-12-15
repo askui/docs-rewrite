@@ -49,10 +49,12 @@ If you made changes, **Cancel** asks first whether to discard them.
 1. Open **Apps** and click **New app**.
 2. On the **General** tab, enter the **Name**, for example `Infotainment`. See
    [Names and folders](#names-and-folders).
-3. Choose the **Type**: **UI**, **CLI**, **MCP server** or **API**. See
+3. Choose the **Type**: **UI**, **CLI**, **MCP** or **API**. See
    [App types](#app-types).
-4. On the **App knowledge** tab, describe the app. For a UI app, write what the
-   agent should know about its screens, menus and labels. See
+4. On the **App knowledge** tab, describe the app. The tab starts with a short
+   template of the app's type: replace each **FILL IN** line. For a UI app,
+   write what the agent should know about its screens, menus and labels. See
+   [Templates per type](#templates-per-type) and
    [App knowledge](/docs/writing-tests/agents-and-prompts#app-knowledge).
 5. Optional: add the app's own procedures on the **Procedures** tab. See
    [Procedures of an app](#procedures-of-an-app).
@@ -67,6 +69,39 @@ The **App knowledge** tab has the same Markdown editor as the
 **Autosave** and the switch between **Edit** and **Source**. **Save** in the
 controls, or `Ctrl+S` (`⌘+S` on macOS), saves the app and keeps the editor open.
 With **Autosave** on, every change is saved as you type.
+
+### Templates per type
+
+The App knowledge of a new app starts from a short template of its type. Each
+template has two sections and **FILL IN** lines that you replace:
+
+| Type | Sections of the template |
+| --- | --- |
+| **UI** | **Screens**, **Quirks** |
+| **CLI** | **Commands**, **Exit codes and errors** |
+| **MCP** | **Tools**, **Errors** |
+| **API** | **Endpoints**, **Errors** |
+
+The UI template, for example:
+
+```markdown title="apps/infotainment/ui.md"
+<!-- What the agent should know about this app. Replace each FILL IN. -->
+
+You are operating: FILL IN (the app's name and what it is for).
+
+## Screens
+FILL IN: the main screens and how to reach them.
+
+## Quirks
+FILL IN: dialogs, waits or states the agent must know about.
+```
+
+While the App knowledge is empty or still a template, a change of the
+**Type** on the **General** tab swaps it for the template of the new type.
+As soon as you write into it, your text stays when you change the type.
+
+A run does not read App knowledge that is still a template. A new variant
+starts empty: it states only what differs from its app.
 
 ### Let PromptForge draft it
 
@@ -161,7 +196,7 @@ An app has a type. The type tells the agent what the app knowledge describes:
 | --- | --- |
 | **UI** | screens, menus and labels |
 | **CLI** | commands, options, outputs and exit codes |
-| **MCP server** | tools, their inputs and expected answers |
+| **MCP** | tools, their inputs and expected answers |
 | **API** | endpoints, requests, responses and error codes |
 
 For an app that is not a UI, the run's prompt says what the app is, for example
@@ -173,7 +208,9 @@ AskUI does not reach a CLI, an MCP server or an API by itself yet. The agent
 needs a way to run the commands, MCP access to the server, or HTTP access to
 the base URL. Add a [custom tool](/docs/extending/custom-tools) or an
 [MCP server](/docs/extending/mcp) on the **Extending** page. The **Type** field
-says so for these types, and a run of such an app shows a notice that says so.
+says so for these types, and a run of such an app shows a notice that says so,
+for example "The app under test shop-mcp is an MCP, so the agent needs MCP
+access to the server."
 </Callout>
 
 Change the type on the **General** tab, or with
@@ -189,8 +226,10 @@ The same rules apply in AskUI Desktop, in the CLI and through AskUI MCP:
    [plan variant](/docs/writing-tests/plans#plan-variants), the
    [app picker](/docs/running-tests#pick-the-apps-under-test) beside the **Run**
    button, or [`--app`](/docs/cli/reference#apps-under-test) chooses them.
-2. **No app was chosen**: the run gets every app of the project, each app
-   itself, without its variants.
+2. **Nothing was chosen** (**All apps**): the run gets every app of the
+   project, each app itself, without its variants.
+3. **No app**: every app is unticked in the picker. The run gets no app and no
+   app knowledge. A plan saves this as `"apps": []`.
 
 The device plays no part in this choice. A device's
 [prompt](/docs/devices#create-a-profile) holds only facts about the device and
@@ -209,7 +248,7 @@ its bench.
   each. **Run** on a plan variant's own row runs only that plan variant.
 
 A single test or folder that you run from the Tests page gets the apps picked
-beside its **Run** button: every app, until you pick some.
+beside its **Run** button: every app, until you pick some, or no app at all.
 
 Rule of thumb: other tests need another plan. The same tests elsewhere need a
 plan variant. Another application needs another app. The same application with
@@ -284,8 +323,8 @@ for example **Chosen by the test plans smoke, regression/bench-us**.
   everything in it: the app knowledge, the procedures and any other file. Test
   plans that choose the app keep the name and show it as missing.
 
-Creating an app changes no test plan. A plan that chose no app gets the new app
-too, because it gets every app.
+Creating an app changes no test plan. A plan with **All apps** gets the new app
+too, because it gets every app. A plan with **No app** stays without apps.
 
 ## Move UI descriptions out of the tests folder
 

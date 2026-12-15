@@ -120,20 +120,23 @@ example which system-bar buttons replace Back and Home.
 knowledge that lets a
 [colleague without domain knowledge](/docs/writing-tests/step-constructs)
 execute your tests. Each [app under test](/docs/apps-under-test) has one. You
-edit it on the app's **App knowledge** tab on the **Apps** page. The blank template's app ships with placeholders:
+edit it on the app's **App knowledge** tab on the **Apps** page. A new app, and
+the app of the blank template, starts from a short template of its type with
+**FILL IN** lines. For a UI app:
 
 ```markdown
-## Navigation
-The application has these primary areas: Dashboard, Records, Settings…
+You are operating: FILL IN (the app's name and what it is for).
 
-## State indicators
-"Login state is shown top-right: a green dot means signed in, red means the
-session expired — sign in again."
+## Screens
+FILL IN: the main screens and how to reach them.
 
-## Dialogs & quirks
-"Destructive actions open a centered confirmation dialog that must be
-confirmed or dismissed before continuing."
+## Quirks
+FILL IN: dialogs, waits or states the agent must know about.
 ```
+
+Replace each **FILL IN** line. A run does not read a `ui.md` that is still a
+template. See
+[Templates per type](/docs/apps-under-test#templates-per-type).
 
 This is also where you steer **how** the agent operates your UI, "enter
 numbers via the on-screen numpad, never the keyboard"
@@ -141,8 +144,8 @@ numbers via the on-screen numpad, never the keyboard"
 
 A run gets the app knowledge of its apps, each under its own
 heading. A [variant](/docs/apps-under-test#variants) adds its own text after its
-app's, and wins where the two disagree. A run that chose no app gets every app
-of the project. See
+app's, and wins where the two disagree. A run with **All apps** gets every app
+of the project, a run with **No app** gets no app knowledge. See
 [Which apps a run gets](/docs/apps-under-test#which-apps-a-run-gets).
 
 For an app that is no UI, such as a CLI, an MCP server or an API, the same file

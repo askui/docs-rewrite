@@ -30,7 +30,7 @@ hand: you check tests, pick a device, and the plan is saved for you.
    [Devices page](/docs/devices) is offered, connected or not: a device only
    has to be reachable when the plan runs, not while you build it.
 5. On the **Apps** tab, keep **All apps**, or untick the apps whose app
-   knowledge the runs do not need. See
+   knowledge the runs do not need. Untick every app for no app knowledge at all. See
    [Choose the apps](#choose-the-apps).
 6. Optional: on the **Reports** tab, under **Execution reports**, pick which tests of this plan get
    an [execution report](/docs/results/run-report#execution-report):
@@ -70,7 +70,9 @@ part of those runs too.
 - To leave an app out, untick it. The other apps stay ticked, and the plan
   names only them, in the order of the list. To run with one app of two, untick
   the other one. The line above the list then reads "Only the ticked apps."
-- One app always stays ticked: the last ticked app cannot be unticked.
+- To run without any app, untick every app. The line above the list then reads
+  "No app: the runs get no app knowledge." The runs get no app knowledge, and
+  the plan saves `"apps": []`.
 - To go back, click **Use all apps** above the list. If you tick every app
   again, each app itself, the line reads **All apps** too.
 
