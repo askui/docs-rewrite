@@ -42,9 +42,14 @@ defaults stay deleted.
    - **Connection**: how the agent reaches the device, for example host and port.
    - **Provisioning**: what AskUI creates for the device, such as an emulator.
    - **Agent prompt**: the optional **Prompt**, what the agent gets told about
-     this device on every run, quirks the screen doesn't show ("always execute
-     on display 1"). A [Multiple devices](/docs/devices/multiple-devices) profile passes on
-     each device's prompt as well, under the device's name.
+     this device on every run. Write only facts about this device and its
+     bench: ports, IP addresses, capabilities, a CAN mapping, quirks the screen
+     doesn't show ("always execute on display 1"). The operating system and the
+     displays are detected at run time. What the agent should know about an
+     app's screens goes to that app on the
+     [Apps page](/docs/apps-under-test). A
+     [Multiple devices](/docs/devices/multiple-devices) profile passes on each
+     device's prompt as well, under the device's name.
    - **Timeouts**: how long each step may take before it counts as failed.
 4. Click **Add device**, then **Connect** the new row.
 

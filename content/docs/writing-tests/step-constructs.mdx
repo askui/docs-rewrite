@@ -281,9 +281,9 @@ on-screen numpad, keeps misreading the same part of your UI. That's not a
 step problem either, teach it the house style in
 [rules.md](/docs/writing-tests/setup-teardown-rules#rules) or, when it's
 about how your application works, in the
-[UI information file](/docs/writing-tests/agents-and-prompts#ui-information):
+[app knowledge](/docs/writing-tests/agents-and-prompts#app-knowledge):
 
-```md title="tests/ui.md"
+```md title="apps/my-app/ui.md"
 - Enter numbers via the on-screen numpad with mouse clicks — never type
   them with the keyboard.
 - Do not use keyboard shortcuts; this application is tested through its

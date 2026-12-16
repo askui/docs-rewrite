@@ -8,6 +8,7 @@
     "guides",
     "---Build tests---",
     "projects",
+    "apps-under-test",
     "devices",
     "writing-tests",
     "running-tests",

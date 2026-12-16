@@ -20,11 +20,12 @@ misbehaves, you know which file to open.
 |------|------|
 | Agent identity and error discipline | Built into the app, not editable |
 | Facts about the test machine the screen doesn't show | The device profile's **Prompt** field (`devices.json`) |
-| App knowledge: navigation, state indicators, quirks | `tests/ui.md` |
+| App knowledge: navigation, state indicators, quirks | The app's `ui.md` on the [Apps page](/docs/apps-under-test) (`apps/<app>/ui.md`) |
 | When a test is PASSED, WARNING, FAILED, SKIPPED, UNCLEAR, or BROKEN | AskUI's [status definitions](/docs/extending/reporting#status-definitions), written to `utils/status.md` at the first run, not editable |
 | Execution report structure | `utils/format.md` (**Extending → Reporting**), read by the report writer after each test |
 | Standing corrections that override everything | `tests/rules.md` |
-| Behaviour for one suite only | `<folder>/rules.md` (and `<folder>/ui.md` for suite-specific app knowledge) |
+| Behaviour for one suite only | `<folder>/rules.md` |
+| What differs in a market, customer or version of the app | A [variant](/docs/apps-under-test#variants) of the app (`apps/<app>/variants/<variant>/ui.md`) |
 | Shared preconditions | `<folder>/setup.md` |
 | Shared cleanup | `<folder>/teardown.md` |
 | Reusable step sequences | `procedures/<name>.md` |
@@ -40,7 +41,7 @@ others:
   by editing.
 - **Device prompt**: changes per machine; lives on the device profile, so
   picking a different profile retargets the run.
-- **`tests/ui.md`**: grows as you learn the app; your biggest lever.
+- **`apps/<app>/ui.md`**: grows as you learn the app; your biggest lever.
 - **`utils/status.md`**: AskUI's status definitions, the same in every
   project.
 - **`tests/rules.md`**: appended last, takes precedence on conflicts.
@@ -58,7 +59,7 @@ else:
 
 - **Belongs in a test file**: the scenario's steps with expected results,
   credentials by name, procedure calls.
-- **Doesn't belong**: app knowledge (→ `tests/ui.md`), device facts
+- **Doesn't belong**: app knowledge (→ the app's `ui.md`), device facts
   (→ the device profile's Prompt), steps every test needs (→ setup/teardown),
   sequences shared between tests (→ procedures).
 

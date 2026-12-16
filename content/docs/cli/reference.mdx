@@ -5,7 +5,7 @@ description: The askui run command reference, targets, plans, devices, model sel
 ---
 
 The CLI runs the exact Projects you build in AskUI Desktop. The same `tests/`,
-`plans/`, `procedures/`, `utils/`, and `devices.json` drive both, author in
+`apps/`, `plans/`, `procedures/`, `utils/`, and `devices.json` drive both, author in
 the app, run anywhere with the CLI. See [Install the CLI](/docs/cli/install)
 for setup and authentication.
 
@@ -68,9 +68,10 @@ present) runs first, then the tests, then `teardown.md`, with any `rules.md`
 applied throughout. Each phase is one autonomous agent execution that reads
 the test file, drives the UI, and records the test's result. When you
 target a nested folder tree, setups run top-down, teardowns bottom-up, and
-`rules.*` and `ui.*` accumulate per level, always starting at the tests
-root, so `tests/rules.md` and `tests/ui.md` apply to every run shape; a
-setup that does not pass blocks the tests it guards, they show as `BLOCKED`.
+`rules.*` accumulate per level, always starting at the tests root, so
+`tests/rules.md` applies to every run shape; a setup that does not pass blocks
+the tests it guards, they show as `BLOCKED`. The agent knows the app it tests
+from the run's [apps under test](#apps-under-test).
 
 ### The target
 
@@ -92,7 +93,9 @@ askui run --plan smoke
 
 `--plan <name>` loads `plans/<name>.yaml`, a
 [test plan](/docs/writing-tests/plans), and runs exactly the tests it
-selects, in plan order, on the plan's device. A plan that does not exist or
+selects, in plan order, on the plan's device, with the plan's apps. For a plan
+with [plan variants](/docs/writing-tests/plans#plan-variants), name one with
+`--variant` (see [Apps under test](#apps-under-test)). A plan that does not exist or
 does not parse is exit code 3. A plan that selects no tests is exit code 4:
 nothing ran, so the pipeline never shows green for nothing.
 
@@ -105,6 +108,8 @@ nothing ran, so the pipeline never shows green for nothing.
 | `--project <dir>` | current directory | The AskUI Project root (`tests/`, `procedures/`, `plans/`, `utils/`, `devices.json`). |
 | `--output <dir>` | `<project>/agent_workspace/<timestamp>` | Results directory for the Developer Report, the summary, the recorded results, and screenshots. Named in local time, as AskUI Desktop names its runs. |
 | `--reporter <list>` | `html,md` | Reports the console names, comma-separated: `html`, `md`, `junit`. `junit` also writes `junit.xml`. See [Reports](#reports). |
+| `--app <app>` | the plan's apps, or every app of the project | [App under test](/docs/apps-under-test) the run gets, as `app` or `app/variant`. Repeat it for several apps. Not with `--variant`. See [Apps under test](#apps-under-test). |
+| `--variant <name>` | none | [Plan variant](/docs/writing-tests/plans#plan-variants) of `--plan` to run, with its device and apps. Not with `--app`. |
 | `--device <profile>` | the plan's device, or the only profile | Device profile from `devices.json`, by id or by a name only one profile has. |
 | `--surface <kind>` | none | Ad-hoc run without a profile: `agent-os`, `web`, `android`, or `ios`. Excludes `--device`. |
 | `--cache on\|off` | the Project's setting, else off | Trajectory caching for this run. See [Caching](#caching). |
@@ -126,8 +131,10 @@ The CLI picks the device in this order:
    profile has that name.
 2. **`--surface <kind>`**: an ad-hoc device with the defaults of its kind, no
    profile needed (see below).
-3. **The plan's device**: with `--plan`, the profile the plan names. A device
-   id that is no longer in `devices.json` is skipped with a note.
+3. **The plan's device**: with `--plan`, the profile the plan names. For a plan
+   with variants, the device of the variant `--variant` names, else the devices
+   of all its variants. A device id that is no longer in `devices.json` is
+   skipped with a note.
 4. **The only profile**: when `devices.json` holds exactly one profile.
 
 When several profiles fit, the CLI asks you to pick one at a terminal. In a
@@ -208,6 +215,57 @@ reason:
 
 A web profile's start URL opens once the browser connects. A start URL that
 does not load stops the run with exit code 3, and the message names the URL.
+
+## Apps under test
+
+A run gets the app knowledge and procedures of its
+[apps under test](/docs/apps-under-test), the same way as a run in AskUI
+Desktop:
+
+1. **`--app`**, or the apps of the plan or plan variant: the run gets those
+   apps.
+2. **Otherwise** the run gets every app of the project, each app itself,
+   without its variants.
+
+```bash
+# One test against the US variant of the infotainment app
+askui run tests/settings/ --app infotainment/us-v3
+
+# Two apps in one run
+askui run --plan smoke --app infotainment --app companion-app
+
+# One plan variant: its device and its apps
+askui run --plan regression --variant bench-us
+```
+
+`--app` replaces the apps the plan chose. `--app` and `--variant` exclude each
+other, because a plan variant already names its apps. `--variant` needs
+`--plan`. `--trigger` takes neither: a trigger runs the plan as it is saved.
+
+Without `--variant`, a plan with variants runs the variant on the device the
+run takes. When several variants of the plan use that device, the CLI asks you
+to pick one at a terminal. In a pipeline it stops with exit code 3 and lists the
+variants, so you add `--variant`. A `--device` that is not the device of the
+variant `--variant` names is exit code 3 too.
+
+### Show and set the apps
+
+```bash
+askui apps list [--project <dir>]
+askui apps set-type <app> <type> [--project <dir>]
+```
+
+- **`askui apps list`** prints each app with its
+  [type](/docs/apps-under-test#app-types) (`ui`, `cli`, `mcp` or `api`), and its
+  variants indented below.
+- **`askui apps set-type <app> <type>`** sets what an app is, for example
+  `askui apps set-type hmi-cli cli`. The type tells the agent what the app's
+  `ui.md` describes: screens, commands, tools or endpoints. A variant takes the
+  type of its app, so name the app, not the variant.
+
+A `--project` folder that does not exist stops both commands with exit code 3.
+Both work as the Apps page of AskUI Desktop does. Create and edit apps there, or
+through [AskUI MCP](/docs/askui-mcp/write-tests#apps-under-test).
 
 ## Model options
 
