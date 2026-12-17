@@ -1,20 +1,29 @@
 ---
 icon: Server
 title: MCP servers
-description: Plug an existing MCP tool server into the agent's toolbox.
+description: Plug an existing MCP tool server, remote or local, into the agent's toolbox.
 ---
 
 A capability that already exists as an [MCP](https://modelcontextprotocol.io)
-server, a Jira bridge, an internal API gateway, doesn't need rebuilding as
-a custom tool. Register it; its tools join the agent's toolbox.
+server, a Jira bridge, an internal API gateway, a desktop app such as SketchUp,
+doesn't need rebuilding as a custom tool. Register it; its tools join the
+agent's toolbox.
+
+A server is either **remote**, reached at a URL, or **local**, a program the run
+starts on the computer that runs the test. Already set up in Claude Desktop,
+Cursor or VS Code? [Import its configuration file](#import-servers-from-another-mcp-client).
 
 ## Add a server
 
 1. Open **Extending → MCP Servers**.
 2. Click **Add MCP**. **Add MCP server** opens as a page: on a wide window
    beside the list, otherwise in its place.
-3. Enter **Name**, **URL** (SSE or HTTP), and optional **Headers**, one per
-   line, e.g. `Authorization: Bearer ${MCP_TOKEN}`.
+3. Enter a **Name**, and under **Runs** pick:
+   - **Remote**: the **URL** (SSE or HTTP), and optional **Headers**, one per
+     line, e.g. `Authorization: Bearer ${MCP_TOKEN}`.
+   - **Local**: the **Command**, e.g. `npx` or `uvx`, its optional
+     **Arguments**, one per line, and optional **Environment** variables, one
+     `NAME=value` per line, e.g. `API_KEY=${MCP_API_KEY}`.
 4. Leave **Runs go on without this server when it cannot be connected** checked,
    unless your tests cannot run without the server (see
    [Require an MCP server for a run](#require-an-mcp-server-for-a-run)).
@@ -38,13 +47,21 @@ This writes `utils/mcp.json` in the project, the whole team and the
       "transport": "sse",
       "enabled": true,
       "headers": { "Authorization": "Bearer ${TRACKER_TOKEN}" }
+    },
+    {
+      "name": "sketchup",
+      "transport": "stdio",
+      "command": "uvx",
+      "args": ["sketchup-mcp"],
+      "env": { "SKETCHUP_TOKEN": "${SKETCHUP_TOKEN}" }
     }
   ]
 }
 ```
 
-`${VAR}` values resolve at run start, from the project's [secrets](/docs/extending/secrets) first and the environment second, the token never
-lands in the file.
+`${VAR}` values in headers, arguments and environment variables resolve at run
+start, from the project's [secrets](/docs/extending/secrets) first and the
+environment second, the token never lands in the file.
 
 Servers connect when a run starts, before the first test. Each server is one
 line of the run's **Surface setup** block: it shows that the server is loading,
@@ -56,6 +73,34 @@ goes on **without** that server's tools, and a warning in the conversation (a
 drops during the run is reconnected once; if that fails, the tool call returns
 an error and the run continues.
 
+## Local servers
+
+A local server starts when the run starts, in the project's folder, on the
+computer that runs the test, and ends with the run. So the program and what it
+needs must be installed there: for a SketchUp server, SketchUp with its MCP
+extension running, and `uv` for `uvx`. On macOS, AskUI also finds programs
+installed with Homebrew or in `~/.local/bin`, although an app started from the
+Dock does not see them on its `PATH`.
+
+If a local server does not start, the warning quotes the last lines it wrote,
+which usually say what is missing. A local server that ends during the run is
+not restarted; its tool calls return an error and the run continues.
+
+<Callout type="warn">
+  A local server runs with your rights. Register only programs you trust, and
+  check the `utils/mcp.json` of a project you got from someone else before you
+  run it.
+</Callout>
+
+## Import servers from another MCP client
+
+Click **Import** and pick the client's configuration file, for example
+Claude Desktop's `claude_desktop_config.json`, a Cursor or VS Code `mcp.json`,
+or another AskUI project's `utils/mcp.json`. Every server in it is added to the
+project, local and remote alike. A server whose name the project already has
+is left out; the message names it. To take the file's version, remove that
+server and import again.
+
 ## Require an MCP server for a run
 
 When your tests cannot run without a server, clear **Runs go on without this
@@ -63,13 +108,13 @@ server when it cannot be connected** in its dialog. The row then shows
 **required for runs**, and `utils/mcp.json` gets `"ignoreFailure": false`.
 
 If a required server cannot be connected, the run stops before its first
-test. The error names the server, its URL and what to check, every test is
+test. The error names the server, its URL or command and what to check, every test is
 listed as not run, and the CLI exits with code `3`.
 
 ## Edit a server
 
 Click a registered server's row, or the pencil next to it, to change its
-**Name**, **URL**, **Headers**, or whether runs go on without it. The editor opens with the current values;
+name, where it runs and its settings, or whether runs go on without it. The editor opens with the current values;
 **Save server** saves them and checks the connection again, **Cancel** leaves the server as
 it was. Editing keeps the server's on/off state.
 
