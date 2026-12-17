@@ -101,9 +101,10 @@ not restarted; its tool calls return an error and the run continues.
 Click **Add MCP**. Under **Import a configuration file**, click **Browse…** and
 pick the client's configuration file, for example Claude Desktop's
 `claude_desktop_config.json`, a Cursor or VS Code `mcp.json`, or another AskUI
-project's `utils/mcp.json`. The servers in the file are listed below it; a
-server whose name the project already has is marked **already in the project**.
-Click **Add server** (or **Add 2 servers**, …) to add them. The setting on the
+project's `utils/mcp.json`. The servers in the file are listed below it, all
+ticked; untick the ones you don't want. A server whose name the project already
+has is greyed out and marked **already in the project**. Click **Add server**
+(or **Add 2 servers**, …) to add the ticked ones. The setting on the
 **Behaviour** tab applies to every server the import adds. Every server in it is added to the
 project, local and remote alike. A server whose name the project already has
 is left out; the message names it. To take the file's version, remove that
