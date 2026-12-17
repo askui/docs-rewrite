@@ -105,7 +105,13 @@ project's `utils/mcp.json`. The servers in the file are listed below it, all
 ticked; untick the ones you don't want. A server whose name the project already
 has is greyed out and marked **already in the project**. Click **Add server**
 (or **Add 2 servers**, …) to add the ticked ones. The setting on the
-**Behaviour** tab applies to every server the import adds. Every server in it is added to the
+**Behaviour** tab applies to every server the import adds.
+
+A key written as it is in the file, such as an API key in `env` or a token in a
+header, does not go into `utils/mcp.json`: AskUI keeps it as a
+[secret](/docs/extending/secrets) of the project and writes `${NAME}` instead.
+The list shows which values become secrets before you add the servers, for
+example **· API_KEY kept as a secret**. Every server in it is added to the
 project, local and remote alike. A server whose name the project already has
 is left out; the message names it. To take the file's version, remove that
 server and import again.
