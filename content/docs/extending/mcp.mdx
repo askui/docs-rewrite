@@ -18,12 +18,16 @@ Cursor or VS Code? [Import its configuration file](#import-servers-from-another-
 1. Open **Extending → MCP Servers**.
 2. Click **Add MCP**. **Add MCP server** opens as a page: on a wide window
    beside the list, otherwise in its place.
-3. Enter a **Name**, and under **Runs** pick:
+3. Under **Configure manually**, pick where the server runs under **Runs**, then
+   enter its **Name**:
    - **Remote**: the **URL** (SSE or HTTP), and optional **Headers**, one per
      line, e.g. `Authorization: Bearer ${MCP_TOKEN}`.
    - **Local**: the **Command**, e.g. `npx` or `uvx`, its optional
      **Arguments**, one per line, and optional **Environment** variables, one
      `NAME=value` per line, e.g. `API_KEY=${MCP_API_KEY}`.
+
+   Above it, **Import a configuration file** adds the servers of a file instead
+   (see [Import servers from another MCP client](#import-servers-from-another-mcp-client)).
 4. Leave **Runs go on without this server when it cannot be connected** checked,
    unless your tests cannot run without the server (see
    [Require an MCP server for a run](#require-an-mcp-server-for-a-run)).
@@ -94,9 +98,10 @@ not restarted; its tool calls return an error and the run continues.
 
 ## Import servers from another MCP client
 
-Click **Import** and pick the client's configuration file, for example
-Claude Desktop's `claude_desktop_config.json`, a Cursor or VS Code `mcp.json`,
-or another AskUI project's `utils/mcp.json`. Every server in it is added to the
+Click **Add MCP**. Under **Import a configuration file**, click **Browse…** and
+pick the client's configuration file, for example Claude Desktop's
+`claude_desktop_config.json`, a Cursor or VS Code `mcp.json`, or another AskUI
+project's `utils/mcp.json`. Then click **Import servers**. Every server in it is added to the
 project, local and remote alike. A server whose name the project already has
 is left out; the message names it. To take the file's version, remove that
 server and import again.
