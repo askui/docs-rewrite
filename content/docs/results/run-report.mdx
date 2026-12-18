@@ -29,6 +29,12 @@ recorded anything is `BROKEN`, with the error as the reason. If the agent
 records more than once, the last result counts. The result is saved next to
 the test as `<test_name>_result.json`.
 
+In an [Adaptive](/docs/extending/step-adherence) run, the agent also
+describes each step it left: the step as written, what it did instead, and
+why. The report shows them after the reason, as `Deviations: …`, and such a
+test ends as `WARNING`. The run's facts name its mode under **Step
+adherence**.
+
 ### Tests that never finished
 
 A test the run never finished is `BLOCKED`, never `SKIPPED`. Its note in the

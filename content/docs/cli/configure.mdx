@@ -459,6 +459,18 @@ global model's.
 Set only `reporting.model.modelId`, and the report writer uses that model at
 the global model's provider.
 
+### Step Adherence
+
+**`stepAdherence.mode`** (`project`, `user`, `project-local`): how closely the agent
+follows a test's steps. `strict` (default): a step that does not fit ends the test.
+`adaptive`: the test's end result is the contract, and the agent may leave a step
+that does not fit. A test plan's own `stepAdherence` wins over this setting. See
+[Step Adherence](/docs/extending/step-adherence).
+
+```bash
+askui config set stepAdherence.mode adaptive --scope project
+```
+
 ### Usage limit
 
 **`usageLimit.enabled`** (`project`, `user`): `true` enforces the scope's limit.
