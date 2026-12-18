@@ -1,0 +1,163 @@
+---
+icon: Route
+title: Step Adherence
+description: Choose how closely the agent follows a test's steps. Strict for regression runs, Adaptive while you write and apply new tests.
+---
+
+**Step Adherence** decides how closely the agent follows the steps of a test. It has
+two modes:
+
+- **Strict**: the steps are the contract. A step that does not fit ends the test.
+- **Adaptive**: the test's end result is the contract. The agent may leave a step that
+  does not fit, finds another way, and says why.
+
+Pick **Adaptive** while you write and apply new tests. Pick **Strict** for regression
+runs, where a test that leaves its written path is a finding.
+
+## Strict
+
+Strict is how AskUI has always run a test. The agent follows every step in order.
+When a step does not fit what it sees, for example a button with another label, the
+agent does not look for a way around it. It records the test by evidence and ends it.
+
+## Adaptive
+
+New tests rarely match the app on their first run: a step is missing, a label
+differs, a path changed. In Adaptive, the agent treats the steps as the way the
+author expected to get there:
+
+- **It follows every step that fits.** It leaves a step only when the step does not
+  fit what it sees.
+- **It finds another way toward the same intent**, at most two other ways for one
+  step. When neither works, it stops and records the test by evidence.
+- **It never changes the system under test** to make a test pass: no settings, data
+  or accounts the test does not ask for.
+- **The end result stays binding.** A wrong end result is `FAILED` in both modes. The
+  expected result of a single step is not binding in Adaptive.
+- **Setup and teardown** follow the same mode as the tests.
+
+### Deviations end as Warning
+
+When the agent leaves a step, it describes each **deviation**: the step as written,
+what it did instead, and why. A test that reached its end result only through
+deviations ends as `WARNING`, never as `PASSED`. So it never reads as a clean pass in
+the Runs table or the
+[Management Report](/docs/results/management-report). See
+[Test statuses](/docs/results/test-statuses#warning).
+
+For example, step 3 of a checkout test says "Click Check Out", and there is no such
+button. The agent clicks **Buy now**, which opens the same payment page, and the
+order is confirmed. The test ends as `WARNING` with the deviation
+`3. No 'Check Out' button; clicked 'Buy now', which opens the same payment page.`
+
+Read the deviations, fix the test's steps, and run the test again. Once it passes
+cleanly, set its plan to Strict. [Dreaming](/docs/extending/dreaming) reads the
+deviations too, and proposes step changes from them.
+
+## Where to set it
+
+Step Adherence is set at three levels. The most specific level that sets a mode wins:
+**test plan**, then **project**, then **your own setting**. With nothing set
+anywhere, runs are Strict.
+
+### Your own setting
+
+1. Open **Settings → Run Settings**.
+2. Under **Mode**, pick **Strict** or **Adaptive**.
+
+This applies to every project on this computer that does not set its own mode. It is
+yours only: your teammates have their own.
+
+### A project
+
+1. Open **Extending → Step Adherence** (under **Agent behaviour**).
+2. Under **Mode**, pick one:
+   - **Global setting**: the project follows your own setting. The card names it, for
+     example `Strict, from Settings → Run Settings.`
+   - **Strict** or **Adaptive**: the project's own mode.
+
+Each pick is saved as you make it. The mode is stored in the project's `askui.json`,
+so everyone who opens the project through Git runs it the same way.
+
+A project AskUI creates or sets up starts as **Adaptive**. A project from an earlier
+version has no mode of its own and follows each user's own setting, so two teammates
+can run it differently. Pick a mode for the project to avoid that.
+
+### A test plan
+
+1. On **Test Plans**, open the plan.
+2. Open the **Step Adherence** tab.
+3. Pick one:
+   - **Project setting**: the plan follows its project. The card names the project's
+     mode and where it comes from.
+   - **Strict** or **Adaptive**: the plan's own mode.
+4. Click **Save**, or **Create plan** for a new plan.
+
+This keeps a regression plan Strict in a project whose new tests run Adaptive. See
+[Test plans](/docs/writing-tests/plans).
+
+### Reruns
+
+A rerun of failed tests uses the mode of the run it repeats. A Strict regression run
+never reruns as Adaptive, even when you changed the setting in between.
+
+## Where deviations show
+
+- **Run report**: a test's reason is followed by `Deviations: …`. The run's facts
+  include **Step adherence**, `Strict` or `Adaptive`. See
+  [Test results and reports](/docs/results/run-report).
+- **Summary report and Runs page**: the same note, the reason followed by the
+  deviations.
+- **CLI**: `askui run` prints the mode at the start, and one `deviation:` line per
+  step under the test's status:
+
+  ```text
+  Step adherence: adaptive
+  [test] tests/checkout/with_card.md -> warning
+      deviation: 3. No 'Check Out' button; clicked 'Buy now', which opens the same payment page.
+  ```
+
+- **AskUI MCP**: an AI agent reads the run's mode and each test's status, reason and
+  deviations. See [Read results](/docs/askui-mcp/results).
+
+## In the CLI and in CI
+
+`askui run` resolves the mode the same way as AskUI Desktop. To set it without the
+app:
+
+- **Your own or the project's setting**, with
+  [`askui config`](/docs/cli/configure#step-adherence):
+
+  ```bash
+  askui config set stepAdherence.mode adaptive --scope project
+  ```
+
+  A pipeline can also set the environment variable `ASKUI_STEPADHERENCE__MODE`.
+
+- **A plan's mode**, in its plan file:
+
+  ```yaml title="plans/regression.yaml"
+  version: 2
+  tests:
+    - tests/checkout/
+  stepAdherence: strict
+  ```
+
+A plan file with another value than `strict` or `adaptive` is refused, and a run of
+it does not start.
+
+## With other features
+
+- **[Caching](/docs/extending/caching)**: an Adaptive run may replay a recording, but
+  never records one. A recording always comes from a Strict run.
+- **[In-Flight Guidance](/docs/extending/in-flight-guidance)**: the reviewer knows the
+  mode. In a Strict run it never suggests another way to do a step. In an Adaptive
+  run it may, and reminds the agent to describe the deviation.
+
+## Limits
+
+- **An unreported deviation is invisible.** When the agent leaves a step and does not
+  describe it, the test can still end `PASSED`.
+- **Only the agent's instructions bound the detours.** Adaptive has no step counter.
+  An agent that keeps trying ends like any long run. Turn on
+  [In-Flight Guidance](/docs/extending/in-flight-guidance) to catch a run that loops.

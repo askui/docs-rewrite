@@ -34,6 +34,11 @@ took several seconds to respond, a label was cut off, an extra dialog had to
 be closed. `WARNING` counts as passed everywhere. Read the reason to decide
 whether it needs a ticket.
 
+In an [Adaptive](/docs/extending/step-adherence) run, a test that reached its
+end result only by leaving one or more of its steps ends as `WARNING`. Its
+reason is followed by the deviations: each step the agent left, what it did
+instead, and why. Fix the steps, then run the test again.
+
 ### FAILED
 
 The system under test behaved wrongly, and the agent has the evidence. The

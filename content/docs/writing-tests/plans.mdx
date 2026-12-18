@@ -135,6 +135,18 @@ You can also run a plan without the app, with
 selection on the plan's device, unless `--device` or `--surface` names
 another one.
 
+## Choose how closely it follows the steps
+
+The plan's **Step Adherence** tab sets how closely the agent follows the steps of
+the plan's tests:
+
+- **Project setting**: the plan follows its project's mode (default).
+- **Strict**: the steps are the contract. For regression plans.
+- **Adaptive**: the test's end result is the contract. For new tests.
+
+A plan's own mode wins over its project's. See
+[Step Adherence](/docs/extending/step-adherence).
+
 ## Put it on a schedule
 
 On **Test Plans**, open the **▾** menu beside the plan's **Run** button and click
@@ -168,6 +180,7 @@ tests:
 devices:
   - id: a1b2c3
 createReport: failures
+stepAdherence: strict
 ```
 
 - **`tests`**: your selection, in run order. An entry ending in `/` is a
@@ -184,6 +197,9 @@ createReport: failures
 - **`createReport`**: which tests get an execution report when this plan
   runs: `always`, `failures`, or `never`. Absent means the project's
   setting.
+- **`stepAdherence`**: how closely the agent follows the tests' steps when this
+  plan runs: `strict` or `adaptive`. Absent means the project's setting. Another
+  value is refused, and the plan does not run.
 
 The `plans/` folder is created with your first plan.
 
