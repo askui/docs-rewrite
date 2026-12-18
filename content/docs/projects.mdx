@@ -188,27 +188,108 @@ The app has Git built in, no terminal needed for the daily loop:
    **Remove** takes the line out again. Results committed before stay in git
    until you remove them there.
 
-**Commit and sync**
+**Open the source-control flyout**
 
 <img
   src="/docs-rewrite/screenshots/desktop-git-chip.png"
-  alt="The source-control flyout, changed files, commit message field, and the sync row"
+  alt="The source-control flyout: the branch, Pull and push, the commit message field, and the Staged and Changes lists"
   className="mt-4 max-w-full rounded-md border border-fd-border shadow-sm"
 />
 
-1. Click the branch chip in the top bar, a dot marks uncommitted changes,
-   `↓`/`↑` how far you are behind/ahead of the remote.
-2. Review the changed files, type a commit message, and commit. Or click the
-   sparkle in the message field: the app suggests a message from your changes
-   (the file list and what changed in them), marked **AI suggestion · please
-   review before committing**. Edit it as you like, click the sparkle again
-   for another one, or **Clear** to start over. Nothing is committed until you
-   click **Commit all**. Files under `secrets/` and `.env` files are named to
-   the model, never their content. Your message stays in the box when you
-   close and reopen the flyout, until you restart the app.
-3. **Sync** pulls the remote's changes and pushes yours. Conflicts block the
-   sync until you resolve them in the flyout, keep yours, take theirs, or
-   mark resolved after editing.
+Click the branch chip in the top bar. The chip shows the branch and how your
+files differ from the last commit: `*` for changes not staged yet, `+` for
+staged changes, `↓`/`↑` for commits you are behind or ahead of the server, and a
+red `!` while conflicts are open.
+
+The flyout lists your changed files twice, as git sees them:
+
+- **Staged** holds what the next commit takes.
+- **Changes** holds what it does not take yet.
+
+Files are grouped by their top-level folder. Hover a row for its actions: **+**
+stages, **−** unstages, **↺** discards. A folder's actions take every file below
+it. Right-click a row for the same actions. On a new file or folder, the menu
+also offers **Add to .gitignore**. A discard always asks first, because it
+cannot be undone.
+
+**Commit**
+
+1. Stage what belongs in the commit. With nothing staged, the main button reads
+   **Add all N** and stages every change.
+2. Type a commit message, or click the sparkle in the message field: the app
+   suggests a message from your changes (the file list and what changed in
+   them), marked **AI suggestion · please review before committing**. Edit it as
+   you like, click the sparkle again for another one, or **Clear** to start
+   over. Files under `secrets/` and `.env` files are named to the model, never
+   their content. Your message stays in the box when you close and reopen the
+   flyout, until you restart the app.
+3. Click **Commit N staged**.
+
+The chevron beside the button offers three more ways:
+
+- **Commit … and push** commits, then pulls and pushes. If the push fails, the
+  commit stays, and **Try again** repeats only the push.
+- **Commit all N** commits every change, staged or not.
+- **Add … to last commit (amend)** adds your changes to the last commit.
+
+**Undo last commit** in the **…** menu takes the last commit back, and its
+changes come back as staged changes. Amend and undo work only while the commit
+is not on the server yet. Otherwise the item is disabled and its tooltip says why.
+
+**Pull and push**
+
+- **Pull and push** in the flyout's header gets the server's commits, then sends
+  yours. The button shows how many commits go each way.
+- **Refresh** looks for changed files and fetches from the server.
+- The **…** menu offers **Pull** and **Push** on their own, **Stash all changes**
+  and **Apply latest stash**.
+- A branch that is not on the server yet shows **Publish branch** instead.
+- Without a server (remote), the header says **No server**, and pull and push
+  are disabled.
+
+**Switch or create a branch**
+
+1. Click the branch name in the flyout's header.
+2. Pick a branch, or type a new name and choose **Create branch “name” from …**.
+   A branch that is only on the server is checked out as a local branch.
+
+Changes that do not collide come along. If the other branch changed the same
+files, the app asks first:
+
+- **Take them along**: your changes move to the other branch. Where both changed
+  the same lines, you pick a side per file.
+- **Leave them on …**: your changes are stashed on the branch you leave. When
+  you come back, the flyout offers **Bring them back**.
+
+A new file of yours that the other branch also has cannot come along. The app
+then offers only to leave your changes.
+
+**Resolve conflicts**
+
+A pull, a switch or a stash can stop on conflicts. The flyout lists the files
+under **Merge conflicts**, and the chip shows a red `!`. For each file:
+
+- **Mine** keeps your version.
+- **Theirs** takes the other version.
+- **✓** marks the file resolved after you edited it yourself. The conflict
+  markers are in the file.
+
+When every file is resolved, click **Complete merge**. **Abort merge** (or
+**Abort** for a stash) asks first, then takes back only what the pull or the
+stash brought in. Your other changes stay.
+
+**When git refuses**
+
+The flyout shows the problem with the action that fixes it:
+
+| Problem | Fix |
+| --- | --- |
+| The server has commits you do not have yet (push rejected) | **Pull and push** |
+| The server could not be reached, or refused the sign-in | **Try again** repeats what failed |
+| Your changes are in the pull's way | **Stash and pull** stashes them, pulls, and brings them back |
+| No branch is checked out | Pick a branch in the branch list |
+
+A disabled button always names its reason in its tooltip.
 
 <Callout type="info" title="Commit message format">
 Suggestions follow the format set in **Settings → Version control → Commit messages**:
@@ -228,13 +309,11 @@ setting belongs to you on this computer, not to the project.
 **Keep run artifacts out**
 
 The seeded `.gitignore` excludes `agent_workspace/` (test evidence,
-regenerated every run) and the run cache. If a project has no
-`.gitignore`, or run artifacts show up in the changes list, the flyout
-offers **Add .gitignore for run artifacts**, one click. Credentials never
-need ignoring: they live in the app's encrypted
-[secret store](/docs/extending/secrets), not in the project folder.
+regenerated every run) and the run cache. For a project without that line,
+use **Settings → Version control → Run results → Add to .gitignore**, as in
+**Start versioning** above. Credentials never need ignoring: they live in the
+app's encrypted [secret store](/docs/extending/secrets), not in the project
+folder.
 
-The deliberately small scope, commit everything, sync, resolve, covers the
-tester's daily loop; branch management and partial staging stay in your Git
-client of choice. Which team owns which repository:
+Rebase, tags and several remotes stay in your Git client of choice. Which team owns which repository:
 [Sharing the project](/docs/concepts/team-setups).

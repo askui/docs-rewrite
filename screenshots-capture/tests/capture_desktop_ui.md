@@ -181,9 +181,10 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
     click **Next**. Close the editor with **Cancel** afterwards.
 
 16. With the demo project open, click the git branch chip in the top bar so
-    the source-control flyout opens (changes list, commit field, sync row).
-    Call `save_screenshot[desktop-git-chip]`, then press Escape — do NOT
-    commit or sync.
+    the source-control flyout opens (the branch with **Pull and push** or
+    **Up to date** in its header, the commit message field, and the **Staged**
+    and **Changes** lists). Call `save_screenshot[desktop-git-chip]`, then press
+    Escape — do NOT stage, commit, pull or push.
 
 17. On the **Tests** page with a test open, click the chevron of the **Run**
     split button so the profile dropdown (Run on) opens. Call
