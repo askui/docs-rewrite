@@ -296,13 +296,12 @@ The flyout shows the problem with the action that fixes it:
 A disabled button always names its reason in its tooltip.
 
 <Callout type="info" title="Commit author">
-Every commit names an author: a name and an e-mail. AskUI Desktop takes the
-author from **Settings → Version control → Commit author** first, then from
-git's own settings (`user.name` and `user.email`), then from your AskUI
-account. The card shows who your next commit is signed as and where that comes
-from. An author you set there stays in AskUI Desktop: other git tools on your
-computer do not see it. **Remove** lets git's settings or your account sign
-again.
+Every commit names an author: a name and an e-mail. In **Settings → Version
+control → Commit author**, **Use git's author** is ticked by default: commits
+take git's own `user.name` and `user.email`, and if git has none, your AskUI
+account. Untick it to type a name and an e-mail for AskUI Desktop; they stay in
+the app, other git tools on your computer do not see them. A line above the
+fields says who your next commit is signed as.
 </Callout>
 
 <Callout type="info" title="Commit message format">
