@@ -1,9 +1,59 @@
-- **Numbered circle + TEST header**: one phase (setup, a test case,
-  teardown) with its file path, status badge (PASS/FAIL), and how many tool
-  calls it took, this is where you see each test. Expanding a phase reveals
-  a collapsed **System prompt** section, the exact standing instructions
-  the agent received for that phase.
-- **Text lines**: the agent's narration, what it sees on screen and what it
-  decides to do next.
-- **Chips**: tool calls, a screenshot, a keystroke, a click, or a named
-  tool like *Save screenshot* / *Write file*, with the result behind it.
+- **Tile strip**: one tile per test of the run, coloured by its status.
+  Hover over a tile to read the test's name and status in the strip's head
+  line. Click a tile to open that test at its first action. The head line
+  also counts the tests per status, best first. While the run goes on it
+  says how far it got, for example
+  `12 of 84 tests completed · ~18m left`.
+- **The test line**: one line under the tile strip with the open test's
+  name, its status and, when the test has one, an **Execution report** link
+  that opens its report.
+- **Actions and screen, side by side**: the test's actions on the left, the
+  device screens on the right, at every window width. Drag the handle
+  between them to make the actions wider or narrower. The same width is
+  under **Settings → Appearance → Conversation log → Actions column
+  width**, with **Reset**. The app keeps it for you, in every project.
+- **Timeline**: a thin line above the actions, with a dot per action. A
+  camera above the line marks a screenshot. Marks above the line also show
+  where the agent switched the device (`5. Switch to Pixel 8`), set the
+  active window (`7. Set active window`), or set the active display. A mark
+  below the line shows a failed tool call, in the colour of its
+  [tool error](/docs/results#tool-errors). Hover over a dot to read its
+  action, for example `4. Click left`. Click or drag on the line to pick an
+  action, or press **←** and **→**.
+- **Actions**: everything the agent did in the test, one action after
+  another, in time order, for example **Click**, **Type**, or **Press**,
+  each with what it acted on. A failed action carries a marker, and an
+  error that needs your attention has a second line with what to do. The
+  actions are not grouped by the steps of your test.
+- **Picking an action**: the action in the grey band near the top of the
+  list is the picked one. Scroll the list, and each action that reaches the
+  band is picked, and the screen follows. When you stop scrolling, the list
+  settles on the nearest action. Click an action, press **↑** and **↓**, or
+  use the arrows below the screen to pick one directly. The line below the
+  screen says where you are, for example `Action 12 of 40 · Pixel 8`.
+- **Replay**: on a finished run, the play button at the left of the
+  timeline plays the test action by action. Press the **space bar** to play
+  and pause. The arrow beside it opens **Replay: each action shows for**:
+  **Very slow** (4 s), **Slow** (2 s), **Normal** (1 s, the default),
+  **Fast** (0.5 s), **Very fast** (0.25 s), or **Real time** (as it ran:
+  each action as long as it took in the run). The app keeps your speed. A
+  scroll, a click, or an arrow key pauses the replay. At the last action,
+  play starts again from the first.
+- **Device screen**: the device the picked action acted on, large and
+  ringed, in its real shape. With more than one device, a tile per device
+  sits below it, and the device that acted says **● acting at this
+  action**. Click a tile to see that device large at the same action. A
+  screen from an earlier action is dimmed and says **earlier screenshot**. A
+  device before its first screenshot shows **No screenshot yet**. A device
+  whose connection broke keeps its last screen, greyed, labelled
+  **Connection lost**.
+- **Drawn actions**: where the action happened, drawn over the screenshot.
+  A tap or click is a ring with a dot in its centre, a double click a double
+  ring. A mouse move is a mouse pointer, with an arrow from where the mouse
+  was before. A swipe or a drag is an arrow from start to end, a scroll an
+  arrow in its direction. A key press shows its keys as keycaps in a dark
+  bar at the bottom of the screen, for example **Ctrl** + **C**. Typed text
+  shows in the same bar, in quotes. The marks look like the macOS mouse
+  pointer: black with a white border and a soft shadow, so you see them on
+  light and on dark screens. The screenshot itself is never changed. A tool
+  that does not take a point has nothing to draw.

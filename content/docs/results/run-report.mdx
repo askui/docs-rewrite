@@ -1,19 +1,19 @@
 ---
 icon: FileText
 title: Test results and reports
-description: What a run records per test, the recorded result, the execution report written after the test, and the run-level summary, and how to read each one.
+description: What a run records per test, the recorded result, the execution report written after the test, and the run summary, and how to read each one.
 ---
 
 A run records three things: the **result** of each test, an **execution
-report** per test, and the run-level **summary report**. Where they live and
-how to open them: [Runs](/docs/results).
+report** per test, and the **run summary** that the run's **Results** tab
+shows. Where they live and how to open them: [Runs](/docs/results).
 
 ## Test result
 
 The agent ends each test by recording its result: one status and a short
 reason, for example `FAILED`, "Expected the dashboard, saw an error
-banner.". The recorded result decides whether the test passed. The summary
-report, the Dashboard, and the [Management Report](/docs/results/management-report)
+banner.". The recorded result decides whether the test passed. The
+**Results** tab, the Dashboard, and the [Management Report](/docs/results/management-report)
 all count it.
 
 The agent picks the status by AskUI's
@@ -31,8 +31,8 @@ the test as `<test_name>_result.json`.
 
 ### Tests that never finished
 
-A test the run never finished is `BLOCKED`, never `SKIPPED`. Its note in the
-summary report names the reason:
+A test the run never finished is `BLOCKED`, never `SKIPPED`. Its reason, on
+the **Results** tab and in the run summary, says why:
 
 | Note | When |
 | --- | --- |
@@ -172,8 +172,7 @@ Section by section:
     parentheses, for example `$0.33 ($0.41 with reporting)`, in whole cents. When only
     the report's cost is known, it reads `$0.08 for the report`. Without
     a known price, the cost is left out. The cost also adds to the run's
-    total, which the summary report in the app shows as
-    **Cost of this run:**.
+    total, which the **Results** tab of the run shows as **Cost**.
 - **Summary**: the outcome in two sentences, read this first.
 - **Preconditions**: whether the assumed starting state was actually met,
   a test that began from the wrong state fails here, not misleadingly in a
@@ -216,12 +215,13 @@ Each test has its own folder in the run folder:
 
 ---
 
-## Summary report
+## Run summary
 
-`summary_report.md` in the run folder summarizes the whole run: a totals head,
-one Markdown table across all tests with status and execution time per test,
-and detail sections that quote the recorded reason of every test that did
-not end `PASSED`.
+The run summary is what the run's [Results](/docs/results#results) tab
+shows. `summary_report.md` in the run folder holds it and summarizes the
+whole run: a totals head, one Markdown table across all tests with status
+and execution time per test, and detail sections that quote the recorded
+reason of every test that did not end `PASSED`.
 
 The totals head holds the test-case count, the pass rate and the conclusive
 share, one count per status that occurred, and the run duration. The detail
@@ -270,9 +270,9 @@ reports, so it is complete even for tests without a report. A test whose
 result cannot be read is `BROKEN`, with the note "No result recorded". Tests
 that a [test plan](/docs/writing-tests/plans) selected but the run never
 finished are listed under **⛔ Blocked** with their
-[reason](#tests-that-never-finished), so nothing goes missing silently. The
-summary report pane exports the run as PDF, JSON, or JUnit XML:
-[Export](/docs/results/export).
+[reason](#tests-that-never-finished), so nothing goes missing silently.
+**Export** in the head of the run's page exports the run as PDF, JSON, or
+JUnit XML: [Export](/docs/results/export).
 
 <Callout title="Counting rules">
 Every status has its own count. `WARNING` counts as passed, and also in its
