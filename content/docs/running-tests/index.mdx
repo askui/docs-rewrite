@@ -101,6 +101,44 @@ The same view stays available after the run finishes, see the
 [conversation log](/docs/results#conversation-log) on the results
 page.
 
+## Check and stop a run from the menu bar or tray
+
+While AskUI Desktop is open, its logo sits in the **menu bar** at the top right on
+macOS and in the **notification area** at the bottom right on Windows. A red dot on
+the logo means a run is running or queued. You can check a run and stop it from
+there while the app under test covers the AskUI window.
+
+Click the logo to open its menu:
+
+- **One entry per running run**: its name, what runs where (for example
+  *Test plan on Chrome*), a progress bar, and how many tests are completed with
+  the time left. The time left is the same estimate the Runs page shows, and it
+  is shown for runs of the open project. Click the entry to bring the window to the
+  front on that run.
+- **Stop Run**, under each run. The app asks you to confirm first, with the
+  same question as the Runs page, because a stopped run cannot be resumed. After
+  you answer, the app that was in front before is in front again.
+- **+1 queued** counts the runs that wait. Without a run, the menu says **No run
+  is going**.
+- **Open AskUI Desktop** brings the window to the front, on the run when exactly
+  one is going.
+- **Hide AskUI from Menu Bar** (Windows: **Hide Tray Icon**) removes the logo, also
+  after a restart. Turn it on again in **Settings → Appearance → Show the AskUI
+  logo**.
+- **Quit AskUI Desktop** closes the app, as closing its window does. While a run is
+  going, the window comes to the front and asks first.
+
+Runs that the run service starts from a [trigger](/docs/running-tests/scheduling)
+show in the menu too, while AskUI Desktop is open. They show their name and
+device, without a progress bar.
+
+<Callout type="info">
+  Windows may put a new icon into the hidden icons behind the **⌃** arrow, and
+  macOS hides menu bar icons that do not fit next to the camera notch. Drag the
+  icon onto the taskbar to keep it in view on Windows. Runs always show on the
+  **Runs** page.
+</Callout>
+
 After the run: [read the execution report](/docs/results/run-report#execution-report). Recurring runs:
 [Scheduling](/docs/running-tests/scheduling). Headless / CI:
 [CLI](/docs/cli/reference).
