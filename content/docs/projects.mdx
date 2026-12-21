@@ -291,8 +291,19 @@ The flyout shows the problem with the action that fixes it:
 | The server could not be reached, or refused the sign-in | **Try again** repeats what failed |
 | Your changes are in the pull's way | **Stash and pull** stashes them, pulls, and brings them back |
 | No branch is checked out | Pick a branch in the branch list |
+| Commits need an author | **Set commit author** opens the setting below |
 
 A disabled button always names its reason in its tooltip.
+
+<Callout type="info" title="Commit author">
+Every commit names an author: a name and an e-mail. AskUI Desktop takes the
+author from **Settings → Version control → Commit author** first, then from
+git's own settings (`user.name` and `user.email`), then from your AskUI
+account. The card shows who your next commit is signed as and where that comes
+from. An author you set there stays in AskUI Desktop: other git tools on your
+computer do not see it. **Remove** lets git's settings or your account sign
+again.
+</Callout>
 
 <Callout type="info" title="Commit message format">
 Suggestions follow the format set in **Settings → Version control → Commit messages**:
