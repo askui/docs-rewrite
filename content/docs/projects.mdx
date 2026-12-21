@@ -217,8 +217,9 @@ cannot be undone.
 1. Stage what belongs in the commit. With nothing staged, the main button reads
    **Add all N** and stages every change.
 2. Type a commit message, or click the sparkle in the message field: the app
-   suggests a message from your changes (the file list and what changed in
-   them), marked **AI suggestion · please review before committing**. Edit it as
+   suggests a message from your staged changes, the ones the commit takes (the
+   file list and what changed in them). With nothing staged, the sparkle is
+   off. The suggestion is marked **AI suggestion · please review before committing**. Edit it as
    you like, click the sparkle again for another one, or **Clear** to start
    over. Files under `secrets/` and `.env` files are named to the model, never
    their content. Your message stays in the box when you close and reopen the
@@ -249,7 +250,8 @@ is not on the server yet. Otherwise the item is disabled and its tooltip says wh
 
 **Switch or create a branch**
 
-1. Click the branch name in the flyout's header.
+1. Click the branch name in the flyout's header. The branch list folds open
+   below it; a second click folds it shut.
 2. Pick a branch, or type a new name and choose **Create branch “name” from …**.
    A branch that is only on the server is checked out as a local branch.
 
