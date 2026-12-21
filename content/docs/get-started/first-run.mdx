@@ -67,21 +67,22 @@ goes on, the page opens there and follows the agent.
 
 Read it from top to bottom, then left to right:
 
-- **The test**: its title, its file, and its status with the agent's reason,
-  for example **Passed** and "The note shows Hello World."
-- **The actions**: what the agent did, one after another, in the order it did
-  it, for example a **click** and a **type** action. These are its *tool
-  calls*.
-- **The device stage**: the device's screen at the action you picked. The
-  agent works in screen coordinates, like a human aiming the mouse, and the
-  stage draws where it clicked as a ring over the screenshot, black with a
-  white border like the mouse pointer. That screenshot is your proof the
-  pass is real.
+- **The test line**: the test's name and its status, for example
+  **Passed**, and an **Execution report** link once its report is written.
+- **The actions**, on the left: what the agent did, one after another, in
+  the order it did it, for example a **Click** and a **Type** action. These
+  are its *tool calls*. The timeline above them has a dot per action and a
+  camera for each screenshot.
+- **The device screen**, on the right: the device's screen at the action you
+  picked. The agent works in screen coordinates, like a human aiming the
+  mouse, and the screen shows where it clicked as a ring over the
+  screenshot, black with a white border like the mouse pointer. That
+  screenshot is your proof the pass is real.
 
-Press **↑** and **↓** to step through the actions and watch the screen
-change. A failed tool call shows red only when the test ended on it; the
-agent recovers from most of them
-([Tool errors](/docs/results#tool-errors)).
+Scroll the actions, or press **↑** and **↓**, and watch the screen change.
+Or press the play button left of the timeline to replay the test. A failed
+tool call shows red only when the test ended on it; the agent recovers from
+most of them ([Tool errors](/docs/results#tool-errors)).
 </Step>
 <Step>
 ### Test report

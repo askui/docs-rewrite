@@ -286,28 +286,35 @@ error result tells the agent the call failed; a `ToolResult.FromText` that
 merely reads like an error does not.
 
 When the failure is in the setup, not in what the agent asked for, mark it
-as an infrastructure error:
+as an infrastructure error and give the remedy apart:
 
 ```csharp
 return ToolResult.Error(
     "The connection to the admin API could not be established: " +
-    "admin.example.com did not answer. " +
-    "Check that the admin API is running and reachable from this machine.",
-    ToolErrorKind.Infrastructure);
+    "admin.example.com did not answer.",
+    ToolErrorKind.Infrastructure,
+    "Check that the admin API is running and reachable from this machine.");
 ```
 
 - **The message is what the agent reads.** Say what could not be
-  established, name what is missing, and end with the remedy, the sentence
-  that tells the operator what to do. The agent retries such an error once,
-  then stops and reports the test as `BROKEN`.
+  established and name what is missing. The agent reads the remedy right
+  after it. It retries such an error once, then stops and reports the test
+  as `BROKEN`.
+- **The remedy** is one sentence that tells the operator what to do. The
+  conversation log and the Developer Report show it under the error
+  ([Tool errors](/docs/results#tool-errors)). Leave it out when there is
+  nothing to do.
 - **The kind is for the run's record**, never sent to the model. With
   `ToolErrorKind.Infrastructure`, the conversation log and the Developer
   Report show the error in amber with its remedy, also when the agent
-  recovered from it ([Tool errors](/docs/results#tool-errors)).
+  recovered from it. `ToolErrorKind.Timeout` shows in amber as **Timed
+  out**.
 - **`ToolErrorKind.Usage`** marks input the agent got wrong, such as a
-  missing argument. It shows as a recovered slip unless the test ended on it.
+  missing argument. It shows as a recovered error unless the test ended on
+  it.
 - **`ToolResult.Error(message)`** without a kind still works. The reports
-  then judge the error by its words.
+  then judge the error by its words, and take its last sentence as the
+  remedy.
 
 ## Keep results small
 

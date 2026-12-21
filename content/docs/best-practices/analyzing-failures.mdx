@@ -81,9 +81,10 @@ page is the loop for **why**, and where the fix belongs.
 3. Still unclear? Click **Show in conversation log** above the execution
    report. The [conversation log](/docs/results#conversation-log) shows
    what the agent actually did: every action, one after another, and each
-   device's screen at that moment. A red action is the
+   device's screen at that moment. Its timeline marks every failed tool
+   call. A red action is the
    [tool error the test ended on](/docs/results#tool-errors); an amber one
-   is an infrastructure error, with its remedy.
+   is an infrastructure error or a timeout, with its remedy.
 4. Before closing: scan **Issues**, also on tests that passed. The agent
    notes anomalies there (slow responses, odd dialogs) that are often the
    early warning for the next run's failure.

@@ -35,8 +35,8 @@ heading) and wait a moment so no tooltip or hover highlight is visible.
       drawn ring visible in the same frame, call
       `save_screenshot[desktop-conversation-log]`.
    6. Click the **Results** tab of the same run. Wait until the figures (Pass
-      rate, Conclusive, Duration, Cost), the status counts and **All tests**
-      are shown, then call `save_screenshot[desktop-runs-results]`.
+      rate, Conclusive, Duration, Cost), the status ring with **Groups**
+      beside it and **All tests** are shown, then call `save_screenshot[desktop-runs-results]`.
    7. In the runs list, click the funnel button (**Filter runs**) so the
       filter panel opens with its groups **When**, **Outcome**, **Kind** and
       **Started by**. Call `save_screenshot[desktop-runs-filter]`, then click

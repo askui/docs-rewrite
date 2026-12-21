@@ -26,7 +26,7 @@ Runs that are queued or running sit on top under **Queued** and **Running**.
 Past runs follow, newest first, grouped by when they ran: **Today**,
 **Yesterday**, and so on.
 
-{/* TODO screenshot: the Runs page with the runs list (two lines per run: name and number of tests, then a count per status) and a finished run open on its Results tab. Capture as desktop-runs-results. */}
+{/* TODO screenshot: the Runs page with the runs list (two lines per run: name and when it ran, then each status's icon with its count) and a finished run open on its Results tab. Capture as desktop-runs-results. */}
 
 The first line of a run reads, from left to right:
 
@@ -34,16 +34,17 @@ The first line of a run reads, from left to right:
   or an AI agent. Hover over it for its name.
 - **Name**: the plan the run executed, or its tests (`login_test +2 more`).
   A run that failed during setup still carries the names of the tests it
-  was started for. When another run of the same name ran that day, the
-  start time follows.
-- **Number of tests**, at the right: how many tests the run has. A run that
-  failed before any test ended shows a **Run failed** marker there instead;
-  hover over it to read why.
+  was started for.
+- **When it ran**, at the right: the time for a run of today, for example
+  `11:40`, and the date and time for an earlier run, for example
+  `Fri 11 Dec, 16:05`.
 
-The second line counts the run's tests per status: each status that a test
-ended with, with its count and its icon, worst first. The order is Failed,
-Broken, Unclear, Blocked, Warning, Skipped, Passed. Hover over a count to
-read it in words.
+The second line counts the run's tests per status: for each status that a
+test ended with, its icon and then its count, best first. The order is
+Passed, Warning, Failed, Skipped, Unclear, Blocked, Broken, the same order
+as everywhere on the page. Hover over the line to read it in words, for
+example `3 tests: 1 failed, 2 passed`. A run that failed before any test
+ended shows **Run failed** there instead; hover over it to read why.
 
 A running run shows a spinner and how many of its tests are done, for
 example `34/84`. A queued run shows its reason when you hover over it, and
@@ -60,7 +61,7 @@ run.
 ## The run's page
 
 The head of the page names the run and states its facts in one line, for
-example `84 tests in 41:12 · today 07:17, triggered by schedule · ran on Chrome – Staging`.
+example `84 tests in 00:41:12 · today 07:17, triggered by schedule · ran on Chrome – Staging`.
 The page never gives the run a status of its own. Only its tests have a
 status.
 
@@ -81,9 +82,10 @@ The four tabs:
   ([below](#execution-reports)).
 - **Conversation log**: each test's actions beside the devices
   ([below](#conversation-log)).
-- **Downloads**: the files the browser of the run downloaded, with their
-  count. Click a file to open it in its default app. **Open folder** opens
-  the downloads folder in the file manager.
+- **Downloads**: the files the browser of the run saved, with their count.
+  Each file is one row with its name, its size, and **Open**, which opens it
+  in its default app. **Open folder** opens the downloads folder in the
+  file manager.
 
 A finished run opens on **Results**, a running one on **Conversation log**.
 While a run goes on, the other three tabs wait and say **Available when the
@@ -101,19 +103,43 @@ The **Results** tab sums up a finished run.
     it.
   - **Conclusive**: the share of tests that ended with a conclusive
     status, with `4 not conclusive` below it.
-  - **Duration**: how long the run executed, and the time per test.
+  - **Duration**: how long the run executed, as hours, minutes and seconds
+    (`00:34:43`), with the time per test below it (`208 s per test`).
   - **Cost**: what the run cost in inference, test execution and execution
     reports together, and the cost per test. A run whose model has no known
     price shows `–`.
-- **Statuses**: every status with how many tests ended with it. A status no
-  test reached is dimmed.
-- **Need attention**: the tests that failed or did not end conclusively,
-  worst first, each with the agent's reason, its folder, and its duration.
-  **Open** shows the test's execution report.
-- **All tests**: every test in the order it ran. Click a test to open its
-  execution report.
-- **By folder**: each folder of tests with its passed tests out of all, and a
+- **Status ring**: one arc per status that tests ended with, and the number
+  of tests in the middle. Beside it, every status with its count. A status
+  no test reached is greyed.
+- **Groups**: how the tests of each group ended. A test's group is the
+  folder it lives in under the project's tests. Each group shows its name,
+  the folders above it, `N of M passed` (warnings count as passed), and a
   bar of its statuses. It shows which area of the product is in trouble.
+- **Need attention**: the tests that failed or did not end conclusively,
+  in the order Failed, Unclear, Blocked, Broken, each with the agent's
+  reason in its own words. Hover over a cut-off reason to read all of it.
+- **All tests**: every test of the run. **Order** picks how they are
+  sorted: **As they ran** (the default), **Status, best first**,
+  **Duration, longest first**, **Cost, highest first** (each row then shows
+  its cost), **Name**, or **Group** (a heading per group). The page keeps
+  your order while the app runs.
+
+Every test is one row: its status icon (hover over it for the word), its
+name, its duration as a bar against the longest test of the run and as
+`mm:ss`, and one button:
+
+- **Report** opens the test's execution report. A click on the row does the
+  same.
+- **Generate** writes the report when the test has none yet. **Writing…**
+  shows while it is being written.
+- **No report**, greyed, when no report can be written for the test.
+
+**Generate missing reports (N)**, at the right of **Need attention** (or of
+**All tests** when no test needs attention), writes every missing report of
+the run in one go. Once none is missing it reads **All reports written**.
+
+The order of statuses is the same everywhere on the page: Passed, Warning,
+Failed, Skipped, Unclear, Blocked, Broken.
 
 The counting rules are those of the
 [run summary](/docs/results/run-report#run-summary). A run that recorded no
@@ -155,13 +181,19 @@ runs.
 
 ## Execution reports
 
-The **Execution reports** tab lists every test of the run:
+The **Execution reports** tab lists every test of the run, in the same
+rows and the same order as **Results**:
 
-- **All** and **Need attention** pick which tests show. Each carries its
-  count.
+- At the top, the number of tests, for example `59 tests`, or `11 of 59
+  tests` while you filter.
+- One chip per status of the run, best first, for example **24 passed** or
+  **11 failed**. Click chips to show only the tests with those statuses.
+  With no chip on, every test shows. The chips stay while you read a
+  report, and reset when you open another run.
 - **Find a test…** narrows the list by the test's name.
-- Each row shows the test's name, its status, and where its report stands.
-  Click a row to read its report.
+- Each row has its status icon, its name, its duration, and **Report**,
+  **Generate**, or **No report**, as on **Results**. Click a row to read
+  its report.
 - Right-click a row for the test's menu
   ([Open the test in the editor](#open-the-test-in-the-editor),
   [Run it again](#run-it-again), export, and **Open in file manager**).
@@ -182,29 +214,32 @@ narrower window, **Details** opens it as a drawer.
 
 ### Report states
 
-The line under each test says where its report stands:
+The button of a row, and on the **Execution reports** tab a second line
+under the name, say where its report stands:
 
-| Line | State |
-| --- | --- |
-| **No execution report** | No report. Right-click to generate one. |
-| **Report queued** or **Writing the report…**, with a spinner | The report is queued or being written. |
-| The test's file | The report is ready. Click the test to read it. |
-| **The report could not be written** | The report pane shows the error. Right-click to try again. |
+| Button | Second line | State |
+| --- | --- | --- |
+| **Report** | | The report is ready. Click it to read the report. |
+| **Generate** | | No report yet, and one can be written. |
+| **Writing…** | **Report queued** or **Writing the report…** | The report is queued or being written. |
+| **Generate** | **The report could not be written** | The report pane shows the error. Generate it again to retry. |
+| **No report** | | No report, and none can be written for this test. |
 
 The run does not wait for its reports. The next test starts while the
-previous report is still being written, and the lines update as reports
+previous report is still being written, and the rows update as reports
 finish.
 
 ### Write a report later
 
 A test without a report can get one at any time after the run:
 
-- Right-click the test and pick **Generate execution report**.
-- Or open the test and click **Generate execution report** in its empty
-  report pane.
-- To write every missing report of a run at once, right-click the run in
-  the runs list and pick **Generate missing execution reports**. A report
-  that failed counts as missing.
+- Click **Generate** in the test's row, on **Results** or **Execution
+  reports**.
+- Or right-click the test and pick **Generate execution report**.
+- To write every missing report of a run at once, click **Generate missing
+  reports (N)** on **Results**, or right-click the run in the runs list and
+  pick **Generate missing execution reports**. A report that failed counts
+  as missing.
 
 A written report is never generated again: the menu entry appears only
 for tests without a report, or with a report that failed.
@@ -325,21 +360,36 @@ a status alone doesn't explain what happened.
 
 ### Before the first test
 
-Some things happen outside the tests: the devices start, tools load, and
-the run can leave notices, for example a custom tool that was skipped or an
-MCP server that did not connect. When a run has something to say about
-this, a banner sits below the tile strip: amber for notices, red when an
-error stopped the run. **Details**, at its right, opens the **Run** entry:
+Some things happen outside the tests: the devices start, tools load, the
+devices are given back after the last test, and the run can leave notices,
+for example a custom tool that was skipped or an MCP server that did not
+connect. When a run has something to say about this, a banner sits below
+the tile strip: amber for notices, red when an error stopped the run. Its
+title says what happened, for example `2 notices before the first test`.
 
-- **Devices**: one line per device, with its kind, whether it got ready,
-  and how long it took.
+- **Details** opens the banner in place: each message in full, with its
+  remedy. **Hide details** closes it again. The link **Devices and tools of
+  this run** opens the **Run** entry.
+- **×** (**Dismiss**) folds the banner into a small chip at the right end of
+  the tile strip's line, for example **2 notices** or **Run stopped**. Click
+  the chip to show the banner again. The app remembers this for the run
+  until you quit it.
+
+The **Run** entry has the shape of a test's page, with a status line such
+as **Ready**, **2 notices**, or **Stopped before the first test**:
+
+- **Devices**: one line per device, with its kind, whether it got
+  **ready**, and how long it took.
 - **Tools**: each tool load that took time.
+- **Device release**: one line per device the run gave back after its
+  tests, **released** or, in amber, **not released**. A device that was not
+  given back may still be taken when the next run starts.
 - **Notices**: each notice once, with its details and its remedy.
 - **Errors**: the run's errors, or **Why the run stopped**.
 
-A run without notices shows no banner. A run that stopped before its first
-test opens on the Run entry, with the reason and what to fix; the tiles of
-its planned tests read **not started**.
+A clean run shows no banner. A run that stopped before its first test opens
+on the Run entry, with the reason and what to fix; the tiles of its planned
+tests read **not started**.
 
 During a run the same view follows the run live,
 [Watch it live](/docs/running-tests#watch-it-live).
@@ -349,21 +399,27 @@ During a run the same view follows the run live,
 A tool call can fail: the agent called a tool of another device, sent a
 wrong argument, or the device was gone. The agent recovers from most of
 these. So the conversation log and the Developer Report show each failed
-call in one of three ways, the same in both:
+call in one of four ways, the same in both:
 
 - **Recovered**: the agent went on, and a later call of the test worked. It is
   no problem of the test or the setup.
-  - In the conversation log: a neutral marker on the action. Hover over it
-    to read the error.
+  - In the conversation log: a grey marker on the action. Hover over it to
+    read the error.
   - In the Developer Report: the line **Recovered · the agent went on after
     this error**, closed. Open it to read the error.
 - **Infrastructure error**: a device, a driver, a connection, or a service
-  the tool needs was missing, or the call ran out of time. This needs your
-  attention before the next run, also when the agent recovered from it.
+  the tool needs was missing. This needs your attention before the next
+  run, also when the agent recovered from it.
   - In the conversation log: an amber marker on the action, and the remedy
     below it.
   - In the Developer Report: an amber box headed **Infrastructure error**,
     with the error and the remedy.
+- **Timed out**: the call did not answer in time, and the run stopped it.
+  The device may be there and only slow, or the tool hung.
+  - In the conversation log: an amber marker on the action, and the remedy
+    below it.
+  - In the Developer Report: an amber box headed **Timed out**, with the
+    error and the remedy.
 - **The test ended on this error**: the last failed call before a test
   ended `FAILED`, `BROKEN`, or `UNCLEAR`, with no working call after it.
   - In the conversation log: a red marker on the action, and the error or
@@ -371,14 +427,16 @@ call in one of three ways, the same in both:
   - In the Developer Report: a red box headed **The test ended on this
     error**. It is the only red of a tool call.
 
-A wrong tool or a wrong argument is never an infrastructure error, whatever
-its words. The remedy is the error's last sentence: what you do to fix the setup. It
-shows apart from the error only when the error does not already end with it.
+A wrong tool or a wrong argument is never an infrastructure error or a
+timeout, whatever its words. The remedy is what you do to fix the setup.
+A tool can give it apart from its error; otherwise it is the error's last
+sentence. It shows apart from the error only when the error does not
+already end with it.
 
 Runs from earlier versions did not record what kind of error a tool
 reported. For them, the wording of the error decides whether it is an
 infrastructure error, for example "could not be established" or "not
-connected".
+connected", or a timeout.
 
 A tool error never changes a test's status: the agent's recorded result
 does. To write your own tool so that its errors show the right way, see
