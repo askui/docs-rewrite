@@ -219,9 +219,10 @@ cannot be undone.
 2. Type a commit message, or click the sparkle in the message field: the app
    suggests a message from your staged changes, the ones the commit takes (the
    file list and what changed in them). With nothing staged, the sparkle is
-   off. The suggestion is marked **AI suggestion · please review before committing**. Edit it as
-   you like, click the sparkle again for another one, or **Clear** to start
-   over. Files under `secrets/` and `.env` files are named to the model, never
+   off. The suggestion is marked **AI suggestion · please review before
+   committing**. If you stage or unstage a file afterwards, a warning says the
+   staged changes changed since the suggestion. Edit it as you like, click the
+   sparkle again for another one, or **Clear** to start over. Files under `secrets/` and `.env` files are named to the model, never
    their content. Your message stays in the box when you close and reopen the
    flyout, until you restart the app.
 3. Click **Commit N staged**.
