@@ -34,7 +34,9 @@ noise.
 Click **Analyze now**. Dreaming studies each run's conversation together with
 whether it passed or failed — the outcome is what makes the suggestions
 trustworthy rather than guesswork. A progress bar shows it working, with an
-estimated time remaining. No device is needed.
+estimated time remaining. No device is needed. The cause Dreaming finds for a
+failed test also appears on the [Analysis](/docs/results/analysis#causes-and-the-six-groups)
+page.
 </Step>
 <Step>
 ### Review
@@ -119,14 +121,16 @@ The setting is per project: every project starts with Dreaming off.
 Everything about Dreaming lives on one tab — **Extending → Dreaming**:
 
 - **Turn it on** (the warning above).
-- **Choose the analysis model.** Under **Analysis model**, **Use the global
+- **Choose the Dreaming Model.** Under **Dreaming Model**, **Use the global
   model** is on by default: Dreaming runs on the model under **Settings → AI
   Settings → Global Model**. Clear it to pick another one in the same form as on
   Settings: signed in to AskUI, a provider and its model, or **Best**
   ([Pick a hosted model](/docs/extending/model-providers#pick-a-hosted-model-on-askui-inference)); with a license, a
   provider of your own. Dreaming runs only occasionally, so we recommend the
   best available model: stronger reasoning over your runs is worth far more
-  than saving a few cents. The choice belongs to the Project.
+  than saving a few cents. The choice belongs to the Project. It is not the
+  [Analysis Model](/docs/results/analysis#the-analysis-model) under **Settings → AI Settings**,
+  which is yours and serves the Analysis page.
 - **See what it costs.** After each pass, the tab shows the **cost of the last
   analysis** and **how many analysis sessions** you've run. The same cost also
   appears on the review banner and at the top of the review page, so you always

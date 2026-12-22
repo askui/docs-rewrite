@@ -16,7 +16,7 @@ open them.
 | [Execution report](/docs/results/run-report#execution-report) | One test, step by step, with screenshots | A separate agent, after the test, per the project's [report format](/docs/extending/reporting#report-format) | The test's entry under the run. On disk: `<test>/<test>_report.md` | Testers and anyone who reviews a test |
 | [Conversation log](#conversation-log) | Every message of the run, one after another. The raw record, not a report. | The run, live while it runs, kept afterwards | The run's **Conversation log** entry. On disk: `conversation.json` | Anyone who needs to see what the agent did |
 | [Developer Report](#open-a-runs-results) | The self-contained HTML file of one run, formerly the HTML report, with every execution, its tokens, and its cost | The run, when it ends | **Open Developer Report** in the run's right-click menu, opens in your browser. On disk: `report.html` | Developers who debug a run |
-| [Management Report](/docs/results/management-report) | One report over many runs in a date range | You, on demand. Built without an AI model | **Generate Management Report** on the Runs page. Exported as PDF, JSON, or JUnit XML | Test managers and release sign-off |
+| [Management Report](/docs/results/management-report) | One report over the runs of an Analysis filter, with the figures of the Analysis page | You, on demand. Built without calling a model | **Export** on the [Analysis](/docs/results/analysis) page. Exported as PDF, HTML, Excel, JSON, or JUnit XML | Test managers and release sign-off |
 
 ## Open a run's results
 
@@ -144,10 +144,11 @@ Each report costs model tokens. The costs are written into the reports:
 - The summary report in the app ends with **Cost of this run:**, the test
   execution and all execution reports.
 
-## Management Report
+## Many runs at once
 
-**Generate Management Report** in the page header creates a [Management Report](/docs/results/management-report):
-one PDF over the runs in a date range.
+The Runs page shows one run at a time. To see how your tests behave across
+runs, open the [Analysis](/docs/results/analysis) page. Its **Export** button
+creates the [Management Report](/docs/results/management-report).
 
 You can keep several runs open at once, for example to compare two runs.
 Click another run and the first one stays open. Click an open run to close

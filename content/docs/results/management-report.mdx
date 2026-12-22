@@ -1,49 +1,50 @@
 ---
 icon: FileChartColumn
 title: Management Report
-description: One report over every run in a date range, pass counts per test, test period, devices, and the software version you name, built without an AI model and delivered as PDF, JSON, or JUnit XML.
+description: A report of at most 10 pages over the runs of an Analysis filter, with the same figures and chapters as the Analysis page, exported as PDF, HTML, Excel, JSON, or JUnit XML.
 ---
 
-The **Management Report** summarizes the runs of the project in a date
-range: how many tests ran, how many passed, per test and in total, and on
-which devices. Use it to sign off a release without opening every run.
+The **Management Report** hands the state of testing to people who do not open
+the app: a test manager, a customer, a release board. It has the same figures
+and chapters as the [Analysis](/docs/results/analysis) page, for the same
+filter, so the two never disagree.
 
-No AI model builds it. It counts the [recorded results](/docs/results/run-report#test-result)
-and the run details, so the same runs always give the same figures. It
-costs nothing to build.
+Building the report calls no model. Its figures are counted from the
+[recorded results](/docs/results/run-report#test-result) of the runs, so the same
+runs and filter always give the same figures. Causes and recommended actions
+that AI-supported analysis already wrote on the Analysis page appear in the
+report, marked ✦ AI ([AI marks](#ai-marks-and-manual-overrides)).
 
 ## Create a report
 
-1. Open the **Runs** page.
-2. In the page header, click **Generate Management Report**. The
-   **Management report** editor opens as a page, at step 1 of 2.
-3. Pick the date range: **7 days**, **30 days**, or **90 days**, or set the
-   two dates.
-4. Optional: type part of a run's name under **Run name**, for example
-   `Nightly`. As you type, only runs whose name contains the text count for
-   the report, regardless of case. Other runs are not listed and not
-   counted.
-5. Check the list of runs. All listed runs are included. Untick a run
-   to leave it out, or use **Select all** and **Unselect all**
-   ([several runs at once](#leave-out-a-run)).
-6. Click **Next**. Step 2 of 2 asks for the report's details.
-7. Optional: fill in the additional information
-   ([below](#additional-information)).
-8. Optional: tick **Bundle the execution reports**. To include the tests
-   that have no report yet, also tick
-   **Generate missing execution reports first**.
-9. Click **Generate**. After a few seconds, the page shows
-   **The report is ready.**, with the runs, the tests, the pass rate, and
-   the conclusive share, for example
-   `12 runs · 360 tests · 86% passed · conclusive 334/360 (93 %)`.
-10. Click **Download PDF**, **Download JSON**, or **Download JUnit XML**
-    to save the report. On the desktop, **Open** shows the PDF in your
-    default PDF viewer.
+1. Open the **Analysis** page.
+2. Set the filter you want the report to cover
+   ([Filter the runs](/docs/results/analysis#filter-the-runs)).
+3. Click **Export** in the page header. The **Management report** editor opens
+   as a page, with the page's filter.
+4. Check the **Date range**. You can change the two dates here.
+5. Check **Filter**: the apps, variants, devices, plans, triggers or picked runs
+   the report covers, for example `all apps · devices Pixel 8 · all plans`.
+   Below it, a line counts what the runs give, for example
+   `12 runs · 360 executions · pass rate 86 % · conclusive 334/360 (93 %)`.
+6. Optional: fill in the [additional information](#additional-information).
+7. Under **Files**, tick the files to write: **PDF**, **HTML**, **Excel**,
+   **JSON**, **JUnit XML**. **PDF** and **Excel** are ticked by default.
+8. Optional: tick **Bundle the execution reports**
+   ([below](#bundle-execution-reports-into-the-pdf)).
+9. Click **Generate**. When it is done, the page shows **The report is ready.**,
+   and the files are written to the project's `reports` folder.
+10. Click **Done** to go back to Analysis, or **Make another** to change the
+    choices and generate again.
 
-**Back to runs** (step 2) and **Change selection** (when the report is ready)
-go back to the range and the runs. **Done** closes the page. Nothing is saved
-in the project: the report exists only as the file you save. To create it
-again, pick the same range, runs, and options.
+**Generate** is disabled when no run of the filter finished in the period, or
+when no file is ticked. **Cancel**, or **Analysis** above the title, closes the
+editor.
+
+**Exported reports**, at the bottom of the editor, lists the reports already
+written, with one button per file. On the desktop, a button opens the file.
+
+The report is reached from Analysis only. The **Runs** page has no button for it.
 
 ## Additional information
 
@@ -51,166 +52,117 @@ Every field is optional, and the report is complete without them:
 
 | Field | Example | Where it appears |
 | --- | --- | --- |
-| **Software version** | `4.2.1` | The cover and the overview |
-| **Author** | Your name | The cover and the overview |
-| **Prepared for** | A customer or a team | The cover and the overview |
-| **Reference** | `QA-2026-041` | The cover, the overview, and the right of every page header, in place of the period |
-| **Remarks** | Free text | A **Remarks** box in the overview |
+| **Author** | Your name | The cover (**By**) and the closing page |
+| **Prepared for** | A customer or a team | The cover (**For**) |
+| **Reference** | `QA-2026-041` | The cover and the footer of every page |
+| **Remarks** | Free text | A **Remarks** box in the TL;DR |
 
-Fields you leave empty do not appear.
+Fields you leave empty do not appear. The report has no version field: it names
+the apps and app variants the runs ran against, from each run's app under test.
 
 ## What the report shows
 
-The PDF starts with a dark navy **cover page**. It shows the AskUI logo,
-`Management Report · <period>`, the project name with
-**Management Report** below it, and a row of headline facts: the test
-period, the software version, the runs, the pass rate, the conclusive
-share, the devices, the plans, the tests, and the size of the appendix. The other
-[additional information](#additional-information) you entered joins
-them.
+The PDF has at most 10 pages without the appendix. It starts with a **cover**:
+the project, the period, one line on what the report covers, and the apps, the
+devices, **For** and **By**.
 
-Numbered sections follow:
+The **TL;DR** follows: a clear recommendation in one sentence and a short text,
+then four cards (**Pass rate** with its trend, **Conclusive**, **UI coverage**,
+which is coming soon, and **Cost per test**), and **Verdicts over Time** beside
+**Overall**, the same chart as on the Analysis page. Then the
+**Recommendations** ✦ AI, with the high-severity actions. When no actions were
+written, **Top Findings** takes their place: points found by rules over the
+figures, without a model and without the ✦ AI mark.
 
-1. **Overview**: a table of facts, including your additional
-   information, the key-figure cards, and your **Remarks**. With a
-   **Run name** filter, the table has a row `Runs named — containing “<text>”`.
-2. **Results**: the two charts.
-3. **Tests**: the table of tests.
-4. **Runs**: the table of runs, with **Important notes** on how the
-   figures are counted.
-5. **Test Execution Reports**: the test executions of the counted runs
-   that have an execution report
-   ([details](#bundle-execution-reports-into-the-pdf)).
+After the clickable **Contents**, the numbered chapters follow:
 
-With bundled execution reports, an appendix follows. Each report starts on
-its own page.
+1. **Healthiness**: the tests by group (stable, flaky, failing, not conclusive,
+   not run), and a table of every test with its **Last 20 Executions**, its
+   passed of decided and its flag.
+2. **Failures**: **Why Tests Did Not Pass** by
+   [cause group](/docs/results/analysis#causes-and-the-six-groups),
+   **Recurring Problems**, **Where Tests Fail** (tests by device and app
+   variant), **Manual Overrides**, and **Setup and Teardown**.
+3. **UI Coverage**: coming soon.
+4. **Cost and Time**: what was spent, the duration per test, the queue wait,
+   the cost per month at this pace, the spend by model, the most expensive and
+   the slowest tests, and what bought no conclusive result.
+5. **Recommended Actions**: every action, most urgent first, with when and by
+   which model it was written. Without written actions, the rule-based findings.
+6. **Run History**: every counted run with its start, device, model, passed,
+   failed, not conclusive and cost.
+7. **Method and Provenance**: how the figures are counted, what the AI analysis
+   did, the AI disclaimer, the causes testers set by hand, the filter, the
+   models that ran the tests, and the apps under test.
+8. **Execution Log** (appendix): every test execution of the counted runs, with
+   its run, start, duration and status, and a link to its execution report when
+   it is bundled.
+9. **Execution Reports** (appendix): the bundled execution reports, each on its
+   own pages.
 
-A dark **End of Report** page closes the PDF. Every page between the cover
-and the end page has a header and a footer:
+A closing page, **End of Report**, ends the PDF. The contents and the Execution
+Log name the page of each chapter and report, and link to it.
 
-- **Header**: the AskUI mark, `AskUI — <project> · Management Report`,
-  and on the right the period, or the **Reference** when you entered one.
-- **Footer**: **Generated with AskUI Desktop** with the date and time,
-  and **Page n / m**.
-
-What the sections hold:
-
-- **Key figures**: one card each for the tests, the pass rate, the
-  conclusive share, and every status: passed, warnings, failed, skipped,
-  unclear, broken, and blocked.
-- **Test period**: the first and the last run in the range.
-- **Software version**: the version you entered, or `—` when the field is
-  empty. It belongs to the report, not to the runs.
-- **Devices**: the [device profiles](/docs/devices) the runs used, by
-  name.
-- **Charts**: two, in this order.
-  - **Pass rate per test**, the main chart: one stacked bar per test
-    (passed, failed, not conclusive), with its pass rate and passed out of
-    passed and failed beside it. The test with the lowest pass rate comes
-    first. A test that never passed or failed has no pass rate and no bar.
-    The chart shows at most 25 tests. If your report has more tests with a
-    pass rate, a note below the chart says so, and the **Tests** section
-    lists every test.
-  - **Tests per day**: stacked lines, passed below and not passed on top,
-    so the upper line is every counted test.
-
-  Green means passed, navy failed, and pale lavender not conclusive
-  (`UNCLEAR`, `BROKEN`, or `BLOCKED`).
-- **Tests**: one row per test, with its runs, passed, failed, skipped,
-  unclear, broken, and blocked, its pass rate, and the status of its
-  last run.
-- **Runs**: every run in the range, with its start time, device, passed,
-  failed, not conclusive, and all counted tests.
-
-The status markers in the tables each have their own colour: `FAILED` navy,
-`UNCLEAR` amber-grey, `BROKEN` lavender, `BLOCKED` slate, `SKIPPED`
-grey.
-
-The counting rules are the same as in the
-[summary report](/docs/results/run-report#summary-report). The pass rate is
-passed ÷ (passed + failed). The conclusive share is the conclusive tests out
-of every counted test: [Test statuses](/docs/results/test-statuses).
+The figures are absolute counts only. The report has no switch to shares.
 
 ### Failed setups and teardowns
 
-Setups and teardowns are not counted as tests, as on every other surface.
-A setup that did not pass blocks its tests, which count as `BLOCKED`. Neither
-gets a row in the **Tests** table. The report names every setup and teardown that ended `FAILED`,
-`UNCLEAR`, or `BROKEN`, so tests blocked by a setup never go
-unexplained:
+Setups and teardowns are not counted as tests, as on every other surface. A
+setup that did not pass blocks its tests, which count as `BLOCKED`. The section
+**Setup and Teardown** in chapter 2 names every setup that failed, with its
+reason and the tests it blocked, so a blocked test never goes unexplained. A
+setup's `WARNING` is not a failure, because its tests ran.
 
-- **Runs**: the run's row is marked with a short note, for example
-  *Setup `login` failed* **F1**. The reference leads to the **Setup and
-  teardown failures** block below the table, which holds the status, the
-  run, and the full recorded reason. For a setup, it also says how many
-  tests of the run did not run.
-- **Overview**: a warning below the key-figure cards. It says how many
-  tests did not run and are shown as blocked.
-- **Important notes**: one extra note.
+## AI marks and manual overrides
 
-All three appear only when a counted run had a setup or teardown that did
-not pass. A setup's `WARNING` is not a failure, because its tests ran.
+- **✦ AI** follows the heading of every part a model made: the
+  recommendations, the causes, the recurring problems.
+- **A disclaimer** follows each of those parts: they are written by the
+  Analysis model and can contain mistakes, while the figures are counted from
+  the runs. **Method and Provenance** repeats it.
+- **Not analyzed.** stands where failures have no cause yet. AI-supported
+  analysis on the Analysis page classifies them.
+- **Manual overrides**: a cause a tester set
+  ([Override a cause](/docs/results/analysis#override-a-cause)) replaces the
+  model's in the report. **Manual Overrides** in chapter 2 lists each with the
+  model's cause, the tester's cause, the note, who set it and when. **Method and
+  Provenance** counts them.
 
-## Leave out a run
-
-A run on a broken or misconfigured device can distort the numbers.
-Untick it in the editor's run list, and the figures, charts, and tables no
-longer count it. The report still lists the run, marked as excluded, so it
-shows what was left out.
-
-To change several runs at once, mark them first:
-
-- **Cmd-click** (macOS) or **Ctrl-click** (Windows) marks one more run.
-- **Shift-click** marks every run between the last marked one and this one.
-- A plain click on a row flips that run only.
-
-With runs marked, ticking or unticking the checkbox of one marked run
-applies to all of them. A bar shows **N marked** and offers **Include**,
-**Exclude**, and **Clear**. **Select all** and **Unselect all** include or
-exclude every run in the list.
+Overrides live in the run folders of the computer that ran the tests. A
+colleague's report, built from their own runs, carries their overrides only.
 
 ## Bundle execution reports into the PDF
 
 **Bundle the execution reports** adds the execution report of every test
-execution in the counted runs to the PDF, as an appendix. It is off by
-default. Turn it on when you need one file that holds a release's full
-evidence, for example for an audit.
+execution in the counted runs to the PDF, as chapter 9. It is off by default.
+Turn it on when you need one file that holds a release's full evidence, for
+example for an audit.
 
 Not every test execution has a report, for example when
-[Create report](/docs/extending/reporting#create-report) is set to failed
-or broken tests only. Tick **Generate missing execution reports first** to
-write them before the PDF is built. The option is available only when you
-bundle, and it shows how many reports are missing. While it works, the
-page shows **Writing the missing execution reports — n of m…**. Each
-report costs model tokens.
+[Create report](/docs/extending/reporting#create-report) is set to failed or
+broken tests only. Tick **Generate missing execution reports first** to write
+them before the PDF is built. The option is available only when you bundle, and
+it shows how many reports are missing. While it works, the page shows
+**Writing the missing execution reports**, with a count. Each report costs model
+tokens.
 
-Section 5, **Test Execution Reports**, lists the test executions of the
-counted runs that have an execution report, with the columns **#**,
-**Test**, **Run**, **Date**, **Duration**, **Status**, and **Page**:
+In the **Execution Log**, a bundled report has its number and its page, both
+linked. Below the table, a note counts the executions without a report: those
+that can still get one, and those that can never have one, because they recorded
+no test result or their run kept no conversation.
 
-- For an execution whose report is bundled, **#** shows its appendix
-  number (A1, A2, …) and **Page** the page the report starts on. The
-  number, the page, and the test name link to the report. The links work
-  in every PDF viewer.
-- Without bundled reports, both columns show `—`.
-- A note below the table counts the executions without a report, in two
-  groups:
-  - Executions that can still get one. **Generate missing execution
-    reports first** writes these. For example: "Only the 4 test executions
-    with an execution report are listed. 2 more have none yet."
-  - Executions that can never have one, because they recorded no test
-    result (runs from before results were recorded) or their run kept no
-    conversation. For example: "Only the 4 test executions with an
-    execution report are listed. 6 cannot have one: they recorded no test
-    result, or their run kept no conversation."
-  - When both apply, the note names both counts.
+## Files
 
-The appendix holds execution reports only. To share the summary of one
-run, export it from the **Runs** page: [Export](/docs/results/export).
+- **PDF**: the document for people.
+- **HTML**: the same document as one web page.
+- **Excel**: the report's tables as a workbook, to filter and chart them
+  yourself. The sheets are **Summary**, **Tests**, **Runs**, **Executions**,
+  **Matrix**, **Cost**, **Causes**, **Overrides** and **Actions**. The workbook is
+  an output only: AskUI never reads it back.
+- **JSON**: the same data for your own tools and dashboards:
+  [the JSON fields](/docs/results/export#management-report).
+- **JUnit XML**: one test suite per counted run, for your CI system:
+  [JUnit XML](/docs/results/export#junit-xml).
 
-## PDF, JSON, and JUnit XML
-
-The PDF is a document for people. The JSON holds the same data for your own
-tools and dashboards: [the JSON fields](/docs/results/export#management-report).
-The JUnit XML holds one test suite per counted run, for your CI system:
-[JUnit XML](/docs/results/export#junit-xml).
+An AI agent can build the same report through [AskUI MCP](/docs/askui-mcp), with
+the same filter and files: [Read results with an AI agent](/docs/askui-mcp/results#reports).
