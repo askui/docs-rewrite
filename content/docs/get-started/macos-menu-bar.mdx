@@ -7,7 +7,8 @@ On macOS, the menu bar of AskUI Desktop mirrors the sidebar. Each area of the
 sidebar has its own menu. Use the menus and their keyboard shortcuts to open a
 page or start a task from anywhere in the app.
 
-Windows has no menu bar. On Windows, the window has its own title bar.
+Windows has no menu bar. On Windows, the same keyboard shortcuts work with Ctrl
+instead of ⌘. See [Keyboard shortcuts on Windows](#keyboard-shortcuts-on-windows).
 
 ## Menus
 
@@ -45,14 +46,14 @@ The menus appear from left to right in this order.
 ### Tests
 
 - **Show Tests** (⌘2): opens the Tests page.
-- **New Test…** (⌘N): creates a new test.
+- **New Test…** (⌘N on the Tests page): creates a new test.
 - **Generate Test (TestForge)…**: opens [TestForge](/docs/extending/forge) to
   generate a test.
 
 ### Test Plans
 
 - **Show Test Plans** (⌘3): opens the Test Plans page.
-- **New Test Plan…**: creates a new [test plan](/docs/writing-tests/plans).
+- **New Test Plan…** (⌘N on the Test Plans page): creates a new [test plan](/docs/writing-tests/plans).
 - **Run Plan**: a submenu with the plans of the open project. Select a plan to
   run it. The run shows on the Runs page.
 - **Triggers & Schedules**: a submenu with each plan that has an enabled
@@ -73,12 +74,12 @@ Each line opens that section of the Extending page.
 ### Apps
 
 - **Show Apps** (⌘5): opens the Apps page.
-- **New App…**: creates a new app.
+- **New App…** (⌘N on the Apps page): creates a new app.
 
 ### Devices
 
 - **Show Devices** (⌘6): opens the [Devices](/docs/devices) page.
-- **Add Device…**: adds a new device.
+- **Add Device…** (⌘N on the Devices page): adds a new device.
 
 ### Runs
 
@@ -113,7 +114,7 @@ Each line opens that section of the Extending page.
 | ⌘5 | Opens the Apps page |
 | ⌘6 | Opens the Devices page |
 | ⌘7 | Opens the Runs page |
-| ⌘N | Creates a new test |
+| ⌘N | Creates something new on the page you are on: a test, a test plan, an app or a device. On other pages, ⌘N does nothing |
 | ⌘F | Puts the cursor into the search field |
 | ⌘, | Opens Settings |
 | ⌘Z | Undo |
@@ -125,3 +126,16 @@ Each line opens that section of the Extending page.
 | ⌘H | Hides AskUI Desktop |
 | ⌥⌘H | Hides the other apps |
 | ⌘Q | Quits AskUI Desktop |
+
+## Keyboard shortcuts on Windows
+
+On Windows, use Ctrl in place of ⌘:
+
+| Shortcut | What it does |
+| --- | --- |
+| Ctrl+1 to Ctrl+7 | Open the pages of the sidebar, from the Dashboard to Runs |
+| Ctrl+N | Creates something new on the page you are on: a test, a test plan, an app or a device |
+| Ctrl+F | Puts the cursor into the search field |
+| Ctrl+, | Opens Settings |
+
+A shortcut that the open editor uses itself, such as Ctrl+S, stays with the editor.
