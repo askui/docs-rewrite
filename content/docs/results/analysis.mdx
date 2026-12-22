@@ -34,7 +34,7 @@ screen **AI-supported analysis** lists:
   failed test, and each test is classified once.
 - **What you get without it**: the pass rate, the share of conclusive results
   and the results over time; test groups, flags and the history of every test;
-  where tests fail by device and app variant, and the failed setups; costs and
+  where tests fail by device and app variant, and the failed setups and teardowns; costs and
   durations; the Management Report with all its figures.
 
 To answer:
@@ -70,7 +70,7 @@ The page has five tabs.
 - **Recommended actions** ✦ AI: the actions the Analysis Model recommends,
   by severity **High**, **Medium** and **Low**. The tile lists the high ones.
   **Show all** lists every action. Below it, a line says when the actions were
-  written, for how many runs and by which model
+  written, for how many runs, what they cost and by which model
   ([Recommended actions](#recommended-actions)).
 - **Pass rate**: passed of decided, with a line of the pass rate of each run and
   the trend against the same span before.
@@ -148,9 +148,11 @@ Click a test to open its history under the row:
 - **Where they fail**: a matrix of the tests that failed, by device and app
   variant. A cell reads passed of decided. Its colour is the worst status in it.
   A failure bound to one device or one variant stands out here.
-- **Setup and teardown**: the runs whose setup failed, when, how many tests it
-  blocked, and why. **Open run** opens the run. Those tests show as `BLOCKED`
-  and say nothing about the app, so fix the setup first.
+- **Setups and teardowns that failed**: each failed setup or teardown, when,
+  how many tests a setup blocked, and the reason it recorded. **Open run** opens
+  the run. The tests a setup blocked show as `BLOCKED` and say nothing about the
+  app, so fix the setup first. A blocked test shows the cause of the setup of its
+  own folder.
 - **Manual overrides**: the causes testers set by hand, each with
   **Revert override**.
 
@@ -347,7 +349,8 @@ A better model or a fixed prompt can give better causes. To replace the
 model's causes of the filtered runs:
 
 1. Open the **Failures** tab.
-2. Click **Classify again** next to **Why tests did not pass**.
+2. Click **Classify again** next to **Why tests did not pass**. The button names
+   how many failures it classifies again and about what that costs.
 
 Only the model's causes are replaced. Causes testers set stay. The button is
 there only while AI-supported analysis is on.
