@@ -48,15 +48,18 @@ You can change the answer later in **Settings → AI Settings**
 
 ## The page
 
-The header holds three things:
+The header holds **Export**, which opens the
+[Management Report](/docs/results/management-report) with this filter.
+**How to read this**, a column beside the tabs, explains the tab on show. On a
+narrower window, it is folded away, and **Details** in the header opens it.
 
-- **Filter**: narrows the runs ([Filter the runs](#filter-the-runs)).
-- **Export**: opens the [Management Report](/docs/results/management-report)
-  with this filter.
-- **How to read this**: a column beside the tabs that explains the tab on show.
+Right under the header sits the filter toolbar, read from left to right:
 
-Below the header, a line of chips shows the active filter, followed by how many
-runs match, for example `38 of 146 runs`.
+- **Filter**: the button that narrows the runs, with the number of active
+  filters ([Filter the runs](#filter-the-runs)).
+- The active filter as chips: the period first, then one chip per filter.
+- At the right end, how many runs match, for example `38 of 146 runs`, and
+  **Clear** while a filter is active.
 
 The page has five tabs.
 
@@ -78,7 +81,7 @@ The page has five tabs.
   `FAILED` or `SKIPPED`, and how many ended `UNCLEAR`, `BROKEN` or `BLOCKED`.
 - **UI coverage**: coming soon.
 - **Needs a look**: how many tests are failing, flaky, end without a result, or
-  were not run for 14 days, each with up to three test names.
+  were not run for 14 days, each with up to five test names and how many more.
 - **Cost per test**: the average cost per test execution, what the period cost,
   and about what a month costs at this pace.
 - **Why tests did not pass**: the failed executions by
@@ -98,7 +101,12 @@ Every test of the filter belongs to exactly one group:
   one model.
 - **Failing**: it fails in its latest executions.
 - **Not conclusive**: it ends unclear, broken or blocked again and again.
-- **Not run**: no execution for 14 days.
+- **Not run**: no execution in the 14 days before the newest run of the
+  filter.
+
+"Not run" is counted back from the newest run the filter covers, never from
+today. An old period, or **All time** on a project that stopped running for a
+while, does not make every test "not run".
 
 **Test groups** shows the groups as one bar. Below it:
 
@@ -120,7 +128,7 @@ Each row shows the test, its latest status and cause, a strip of its last
 | **Broken in** n of m | It ended `BROKEN` in n of its m executions |
 | **Unclear in** n of m | It ended `UNCLEAR` in n of its m executions |
 | **Failed once** | One failure among passed executions |
-| **Not run for 14 days** | No execution in the last 14 days |
+| **Not run for 14 days** | No execution in the 14 days before the newest run |
 | **Stable** | No flag |
 
 Click a test to open its history under the row:
@@ -177,12 +185,19 @@ Model names on this tab carry no AI mark. They are facts from the runs.
 ## Filter the runs
 
 The page counts every finished run of the period. The default period is the
-last 30 days.
+last 30 days. **Open Analysis →** on the
+[Dashboard](/docs/results/dashboard) opens the page on the last 7 days.
 
-1. Click **Filter** in the page header. The popover has four tabs.
+A run that recorded no test, for example a start that was cancelled before
+its first test, is no result. It is left out of every figure, the run list
+and the charts. The [Management Report](/docs/results/management-report)
+says how many runs it left out.
+
+1. Click **Filter** in the filter toolbar. The popover has four tabs.
 2. Narrow the runs:
    - **When**: the **Period**, one of **7 days**, **30 days**, **90 days**,
-     **This month** or **Custom** (from a day to a day). The period always
+     **This month**, **All time** (every run there is, from the day of the
+     first run) or **Custom** (from a day to a day). The period always
      applies. The other tabs narrow its runs.
    - **Apps**: tick apps, or single app variants under an app.
    - **Devices**: tick device profiles.
@@ -191,7 +206,7 @@ last 30 days.
      that list by run name or trigger.
 3. Click **Done**. The foot of the popover says how many runs match.
 
-Each active filter becomes a chip under the header, for example **Device**,
+Each active filter becomes a chip in the filter toolbar, for example **Device**,
 **Plan**, **Trigger**, **Run** or **App**. Click a chip to change it in the
 popover. Remove one chip with its ×. **Clear**, after the count, removes every
 filter but the period. **Reset filters** in the popover does the same. The
@@ -210,7 +225,12 @@ AI-supported analysis lets the Analysis Model do two things:
 
 What the model reads for each failed execution: the test file, the failure
 reason, the agent's last report, the errors and notices of the run, and the
-last 20 messages of the test's conversation. No screenshots.
+last 20 messages of the test's conversation. An older run that kept no
+conversation gives instead the test's row of the
+[summary report](/docs/results/run-report#summary-report) and the test's
+[execution report](/docs/results/run-report#execution-report), cut to its
+status, its summary and the expected and actual lines of each step. No
+screenshots.
 
 <Callout type="warn">
   AI analysis can be wrong. Check a cause against its evidence before you act on
@@ -265,11 +285,14 @@ You can still set a cause yourself ([Override a cause](#override-a-cause)).
 
 ### Stop or recover
 
-While the AI analysis runs, a line under the header says what it does.
-**Cancel** stops it. The causes it wrote stay, and the rest stay unclassified.
+While the AI analysis runs, a line under the header says what it does, with a
+progress bar when it knows how far it is, for example while it classifies the
+failures one by one. **Cancel** stops it. The causes it wrote stay, and the
+rest stay unclassified. **Start again** after the line starts it once more.
 
 When it fails, **The AI analysis failed** names the reason. Every figure counted
-from the runs stays on the page.
+from the runs stays on the page. The analysis does not start again by itself:
+click **Try again** to start it once more, or close the message with its ×.
 
 Without a model, or with an exhausted
 [usage limit](/docs/extending/usage-limit), the analysis does not start, and the page

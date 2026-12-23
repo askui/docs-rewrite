@@ -20,21 +20,35 @@ report, marked ✦ AI ([AI marks](#ai-marks-and-manual-overrides)).
 1. Open the **Analysis** page.
 2. Set the filter you want the report to cover
    ([Filter the runs](/docs/results/analysis#filter-the-runs)).
-3. Click **Export** in the page header. The **Management report** editor opens
-   as a page, with the page's filter.
-4. Check the **Date range**. You can change the two dates here.
-5. Check **Filter**: the apps, variants, devices, plans, triggers or picked runs
-   the report covers, for example `all apps · devices Pixel 8 · all plans`.
-   Below it, a line counts what the runs give, for example
+3. Click **Export** in the page header. The **Management Report** editor opens
+   as a page, with the page's filter and **Analysis** above its title. It has
+   three tabs: **Scope**, **Details** and **Output**.
+4. On **Scope**, check the **Period**: **7 days**, **30 days**, **90 days**,
+   **This month**, **All time** or **Custom**, the same choices as on the
+   Analysis page. The days it covers show below it. With **All time**, the
+   line reads **Every run there is:** and the days from the first run to
+   the last.
+5. Check **Filter from Analysis**: the apps, variants, devices, plans,
+   triggers or picked runs the report covers, for example
+   `all apps · devices Pixel 8 · all plans`. Below it, a line counts what the
+   runs give, for example
    `12 runs · 360 executions · pass rate 86 % · conclusive 334/360 (93 %)`.
-6. Optional: fill in the [additional information](#additional-information).
-7. Under **Files**, tick the files to write: **PDF**, **HTML**, **Excel**,
-   **JSON**, **JUnit XML**. **PDF** and **Excel** are ticked by default.
-8. Optional: tick **Bundle the execution reports**
-   ([below](#bundle-execution-reports-into-the-pdf)).
-9. Click **Generate**. When it is done, the page shows **The report is ready.**,
-   and the files are written to the project's `reports` folder.
-10. Click **Done** to go back to Analysis, or **Make another** to change the
+   When runs recorded no test, the line ends with how many were left out, for
+   example `2 runs without results left out`.
+6. Optional: on **Details**, fill in the
+   [additional information](#additional-information).
+7. On **Output**, under **Files**, tick the files to write: **PDF**,
+   **HTML**, **Excel**, **JSON**, **JUnit XML**. **PDF** and **Excel** are
+   ticked by default.
+8. Optional: under **Execution reports**, tick **Bundle the execution
+   reports** ([below](#bundle-execution-reports-into-the-pdf)).
+9. Click **Generate**. While the report is generated, a progress bar shows
+   how far it is. The files are written to the project's `reports` folder.
+10. When it is done, the page shows **The report is ready**, the counts of
+    the runs, and the files it wrote: one row per file with its format, its
+    file name and its size. **Open** opens a file in the app your system
+    uses for it. **Show in folder** shows it in Finder or in File Explorer.
+11. Click **Done** to go back to Analysis, or **Make another** to change the
     choices and generate again.
 
 **Generate** is disabled when no run of the filter finished in the period, or
@@ -42,13 +56,16 @@ when no file is ticked. **Cancel**, or **Analysis** above the title, closes the
 editor.
 
 **Exported reports**, at the bottom of the editor, lists the reports already
-written, with one button per file. On the desktop, a button opens the file.
+written, newest first. Each report is headed by the day and time it was
+written, and lists its files the same way, with **Open** and **Show in
+folder** on the desktop.
 
 The report is reached from Analysis only. The **Runs** page has no button for it.
 
 ## Additional information
 
-Every field is optional, and the report is complete without them:
+Every field is optional, and the report is complete without them. They are on
+the **Details** tab:
 
 | Field | Example | Where it appears |
 | --- | --- | --- |
@@ -56,6 +73,10 @@ Every field is optional, and the report is complete without them:
 | **Prepared for** | A customer or a team | The cover (**For**) |
 | **Reference** | `QA-2026-041` | The cover and the footer of every page |
 | **Remarks** | Free text | A **Remarks** box in the TL;DR |
+
+**Author** starts with the name of the AskUI account you are signed in with.
+Without a sign-in, for example with a license key, it starts empty. Change it
+as you like.
 
 Fields you leave empty do not appear. The report has no version field: it names
 the apps and app variants the runs ran against, from each run's app under test.
@@ -91,8 +112,9 @@ After the clickable **Contents**, the numbered chapters follow:
    which model it was written. Without written actions, the rule-based findings.
 6. **Run History**: every counted run with its start, device, model, passed,
    failed, not conclusive and cost.
-7. **Method and Provenance**: how the figures are counted, what the AI analysis
-   did, the AI disclaimer, the causes testers set by hand, the filter, the
+7. **Method and Provenance**: how the figures are counted, how many runs
+   were counted and how many without results were left out, what the AI
+   analysis did, the AI disclaimer, the causes testers set by hand, the filter, the
    models that ran the tests, and the apps under test.
 8. **Execution Log** (appendix): every test execution of the counted runs, with
    its run, start, duration and status, and a link to its execution report when
@@ -133,8 +155,9 @@ colleague's report, built from their own runs, carries their overrides only.
 
 ## Bundle execution reports into the PDF
 
-**Bundle the execution reports** adds the execution report of every test
-execution in the counted runs to the PDF, as chapter 9. It is off by default.
+**Bundle the execution reports**, under **Execution reports** on the
+**Output** tab, adds the execution report of every test execution in the
+counted runs to the PDF and the HTML, as chapter 9. It is off by default.
 Turn it on when you need one file that holds a release's full evidence, for
 example for an audit.
 
@@ -143,7 +166,7 @@ Not every test execution has a report, for example when
 broken tests only. Tick **Generate missing execution reports first** to write
 them before the PDF is built. The option is available only when you bundle, and
 it shows how many reports are missing. While it works, the page shows
-**Writing the missing execution reports**, with a count. Each report costs model
+**Writing the missing execution reports**, with a progress bar and a count. Each report costs model
 tokens.
 
 In the **Execution Log**, a bundled report has its number and its page, both
