@@ -1,0 +1,385 @@
+---
+icon: ChartNoAxesCombined
+title: Analysis
+description: One page over many runs, with the pass rate, unstable tests, why tests fail, where they fail, and what testing costs. Optional AI-supported analysis classifies failures and recommends actions.
+---
+
+The **Analysis** page looks at many runs at once. It shows how your tests
+behave over a period: which tests are unstable, why tests fail, where they
+fail, and what the runs cost. Open it from **Analysis** in the left
+navigation, below **Runs**.
+
+Every figure, chart, flag and table is counted from the
+[recorded results](/docs/results/run-report#test-result) of the finished runs.
+No model computes them. Two parts need a model, and only when you switch on
+[AI-supported analysis](#ai-supported-analysis): the cause of each failed
+test, and the recommended actions.
+
+The [Management Report](/docs/results/management-report) is built from the same
+figures. **Export** on this page opens it with the page's filter, so the page and
+the report never disagree.
+
+## The first visit
+
+The first time you open Analysis, it asks whether it may use a model. The
+screen **AI-supported analysis** lists:
+
+- **What AI-supported analysis does**: it finds the cause of every failed,
+  broken or unclear test, groups shared causes into recurring problems, writes
+  recommended actions, and marks everything it made with ✦ AI, because it can
+  be wrong.
+- **What it reads**: the records of the failed tests (the test, its status and
+  reason, the agent's last report and its errors). Never screenshots. They go to
+  the provider of your [Analysis Model](#the-analysis-model), about $0.01 for each
+  failed test, and each test is classified once.
+- **What you get without it**: the pass rate, the share of conclusive results
+  and the results over time; test groups, flags and the history of every test;
+  where tests fail by device and app variant, and the failed setups and teardowns; costs and
+  durations; the Management Report with all its figures.
+
+To answer:
+
+1. Pick **Use AI-supported analysis** (marked **Recommended**) or **Without AI**.
+   Nothing is picked for you.
+2. Click **Continue**. It stays disabled until you pick one.
+
+You can change the answer later in **Settings → AI Settings**
+([below](#switch-it-on-or-off)).
+
+## The page
+
+The header holds **Export**, which opens the
+[Management Report](/docs/results/management-report) with this filter.
+**How to read this**, a column beside the tabs, explains the tab on show. On a
+narrower window, it is folded away, and **Details** in the header opens it.
+
+Right under the header sits the filter toolbar, read from left to right:
+
+- **Filter**: the button that narrows the runs, with the number of active
+  filters ([Filter the runs](#filter-the-runs)).
+- The active filter as chips: the period first, then one chip per filter.
+- At the right end, how many runs match, for example `38 of 146 runs`, and
+  **Clear** while a filter is active.
+
+The page has five tabs.
+
+### Overview
+
+- **Verdicts**: **Verdicts over time** draws one point per run, in time order,
+  as stacked areas: how many test executions ended with each status. Turn on
+  **Show as share** to see each status as a part of its run, so runs of
+  different size compare. **Overall**, a ring beside it, adds up the whole
+  period.
+- **Recommended actions** ✦ AI: the actions the Analysis Model recommends,
+  by severity **High**, **Medium** and **Low**. The tile lists the high ones.
+  **Show all** lists every action. Below it, a line says when the actions were
+  written, for how many runs, what they cost and by which model
+  ([Recommended actions](#recommended-actions)).
+- **Pass rate**: passed of decided, with a line of the pass rate of each run and
+  the trend against the same span before.
+- **Conclusive verdicts**: the share of executions that ended `PASSED`,
+  `FAILED` or `SKIPPED`, and how many ended `UNCLEAR`, `BROKEN` or `BLOCKED`.
+- **UI coverage**: coming soon.
+- **Needs a look**: how many tests are failing, flaky, end without a result, or
+  were not run for 14 days, each with up to five test names and how many more.
+- **Cost per test**: the average cost per test execution, what the period cost,
+  and about what a month costs at this pace.
+- **Why tests did not pass**: the failed executions by
+  [cause group](#causes-and-the-six-groups).
+
+Each tile links to the tab that holds its details.
+
+How the pass rate and the conclusive share are counted:
+[Test statuses](/docs/results/test-statuses#pass-rate-and-conclusive-share).
+
+### Healthiness
+
+Every test of the filter belongs to exactly one group:
+
+- **Stable**: every execution passed, perhaps with a single failure.
+- **Flaky**: the status changes, or the test fails only on one device or with
+  one model.
+- **Failing**: it fails in its latest executions.
+- **Not conclusive**: it ends unclear, broken or blocked again and again.
+- **Not run**: no execution in the 14 days before the newest run of the
+  filter.
+
+"Not run" is counted back from the newest run the filter covers, never from
+today. An old period, or **All time** on a project that stopped running for a
+while, does not make every test "not run".
+
+**Test groups** shows the groups as one bar. Below it:
+
+- **Unstable tests**: the failing, flaky and not conclusive tests, most
+  telling first.
+- **Not run for 14 days**: tests no plan has run lately.
+- **Stable tests**: folded away. **Show N stable tests** opens the list.
+
+Each row shows the test, its latest status and cause, a strip of its last
+20 executions (the newest at the right) and a flag:
+
+| Flag | Means |
+| --- | --- |
+| **Always failing** | Every execution failed |
+| **Failing since** a day | It fails in every execution since that day |
+| **Fails only on** a device | It fails on that device and passes on the others |
+| **Fails only with** a model | It fails with that model and passes with the others |
+| **Flaky** with the number of changes | Its status changes from run to run |
+| **Broken in** n of m | It ended `BROKEN` in n of its m executions |
+| **Unclear in** n of m | It ended `UNCLEAR` in n of its m executions |
+| **Failed once** | One failure among passed executions |
+| **Not run for 14 days** | No execution in the 14 days before the newest run |
+| **Stable** | No flag |
+
+Click a test to open its history under the row:
+
+- **Last N executions**: the strip, large, with the counts, for example
+  `14 passed`, `6 failed`, `2 not conclusive`.
+- **Cause of the failure of** a day: the cause of its latest failed execution,
+  the model's with ✦ AI or yours with a person mark
+  ([Override a cause](#override-a-cause)).
+- Each execution, newest first, with its time, device, cause, duration and cost.
+- **Override cause**, **Open test** (opens the test file on the **Tests** page),
+  **Run again** (runs the test again on the device of its latest run) and
+  **Open the latest run** (opens it on the **Runs** page).
+
+### Failures
+
+- **Why tests did not pass**: one row per
+  [cause group](#causes-and-the-six-groups), with its executions, its tests and a
+  bar of its causes. Below it, the failures without a cause. With AI on,
+  **Classify** classifies them and shows the estimated cost, and
+  **Classify again** classifies the model's causes once more
+  ([Classify again](#classify-again)).
+- **Recurring problems** ✦ AI: one cause behind several failures on one device,
+  most tests hit first.
+- **Where they fail**: a matrix of the tests that failed, by device and app
+  variant. A cell reads passed of decided. Its colour is the worst status in it.
+  A failure bound to one device or one variant stands out here.
+- **Setups and teardowns that failed**: each failed setup or teardown, when,
+  how many tests a setup blocked, and the reason it recorded. **Open run** opens
+  the run. The tests a setup blocked show as `BLOCKED` and say nothing about the
+  app, so fix the setup first. A blocked test shows the cause of the setup of its
+  own folder.
+- **Manual overrides**: the causes testers set by hand, each with
+  **Revert override**.
+
+### UI coverage
+
+Coming soon. The tab will show how much of each app's screens your tests tried.
+
+### Cost and time
+
+- **Spent**, **Per test**, **Duration per test** and **Waiting in the queue**.
+- **Spent by model**: what each model's runs cost, what went into executions
+  that ended without a conclusive result, and about what the project costs per
+  month at this pace.
+- **Spend per day**: what the runs of each day cost.
+- **Most expensive tests**: the average cost per execution, with its trend. A
+  rising cost often means the agent searches longer: the app changed, or the
+  test is unclear.
+- **Slowest tests**: the average duration per execution.
+
+Model names on this tab carry no AI mark. They are facts from the runs.
+
+## Filter the runs
+
+The page counts every finished run of the period. The default period is the
+last 30 days. **Open Analysis →** on the
+[Dashboard](/docs/results/dashboard) opens the page on the last 7 days.
+
+A run that recorded no test, for example a start that was cancelled before
+its first test, is no result. It is left out of every figure, the run list
+and the charts. The [Management Report](/docs/results/management-report)
+says how many runs it left out.
+
+1. Click **Filter** in the filter toolbar. The popover has four tabs.
+2. Narrow the runs:
+   - **When**: the **Period**, one of **7 days**, **30 days**, **90 days**,
+     **This month**, **All time** (every run there is, from the day of the
+     first run) or **Custom** (from a day to a day). The period always
+     applies. The other tabs narrow its runs.
+   - **Apps**: tick apps, or single app variants under an app.
+   - **Devices**: tick device profiles.
+   - **Runs**: tick test plans and triggers under **By test plan and trigger**,
+     or tick single runs under **Pick single runs**. The search box filters
+     that list by run name or trigger.
+3. Click **Done**. The foot of the popover says how many runs match.
+
+Each active filter becomes a chip in the filter toolbar, for example **Device**,
+**Plan**, **Trigger**, **Run** or **App**. Click a chip to change it in the
+popover. Remove one chip with its ×. **Clear**, after the count, removes every
+filter but the period. **Reset filters** in the popover does the same. The
+period chip stays: change it, never remove it.
+
+## AI-supported analysis
+
+AI-supported analysis lets the Analysis Model do two things:
+
+- **Classify each failed execution**: a failed, broken, unclear or blocked test
+  gets one [cause](#causes-and-the-six-groups). With AI on, the failures of a run
+  are classified as soon as the run ends, in AskUI Desktop and in the run
+  service. Each failed execution is classified once. A failed setup is
+  classified once, and the tests it blocked show its cause.
+- **Write the recommended actions** for the runs on show.
+
+What the model reads for each failed execution: the test file, the failure
+reason, the agent's last report, the errors and notices of the run, and the
+last 20 messages of the test's conversation. An older run that kept no
+conversation gives instead the test's row of the
+[summary report](/docs/results/run-report#summary-report) and the test's
+[execution report](/docs/results/run-report#execution-report), cut to its
+status, its summary and the expected and actual lines of each step. No
+screenshots.
+
+<Callout type="warn">
+  AI analysis can be wrong. Check a cause against its evidence before you act on
+  it. Every part made by the model carries a green ✦ AI mark.
+</Callout>
+
+### The cost notice
+
+While AI-supported analysis is on, the page shows a notice,
+**AI-supported analysis is on**. It says what is marked ✦ AI, what classifying a
+failed test costs, and that AI analysis can be wrong.
+
+1. To hide it for good, tick **Don't show this again**. The box is unticked on
+   every visit.
+2. Click **Continue** or the ×. Without the tick, the notice comes back on your
+   next visit.
+
+### Switch it on or off
+
+1. Open **Settings → AI Settings**.
+2. Under **AI-supported analysis**, turn **Use AI-supported analysis** on or off.
+
+The line below the switch says the state:
+
+- **On**: failed tests are classified after each run, and Analysis recommends
+  actions.
+- **Off**: causes already classified stay visible. Nothing new is classified.
+- Before anyone chose, it is off, and Analysis asks on your first visit.
+
+The setting is yours, for every project.
+
+### The Analysis Model
+
+The **Analysis Model** card under **Settings → AI Settings** sets the model
+that classifies failures and writes the recommended actions. **Use the global
+model** is on by default: Analysis then uses the **Global Model**. Clear it to
+pick another model in the same form as on the other cards
+([Model providers](/docs/extending/model-providers#where-to-configure-it)).
+The setting is yours, for every project.
+
+The Analysis Model is not the **Dreaming Model**. Dreaming has its own model, a
+setting of the project, under
+[Extending → Dreaming](/docs/extending/dreaming#the-extending--dreaming-tab).
+
+### Without AI
+
+Without AI, Analysis calls no model. Every figure, chart, flag and table is
+there. The parts that need a model keep their place with a grey ✦ AI mark, say
+what is missing, and link to **Switch on AI-supported analysis in Settings →
+AI**. Causes that [Dreaming](/docs/extending/dreaming) already wrote stay visible.
+You can still set a cause yourself ([Override a cause](#override-a-cause)).
+
+### Stop or recover
+
+While the AI analysis runs, a line under the header says what it does, with a
+progress bar when it knows how far it is, for example while it classifies the
+failures one by one. **Cancel** stops it. The causes it wrote stay, and the
+rest stay unclassified. **Start again** after the line starts it once more.
+
+When it fails, **The AI analysis failed** names the reason. Every figure counted
+from the runs stays on the page. The analysis does not start again by itself:
+click **Try again** to start it once more, or close the message with its ×.
+
+Without a model, or with an exhausted
+[usage limit](/docs/extending/usage-limit), the analysis does not start, and the page
+says why.
+
+## Causes and the six groups
+
+Each failed execution has at most one cause. The causes are shown in six
+groups, each with its own owner:
+
+| Group | Causes | What to do |
+| --- | --- | --- |
+| **Product** | **Defect candidate** | The app did not do what the test expects. File a defect. |
+| **Test and knowledge** | **Test too narrow**, **Gap in the knowledge** | The test expects more than it needs to, or the app knowledge or the device profile lacks what the agent needed. Fix the test, the knowledge or the profile. |
+| **Infrastructure** | **Device**, **Tool or driver**, **Connection** | The device or its hardware, a tool or driver, or the connection to the device, the model or a service. Fix the bench. |
+| **Automation** | **Automation** | The agent picked a wrong target or used a tool badly. |
+| **Variant** | **Not on this variant** | The function does not exist on this app or variant. |
+| **Undetermined** | **Undetermined** | The record does not tell, or a tester said "I don't know". |
+
+A cause annotates a status and never changes it. A test that `FAILED` stays
+`FAILED`.
+
+[Dreaming](/docs/extending/dreaming) writes its causes to the same place. A
+cause from Dreaming replaces one from Analysis, because Dreaming reads more of
+the project. A cause you set is never replaced.
+
+Failures of runs from before this feature have no cause. With AI on, they are
+classified when you analyse them. Without AI, they count as not classified.
+
+## Recommended actions
+
+With AI on, the Analysis Model writes the recommended actions for the runs on
+show, by itself, a moment after the filter settles. They are written once per
+set of runs and kept. A new set of runs costs about $0.03. **Write them now**
+writes them at once.
+
+Each action has a severity (**High**, **Medium** or **Low**) and names the
+tests it is about. The tile says when the actions were written, for how many
+runs, and by which model.
+
+Without AI, the tile reads **No recommended actions.**, and **Needs a look**
+lists what is counted from the runs.
+
+## Override a cause
+
+When you know better than the model, set the cause yourself:
+
+1. On the **Healthiness** tab, click the test to open its history.
+2. Click **Override cause**.
+3. Pick a cause, or **I don't know** under **Other**. The model's cause is marked
+   **the model's cause**.
+4. Optional: type a **Note (optional)**, for example
+   `The printer was unplugged on purpose`.
+5. Click **Save override**.
+
+The history then reads **Manual override by** your name and the date, and keeps
+the model's cause for reference, for example
+`Manual override by Jane Doe, 22 Dec · the model said Defect candidate`.
+Your cause replaces the model's on the page and in the
+[Management Report](/docs/results/management-report), and a new classification
+never overwrites it. The name is that of your AskUI account, or your computer's
+user name when you are not signed in.
+
+### Revert an override
+
+To give the failed execution its model cause back, click **Revert override**:
+in the test's history on the **Healthiness** tab, or in **Manual overrides** on
+the **Failures** tab.
+
+Causes and overrides live in the run's folder, which is
+[never committed](/docs/projects#git-versioning--sync). They stay on the
+computer that ran the tests, and deleting a run deletes its overrides.
+
+## Classify again
+
+A better model or a fixed prompt can give better causes. To replace the
+model's causes of the filtered runs:
+
+1. Open the **Failures** tab.
+2. Click **Classify again** next to **Why tests did not pass**. The button names
+   how many failures it classifies again and about what that costs.
+
+Only the model's causes are replaced. Causes testers set stay. The button is
+there only while AI-supported analysis is on.
+
+## With an AI agent
+
+An AI agent with [AskUI MCP](/docs/askui-mcp) reads the same figures, filtered
+as the page filters, and can start, follow and stop the AI analysis, or set a
+cause after you agreed: [Read results with an AI agent](/docs/askui-mcp/results#analysis).

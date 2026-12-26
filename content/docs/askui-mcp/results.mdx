@@ -1,7 +1,7 @@
 ---
 icon: ChartColumn
 title: Read results
-description: Let an AI agent read runs step by step, create reports, and work through Dreaming's proposals through AskUI MCP.
+description: Let an AI agent read runs step by step, read the analysis of many runs, create reports, and work through Dreaming's proposals through AskUI MCP.
 ---
 
 An AI agent with [AskUI MCP](/docs/askui-mcp) reads the results of your runs. You
@@ -21,11 +21,33 @@ ask in your own words, for example "Why did the checkout test fail last night?"
 That way the agent can tell you which step failed and why. See
 [Run report](/docs/results/run-report).
 
+## Analysis
+
+The agent reads the [Analysis](/docs/results/analysis) of a project's finished
+runs, filtered as the page filters: by period, app and variant, device, test
+plan, trigger, or single runs. It can:
+
+- **Read the figures** of every tab: the overview, the test groups and flags
+  with the last 20 executions of each test, the causes and recurring problems,
+  where tests fail by device and variant, the failed setups, the manual
+  overrides, the cost and time, and the stored recommended actions. Reading
+  calls no model.
+- **Start the AI analysis**: classify the failures without a cause, or all of
+  the model's causes again, then write the recommended actions. It costs tokens.
+  The run service runs it, and the agent follows it until it is done, failed or
+  stopped. When AI-supported analysis is off, or nobody chose yet, the agent asks
+  you first, and your yes switches it on.
+- **Stop the AI analysis**. The causes it wrote stay.
+- **Set the cause** of a failed test in a run, or revert it to the model's, as
+  [Override cause](/docs/results/analysis#override-a-cause) does. The agent asks
+  you first.
+
 ## Reports
 
-- **Management report**: the figures of a period per test and plan, as AskUI
-  Desktop creates it. AskUI writes it as PDF, HTML and JSON into the project's
-  `reports` folder. See [Management report](/docs/results/management-report).
+- **Management report**: the figures of the Analysis page for the same filter,
+  as AskUI Desktop creates it. AskUI writes it as PDF, HTML, JSON, JUnit XML or
+  Excel into the project's `reports` folder, PDF, HTML and JSON when the agent
+  names no file. See [Management report](/docs/results/management-report).
 - **A run's report**: a test's Execution Report, or the run's summary, as PDF,
   JSON or JUnit XML in the `reports` folder. See [Export](/docs/results/export).
 

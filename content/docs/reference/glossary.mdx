@@ -7,6 +7,7 @@ description: Definitions for key terms used across AskUI documentation.
 |------|-----------|
 | **Access token** | A credential that authenticates the CLI or an external integration with the AskUI Hub. Every token belongs to exactly one workspace and has an expiry date. See [Workspaces](/docs/account-billing/workspaces). |
 | **AgentOS** | The runtime layer that gives the AI agent direct OS-level control: keyboard, mouse, screen capture, and system functions. Runs on Windows, macOS, and Linux. |
+| **Analysis** | The page that looks at many runs at once: pass rate, unstable tests, why tests fail, where they fail, and what testing costs. AI-supported analysis, when on, adds the cause of each failed test and recommended actions. See [Analysis](/docs/results/analysis). |
 | **Annotation** | A marked region around a UI element with metadata including its name, text content, and bounding box coordinates. |
 | **Bounding box** | A rectangle defined by coordinates that describes the location and size of a UI element on screen. |
 | **Companion Mode** | An AgentOS control mode where AgentOS runs on an external device (e.g. Raspberry Pi) and controls the target through hardware interfaces. No software installation on the target is required. |
@@ -17,7 +18,7 @@ description: Definitions for key terms used across AskUI documentation.
 | **Execution report** | The written record of one test, step by step with screenshots. A separate agent writes it after the test, following `utils/format.md`. See [Execution report](/docs/results/run-report#execution-report). |
 | **Host Mode** | An AgentOS control mode where AgentOS runs directly on the target machine and controls it via OS-level APIs. |
 | **Inference** | The process of sending a screenshot to the AI model to identify and locate UI elements. |
-| **Management Report** | One report over many runs in a date range: pass counts per test, test period, devices, and the software version you name. Opened from the Runs page. Built without an AI model, exported as PDF, JSON, or JUnit XML. See [Management Report](/docs/results/management-report). |
+| **Management Report** | A report of at most 10 pages over the runs of an Analysis filter, with the same figures and chapters as the Analysis page. Opened with **Export** on the Analysis page. Built without calling a model, exported as PDF, HTML, Excel, JSON, or JUnit XML. See [Management Report](/docs/results/management-report). |
 | **Project** | A folder structure created by AskUI Desktop containing tests, context files (ui.md, rules.md), procedures, and plans. The unit of work for authoring and running tests. |
 | **Procedure** | A reusable multi-step sequence (e.g. "log in") stored in `procedures/` and invoked from test steps by name. |
 | **Summary report** | The result table of one run, one row per test, built from the recorded test results. Stored as `summary_report.md`. See [Summary report](/docs/results/run-report#summary-report). |

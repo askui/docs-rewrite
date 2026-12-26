@@ -1,55 +1,67 @@
 ---
 icon: ChartColumn
 title: Dashboard
-description: Every run of the project rolled into one view, counters, pass-rate trend, and status over time.
+description: Where the project stands now, the latest run, the last 7 days as Analysis counts them, what runs now and next, and what to do next.
 ---
 
 Where a [summary report](/docs/results/run-report#summary-report) covers a single execution,
-the **Dashboard** rolls every run in the project into one view, the closest
-thing to a test execution status report across your whole suite. Open the
-**Dashboard** page when you want the trend rather than one result.
+the **Dashboard** shows where the whole project stands now, and what to do
+next: what you can run, how the last week went, whether the latest run
+passed, and what runs now and next. Everything over time, such as trends,
+cost, the tests that need a look and why tests fail, is on the
+[Analysis](/docs/results/analysis) page. The Dashboard links there.
 
 <img
   src="/docs-rewrite/screenshots/desktop-dashboard.png"
-  alt="The Dashboard in AskUI Desktop with test plans, devices, tests completed this week, the latest run, the test suite, the pass rate over time, activity and cost per test"
+  alt="The Dashboard in AskUI Desktop with its tiles"
   className="mt-4 max-w-full rounded-md border border-fd-border shadow-sm"
 />
 
-Tile by tile:
+Tile by tile, row by row:
 
-- **Test plans** and **Devices**: up to three of each. **Manage →** opens their
-  page.
-- **Tests successfully completed · last 7 days**: the tests that ran and did
-  not break (passed, warned or failed) this week, against the week before.
+- **Test plans** and **Devices**: up to three of each, with **Run** for a plan
+  and **Connect** or **Start** for a device. **Manage →** opens their page.
+- **Analysis · last 7 days**: the last 7 days, counted exactly as the Analysis
+  page counts them:
+  - the pass rate, and the pass rate of the 7 days before, for example
+    `pass rate · was 79 %`
+  - how many tests are failing, flaky, or not run
+    ([Healthiness](/docs/results/analysis#healthiness))
+  - what the runs cost, with the cost per test, for example
+    `spent · $0.04 per test`. This line shows only once a run has a known cost.
+
+  **Open Analysis →** opens the Analysis page on the same 7 days. The tile
+  shows once the project has a run. Without a run in the last 7 days, it reads
+  **No runs in the last 7 days.**
 - **Latest run**: the latest run's pass rate as a ring, its result in one
   sentence, its conclusive share, for example **Conclusive 28/30 (93 %)**,
   and **Open run →**. The sentence names every failed or not conclusive
   status, for example "1 failed, 1 unclear of 30 tests". When nothing needs
   a look, it reads "All 12 tests passed", or "6 passed, 21 skipped of 27
   tests" when tests were skipped.
+- **Running and queued**: the runs that run now against the parallel limit,
+  for example `2 of 3 agents`, and the runs that wait in the queue, each with
+  **Running** or **Queued**. **Open Runs →** opens the
+  [Runs page](/docs/running-tests#watch-it-live). Shown only while a run runs
+  or waits.
+- **Next scheduled run**: when the next
+  [scheduled](/docs/running-tests/scheduling) run is due, for example
+  `tomorrow 06:00`, the plan or test it runs, and how many runs are scheduled.
+  Shown only while a schedule is due.
 - **Test suite**: how many tests the project has, and a bar with the outcomes
   of the latest run, a segment per status. Tests that run did not cover stay
   grey.
-- **Pass rate over time**: the average pass rate and a line over the recent
-  runs, once at least two runs have a pass rate. A run where no test passed
-  or failed has none and is left out.
-- **Running now**, **Next scheduled** or **Activity**: what is running or
-  queued right now against the parallel limit, otherwise the next
-  [scheduled](/docs/running-tests/scheduling) run, otherwise the number of runs.
-  **Open Runs →** links to the [Runs page](/docs/running-tests#watch-it-live).
-- **Cost per test**: the average cost per test over 30 days, and the latest
-  run's. Shown only once a run has a known cost.
-- **Needs attention**: the tests that did not pass in the latest run, for
-  example `FAILED`, `UNCLEAR`, `BROKEN`, or `BLOCKED`. Click a row to open
-  the run.
 - **Tests by folder**: a bar of outcomes per folder.
 - **Recent runs**: the run history, newest first. **All runs →** opens the
   Runs page.
+
+A tile that has nothing to show leaves its place to the other tiles of its row.
 
 The pass rate is passed ÷ (passed + failed); skipped and not conclusive
 tests are left out of it. What each status means and how the conclusive
 share is computed: [Test statuses](/docs/results/test-statuses).
 
-The numbers derive from each run's
+The latest run's figures derive from its
 [summary report](/docs/results/run-report#summary-report), the counting
-rules live there.
+rules live there. The figures of **Analysis · last 7 days** are the Analysis
+page's, so the two never disagree.

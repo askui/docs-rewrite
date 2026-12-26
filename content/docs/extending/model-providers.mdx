@@ -17,11 +17,15 @@ reports are identical.
 
 ## Where to configure it
 
-**Settings → AI Settings** has three model cards:
+**Settings → AI Settings** has four model cards:
 
 - **Global Model**: the model every feature uses unless it picks its own.
 - **Testing Model**: the model your test runs use.
 - **Forge Model**: the model of [Forge](/docs/extending/forge).
+- **Analysis Model**: the model AI-supported analysis classifies failures and
+  recommends actions with ([Analysis](/docs/results/analysis#the-analysis-model)).
+  The switch **AI-supported analysis** above it decides whether Analysis calls a
+  model at all.
 
 Every card but the Global Model starts with **Use the global model**, on by
 default. Clear it to give that feature a model of its own. The same form
